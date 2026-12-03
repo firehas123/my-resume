@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -84,14 +83,9 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           {/* The site's own privacy-friendly visit counter (production only). */}
           <VisitTracker enabled={statsEnabled} />
         </NextIntlClientProvider>
-        {/* Vercel Web Analytics and Speed Insights: only on the production
-            deployment, never in previews or local development. */}
-        {isProductionDeployment && (
-          <>
-            <Analytics />
-            <SpeedInsights />
-          </>
-        )}
+        {/* Vercel Web Analytics: only on the production deployment, never in
+            previews or local development. (No Speed Insights: paid feature.) */}
+        {isProductionDeployment && <Analytics />}
       </body>
     </html>
   );

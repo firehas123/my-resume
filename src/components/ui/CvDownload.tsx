@@ -24,6 +24,8 @@ type CvDownloadProps = {
   align?: "start" | "end";
   /** On narrow phones, show the short label ("Lebenslauf" instead of "Lebenslauf herunterladen"). */
   shortOnPhones?: boolean;
+  /** Button text instead of "Download CV" (the hero says "CV for industry jobs"). */
+  label?: string;
 };
 
 /**
@@ -31,7 +33,7 @@ type CvDownloadProps = {
  * small menu offering it in every other language (and Europass, if present).
  * The menu closes with Escape, a click elsewhere or its close button.
  */
-export function CvDownload({ current, others, europass, size = "large", icon, magnetic, align = "start", shortOnPhones }: CvDownloadProps) {
+export function CvDownload({ current, others, europass, size = "large", icon, magnetic, align = "start", shortOnPhones, label }: CvDownloadProps) {
   const t = useTranslations("cv");
   const [open, setOpen] = useState(false);
   const menuId = useId();
@@ -73,7 +75,7 @@ export function CvDownload({ current, others, europass, size = "large", icon, ma
           <span className={styles.shortLabel}>{t("downloadShort")}</span>
         </>
       ) : (
-        t("download")
+        (label ?? t("download"))
       )}
     </PillLink>
   );

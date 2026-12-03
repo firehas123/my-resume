@@ -3,10 +3,11 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { languageInfo } from "@/i18n/config";
 import { CvDownload } from "@/components/ui/CvDownload";
 import { PillLink } from "@/components/ui/PillLink";
+import { DownloadIcon } from "@/components/ui/icons";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { ScrollEaseBack } from "@/components/motion/ScrollEaseBack";
 import { HeroDotField } from "./HeroDotField";
-import { cvFiles } from "@/lib/cv";
+import { cvFiles, universityCv } from "@/lib/cv";
 import { getProfile, type Profile } from "@/lib/profile";
 import styles from "./Hero.module.css";
 
@@ -33,6 +34,8 @@ export async function Hero() {
   const t = await getTranslations("hero");
   const locale = await getLocale();
   const cv = await cvFiles(locale);
+  const university = await universityCv();
+  const tCv = await getTranslations("cv");
   const [lineOne, lineTwo] = profile.intro.headline;
   return (
     <section id="top" className={styles.hero} aria-labelledby="hero-title">
@@ -63,7 +66,15 @@ export async function Hero() {
           </h1>
           <p className={styles.pitch}>{profile.intro.pitch}</p>
           <div className={styles.buttons}>
-            <CvDownload {...cv} icon magnetic />
+            {/* Two CVs: industry (in the page's language, others in its menu)
+                and university jobs (English only). */}
+            <CvDownload {...cv} icon magnetic label={tCv("forIndustry")} />
+            <Magnetic>
+              <PillLink href={university.href} download={university.fileName} track={university.track} linkProps={{ hrefLang: "en" }}>
+                <DownloadIcon nudge />
+                {tCv("forUniversity")}
+              </PillLink>
+            </Magnetic>
             <Magnetic>
               <PillLink href={{ pathname: "/", hash: "projects" }} variant="outline">
                 {t("seeProjects")}

@@ -1,0 +1,49 @@
+{
+  "_help": "The two English CVs for a kind of job, built by scripts/build-cv-focused.mjs (part of `npm run cv`) into public/files/cv-university-en.pdf and cv-industry-en.pdf. Jobs, education, certifications, languages and project texts all come from profile.json, overrides.json and projects.json; this file only picks and orders them. Never add a skill or project here that is not real. \"projects\" are GitHub repository names (their English summary in overrides.json is the text). \"skills\" are groups of names: every name must already be in profile.json (a skill, or a job's stack); scripts/cv-focused.test.mjs checks that. A name can also be { \"name\": ..., \"label\": ... } to print a longer real description instead of the bare name.",
+
+  "university": {
+    "file": "cv-university-en.pdf",
+    "title": "M.Sc. Artificial Intelligence student · Software Engineer",
+    "_order": "Section order, top to bottom.",
+    "order": ["education", "teaching", "research", "projects", "experience", "skills", "certifications", "languages"],
+    "research": ["AI security", "Large language models (LLMs)"],
+    "jobBullets": 2,
+    "projects": [
+      { "repo": "made-project-ws2024", "title": "Air pollution and respiratory health in California" },
+      { "repo": "SLU", "title": "Speech and Language Understanding study map" },
+      { "repo": "INFO-VIZ", "title": "Information Visualization self-test app" },
+      { "repo": "Medizintechnik-II-Final-Project", "title": "Image processing (Medizintechnik II)" },
+      { "repo": "Comprehensive-C-MCQ-Platform-for-Educational-Assessment", "title": "Multiple-choice test platform for teachers" },
+      { "repo": "my-resume", "title": "This resume website" }
+    ],
+    "skills": [
+      { "group": "Programming", "names": ["Python", "Java", "C/C++", "JavaScript", "JSP"] },
+      { "group": "AI and LLMs", "names": [{ "name": "LLMs", "label": "LLM-powered services (English-to-Arabic localization at Careem)" }] },
+      { "group": "Backend and data", "names": ["Spring Boot", "FastAPI", "Apache Kafka", "Postgres", "MySQL"] },
+      { "group": "Tools", "names": ["Docker", "Kubernetes", "AWS", "Git", "Linux/Unix"] },
+      { "group": "Teaching", "names": ["Teaching and mentoring"] }
+    ]
+  },
+
+  "industry": {
+    "file": "cv-industry-en.pdf",
+    "title": "Software Engineer · Backend, DevOps, LLM applications",
+    "order": ["profile", "experience", "skills", "projects", "education", "certifications", "languages"],
+    "jobBullets": null,
+    "projects": [
+      { "repo": "my-resume", "title": "Personal website in eight languages" },
+      { "repo": "Fintech-Lending-Application", "title": "Loan application platform" },
+      { "repo": "E-Commerce-Clothing", "title": "Chic Threads clothing shop" },
+      { "repo": "Admin-Patient-GUI", "title": "Admin and patient desktop app" }
+    ],
+    "skills": [
+      { "group": "Languages", "names": ["Java", "Python", "C/C++", "JavaScript"] },
+      { "group": "Backend", "names": ["Spring Boot", "Spring MVC", "Hibernate/JPA", "FastAPI", "Apache Kafka", "OAuth/JWT", "ISO 8583"] },
+      { "group": "Data", "names": ["Postgres", "MySQL", "InformixDB", "Liquibase"] },
+      { "group": "DevOps", "names": ["Docker", "Kubernetes", "AWS", "GitHub Actions", "Jenkins", "Grafana", "Kibana", "OpenTelemetry", "Linux/Unix", "Git", "Gradle", "Maven"] },
+      { "group": "LLM apps", "names": [{ "name": "LLMs", "label": "LLM-powered services (English-to-Arabic localization at Careem)" }] },
+      { "group": "Testing", "names": ["JUnit", "Cucumber/Selenium", "UFT"] },
+      { "group": "Web", "names": ["React.js", "HTML/CSS", "JSP"] }
+    ]
+  }
+}

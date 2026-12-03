@@ -34,6 +34,7 @@ import { fileURLToPath } from "node:url";
 import React from "react";
 import { Document, Font, Image, Link, Page, StyleSheet, Text, View, renderToFile } from "@react-pdf/renderer";
 import { localize, mergeMessages } from "./lib/i18n.mjs";
+import { NO_LIGATURES, assertPlainText } from "./lib/pdf-text.mjs";
 import { hasRtl, rtlWords } from "./lib/rtl.mjs";
 import { colorOf, findTerm, highlightPlan, markTerms } from "./lib/stack.mjs";
 
@@ -58,6 +59,7 @@ const SITE_URL = (
 // Colours from globals.css (light theme): text, muted text, the one accent,
 // hairline. All dark enough to print well in black and white.
 const COLOR = { text: "#0a0a0c", muted: "#55555c", accent: "#0b7a54", line: "#dcdce0" };
+
 
 // ---------------------------------------------------------------------------
 // Fonts
@@ -107,8 +109,9 @@ function messagesFor(code) {
   return existsSync(file) ? mergeMessages(english, JSON.parse(readFileSync(file, "utf8"))) : english;
 }
 
-/** "2024-12" -> "12/2024" (numeric) or "Dec 2024" / "déc. 2024" (month names of the language). */
+/** "2024-12" -> "12/2024" (numeric) or "Dec 2024" / "déc. 2024" (month names of the language). A year alone ("2026") stays as is. */
 function formatMonth(value, entry) {
+  if (/^\d{4}$/.test(value)) return value;
   const [year, month] = value.split("-").map(Number);
   if (entry.cvDates === "numeric") return `${String(month).padStart(2, "0")}/${year}`;
   return new Intl.DateTimeFormat(entry.intl, { month: "short", year: "numeric", timeZone: "UTC" }).format(Date.UTC(year, month - 1, 1));
@@ -143,7 +146,10 @@ function buildCv(code) {
   const align = rtl ? "right" : "left";
 
   const s = StyleSheet.create({
-    page: { fontFamily: family, fontSize: 8.7, lineHeight: joined ? 1.45 : 1.32, color: COLOR.text, paddingVertical: 26, paddingHorizontal: 36, textAlign: align },
+    // No ligatures in Latin text: Manrope joins "fi", "ff" and "tt" into one
+    // glyph, and many job-portal parsers then read "Chattha" as "Chatha" or
+    // "firehas123" as "frehas123". Joined scripts (Arabic) keep theirs, they need them.
+    page: { ...(joined ? {} : { fontFeatureSettings: NO_LIGATURES }), fontFamily: family, fontSize: 8.7, lineHeight: joined ? 1.45 : 1.32, color: COLOR.text, paddingVertical: 26, paddingHorizontal: 36, textAlign: align },
     docHeading: { fontSize: 7.5, fontWeight: 700, letterSpacing: joined ? 0 : 1.4, textTransform: joined ? "none" : "uppercase", color: COLOR.muted, marginBottom: 4 },
     headerRow: { flexDirection: row, justifyContent: "space-between", alignItems: "flex-start" },
     name: { fontSize: 22, lineHeight: 1.15, fontWeight: 800, letterSpacing: joined ? 0 : -0.4 },
@@ -315,7 +321,18 @@ function buildCv(code) {
   const experience = Section(
     words.experience,
     ...profile.experience.map((job, i) =>
-      h(
+      // The teaching entry: one short line (title, period, cvLine), no bullets.
+      job.cvLine ? h(
+        View,
+        { key: i, style: s.entry, wrap: false },
+        h(
+          View,
+          { style: s.row },
+          h(View, { style: s.rowMain }, T(s.title, fill(words.roleAt, { role: job.role, company: job.company }))),
+          T(s.meta, job.period ?? range(job.start, job.end)),
+        ),
+        T(s.sub, `${fill(words.place, { city: job.city, country: job.country })} · ${job.cvLine}`),
+      ) : h(
         View,
         { key: i, style: s.entry },
         // Keep a job's heading with its first lines (no orphaned headings).
@@ -379,8 +396,10 @@ function buildCv(code) {
   const lower = h(
     View,
     { style: s.columns },
-    h(View, { style: [s.column, { flex: 1.4 }] }, education, skills, languages),
-    h(View, { style: s.column }, certifications),
+    h(View, { style: [s.column, { flex: 1.4 }] }, education, skills),
+    // Translated CVs already name the languages and levels in the header line
+    // ("translated" above), so only the working-language CVs repeat them here.
+    h(View, { style: s.column }, certifications, primary ? languages : null),
   );
 
   return h(
@@ -410,6 +429,8 @@ for (const file of readdirSync(OUT_DIR)) {
 for (const code of config.languages) {
   const output = join(OUT_DIR, `cv-${code}.pdf`);
   await renderToFile(buildCv(code), output);
+  // Fails the build if a ligature slipped into the text layer (not for joined scripts like Arabic).
+  if (config.catalog[code].letters !== false) assertPlainText(readFileSync(output), `cv-${code}.pdf`);
   // A rough page count: one "/Type /Page" object per page.
   const pages = (readFileSync(output, "latin1").match(/\/Type \/Page\b/g) ?? []).length;
   const note = pages > 1 ? `  WARNING: ${pages} pages; the CV should fit on one A4 page` : "";

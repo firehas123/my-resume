@@ -8,8 +8,8 @@ import { LANGUAGES } from "@/i18n/config";
 
 export const DEVICES = ["phone", "tablet", "desktop"] as const;
 export const THEMES = ["dark", "light"] as const;
-/** Link clicks that are counted. */
-export const LINK_EVENTS = ["linkedin", "github", "ask"] as const;
+/** Link clicks that are counted ("cv-university": the CV for university jobs, English only). */
+export const LINK_EVENTS = ["linkedin", "github", "ask", "cv-university"] as const;
 /**
  * CV downloads, one per CV language: "cv-en", "cv-de", ... Before the site had
  * languages there was only the English CV, counted as "cv"; the stats page

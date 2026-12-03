@@ -28,6 +28,8 @@
   "cv": {
     "download": "تنزيل السيرة الذاتية",
     "downloadShort": "CV",
+    "forIndustry": "سيرة ذاتية لوظائف الشركات",
+    "forUniversity": "سيرة ذاتية للجامعات (EN)",
     "fileName": "{name}-CV",
     "otherLanguages": "متوفرة أيضًا بـ",
     "menu": "السيرة الذاتية بلغات أخرى",
@@ -262,7 +264,8 @@
       "cv": "تنزيلات السيرة الذاتية",
       "linkedin": "LinkedIn",
       "github": "GitHub",
-      "ask": "اطرح سؤالًا"
+      "ask": "اطرح سؤالًا",
+      "cv-university": "تنزيلات السيرة الذاتية الجامعية"
     }
   },
   "cvDocument": {
