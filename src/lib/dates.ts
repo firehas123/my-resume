@@ -7,7 +7,7 @@ type Translate = (key: string, values?: Record<string, string | number>) => stri
 
 const monthFormats = new Map<string, Intl.DateTimeFormat>();
 
-/** "2024-12" -> "Dec 2024" (en), "Dez. 2024" (de), "déc. 2024" (fr). Anything else is shown as is. */
+/** "2024-12" -> "Dec 2024" (en), "Dez. 2024" (de), "déc. 2024" (fr). Anything else (a year only, "2026") is shown as is. */
 export function formatMonth(value: string, intl: string): string {
   const match = /^(\d{4})-(\d{2})$/.exec(value);
   if (!match) return value;
@@ -28,9 +28,11 @@ export function formatRange(start: string, end: string | null, intl: string, t: 
 /**
  * Length of a job, counting both the first and the last month, the way
  * LinkedIn does: "1 yr 6 mos", "3 mos", "2 yrs". A missing end means "until
- * now" (the date the site was built).
+ * now" (the date the site was built). An end with a year only gives "".
  */
 export function formatDuration(start: string, end: string | null, intl: string, t: Translate, now = new Date()): string {
+  // An end known only by its year ("2026"): the length is unknown, so none is shown.
+  if (end && end !== "present" && !/^\d{4}-\d{2}$/.test(end)) return "";
   const [sy, sm] = start.split("-").map(Number);
   const [ey, em] = end && /^\d{4}-\d{2}$/.test(end) ? end.split("-").map(Number) : [now.getUTCFullYear(), now.getUTCMonth() + 1];
   const months = Math.max(1, ey * 12 + em - (sy * 12 + sm) + 1);

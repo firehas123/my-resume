@@ -30,3 +30,14 @@ website; the site uses neutral, true wording until an item is done.
   Spanish CVs are already a full A4 page: one more skill pushes them onto a second page.
   To add them, remove `"cv": false` and make room in the CV (for example shorter
   bullets in French and Spanish).
+- **Zertificon: last working day.** The job has ended; the site and CVs show
+  "Dec 2024 – 2026" until the month is known. Then set `"end": "2026-MM"` for Zertificon
+  in `src/data/profile.json` (the job length appears again by itself). Open request in the
+  task inbox: "last working day at Zertificon".
+- **FAU courses and grades for the university CV (optional).** The CV for university jobs
+  (`cv-university-en.pdf`) shows the M.Sc. without courses or grades, because none are in
+  the data yet. To add them, give the course names (and grades, if you want them shown).
+- **Check the machine-translated texts from 4 Dec 2026** (fr, es, it, nl, tr, ar; German
+  too): the teaching assistant entry in `src/data/profile.json` (role, period, summary,
+  highlights, cvLine), the skill "Teaching and mentoring", and `cv.forIndustry`,
+  `cv.forUniversity`, `stats.eventNames.cv-university` in `messages/<code>.json`.

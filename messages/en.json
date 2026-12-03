@@ -28,6 +28,8 @@
   "cv": {
     "download": "Download CV",
     "downloadShort": "CV",
+    "forIndustry": "CV for industry jobs",
+    "forUniversity": "CV for university jobs",
     "fileName": "{name}-CV",
     "otherLanguages": "Also available in",
     "menu": "CV in other languages",
@@ -262,7 +264,8 @@
       "cv": "CV downloads",
       "linkedin": "LinkedIn",
       "github": "GitHub",
-      "ask": "Ask me a question"
+      "ask": "Ask me a question",
+      "cv-university": "University CV downloads"
     }
   },
   "cvDocument": {

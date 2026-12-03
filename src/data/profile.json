@@ -96,14 +96,14 @@
 
   "_cvHelp": "The downloadable CVs (public/files/cv-<code>.pdf) are built from this file by `npm run cv`, which also runs during every build. cvProfile is the short Profile paragraph at the top of the CV. The CV never shows a phone number. It shows cvEmail only when cvShowEmail is true (and cvEmail is filled in), and the photo cvPhoto only when cvShowPhoto is true. A file public/files/europass-cv-<code>.pdf, if you add one, is offered in the download menu as \"Europass format\".",
   "cvProfile": {
-    "en": "Software engineer with backend experience: payment systems at i2c, microservices for the Careem Super App and an enterprise email encryption gateway at Zertificon. Currently a Master's student in Artificial Intelligence at FAU Erlangen-Nürnberg and a working student at Zertificon in Berlin.",
-    "de": "Software Engineer mit Backend-Erfahrung: Zahlungssysteme bei i2c, Microservices für die Careem Super App und ein Enterprise-Gateway für E-Mail-Verschlüsselung bei Zertificon. Derzeit Masterstudent in Künstlicher Intelligenz an der FAU Erlangen-Nürnberg und Werkstudent bei Zertificon in Berlin.",
-    "fr": "Ingénieur logiciel avec une expérience backend : systèmes de paiement chez i2c, microservices pour la Careem Super App et une passerelle de chiffrement des e-mails pour les entreprises chez Zertificon. Actuellement étudiant en master d’intelligence artificielle à la FAU Erlangen-Nürnberg et étudiant salarié chez Zertificon à Berlin.",
-    "es": "Ingeniero de software con experiencia en backend: sistemas de pago en i2c, microservices para la Careem Super App y una pasarela empresarial de cifrado de correo electrónico en Zertificon. Actualmente cursa un máster en Inteligencia Artificial en la FAU Erlangen-Nürnberg y trabaja como estudiante en Zertificon, en Berlín.",
-    "it": "Software engineer con esperienza backend: sistemi di pagamento presso i2c, microservices per la Careem Super App e un gateway enterprise di cifratura email presso Zertificon. Attualmente studente magistrale in Intelligenza Artificiale alla FAU Erlangen-Nürnberg e studente lavoratore presso Zertificon a Berlino.",
-    "nl": "Software engineer met backend-ervaring: betaalsystemen bij i2c, microservices voor de Careem Super App en een enterprise-gateway voor e-mailversleuteling bij Zertificon. Momenteel masterstudent Kunstmatige Intelligentie aan de FAU Erlangen-Nürnberg en werkstudent bij Zertificon in Berlijn.",
-    "tr": "Backend deneyimine sahip yazılım mühendisi: i2c'de ödeme sistemleri, Careem Super App için microservices ve Zertificon'da kurumsal e-posta şifreleme ağ geçidi. Şu anda FAU Erlangen-Nürnberg'de Yapay Zekâ yüksek lisans öğrencisi ve Berlin'deki Zertificon'da çalışan öğrenci.",
-    "ar": "مهندس برمجيات ذو خبرة في الـ Backend: أنظمة الدفع في i2c، وMicroservices لتطبيق Careem Super App، وبوابة مؤسسية لتشفير البريد الإلكتروني في Zertificon. حاليًا طالب ماجستير في الذكاء الاصطناعي في جامعة FAU Erlangen-Nürnberg، وطالب عامل في Zertificon في برلين."
+    "en": "Software engineer with backend experience: payment systems at i2c, microservices for the Careem Super App and an enterprise email encryption gateway at Zertificon. Currently a Master's student in Artificial Intelligence at FAU Erlangen-Nürnberg.",
+    "de": "Software Engineer mit Backend-Erfahrung: Zahlungssysteme bei i2c, Microservices für die Careem Super App und ein Enterprise-Gateway für E-Mail-Verschlüsselung bei Zertificon. Derzeit Masterstudent in Künstlicher Intelligenz an der FAU Erlangen-Nürnberg.",
+    "fr": "Ingénieur logiciel avec une expérience backend : systèmes de paiement chez i2c, microservices pour la Careem Super App et une passerelle de chiffrement des e-mails pour les entreprises chez Zertificon. Actuellement étudiant en master d’intelligence artificielle à la FAU Erlangen-Nürnberg.",
+    "es": "Ingeniero de software con experiencia en backend: sistemas de pago en i2c, microservices para la Careem Super App y una pasarela empresarial de cifrado de correo electrónico en Zertificon. Actualmente cursa un máster en Inteligencia Artificial en la FAU Erlangen-Nürnberg.",
+    "it": "Software engineer con esperienza backend: sistemi di pagamento presso i2c, microservices per la Careem Super App e un gateway enterprise di cifratura email presso Zertificon. Attualmente studente magistrale in Intelligenza Artificiale alla FAU Erlangen-Nürnberg.",
+    "nl": "Software engineer met backend-ervaring: betaalsystemen bij i2c, microservices voor de Careem Super App en een enterprise-gateway voor e-mailversleuteling bij Zertificon. Momenteel masterstudent Kunstmatige Intelligentie aan de FAU Erlangen-Nürnberg.",
+    "tr": "Backend deneyimine sahip yazılım mühendisi: i2c'de ödeme sistemleri, Careem Super App için microservices ve Zertificon'da kurumsal e-posta şifreleme ağ geçidi. Şu anda FAU Erlangen-Nürnberg'de Yapay Zekâ yüksek lisans öğrencisi.",
+    "ar": "مهندس برمجيات ذو خبرة في الـ Backend: أنظمة الدفع في i2c، وMicroservices لتطبيق Careem Super App، وبوابة مؤسسية لتشفير البريد الإلكتروني في Zertificon. حاليًا طالب ماجستير في الذكاء الاصطناعي في جامعة FAU Erlangen-Nürnberg."
   },
   "cvShowEmail": false,
   "cvEmail": "",
@@ -144,7 +144,8 @@
       "city": { "en": "Berlin", "de": "Berlin", "fr": "Berlin", "es": "Berlín", "it": "Berlino", "nl": "Berlijn", "tr": "Berlin", "ar": "برلين" },
       "country": { "en": "Germany", "de": "Deutschland", "fr": "Allemagne", "es": "Alemania", "it": "Germania", "nl": "Duitsland", "tr": "Almanya", "ar": "ألمانيا" },
       "start": "2024-12",
-      "end": null,
+      "_endHelp": "The job has ended. \"2026\" (year only) until the last working day is known; then set the month, e.g. \"2026-01\".",
+      "end": "2026",
       "stack": ["Java", "Spring MVC", "JPA/Hibernate", "PostgreSQL", "Liquibase", "JUnit", "Cucumber", "Docker"],
       "summary": {
         "en": "Java and Spring developer on the Z1 SecureMail Gateway, an enterprise S/MIME and PGP email encryption product.",
@@ -449,6 +450,95 @@
           "تعاون وثيق مع فريق SQA، مما سرّع إصلاح الأخطاء وقلّل العيوب بعد الإصدار."
         ]
       }
+    },
+    {
+      "_help": "No exact months are known, so \"period\" replaces the dates (no start or end). \"cvLine\" is the one short line the CVs show instead of the bullets.",
+      "company": "University of the Punjab",
+      "role": {
+        "en": "Teaching Assistant",
+        "de": "Tutor",
+        "fr": "Assistant d’enseignement",
+        "es": "Asistente de docencia",
+        "it": "Assistente alla didattica",
+        "nl": "Onderwijsassistent",
+        "tr": "Öğretim Asistanı",
+        "ar": "مساعد تدريس"
+      },
+      "city": { "en": "Lahore", "de": "Lahore", "fr": "Lahore", "es": "Lahore", "it": "Lahore", "nl": "Lahore", "tr": "Lahor", "ar": "لاهور" },
+      "country": { "en": "Pakistan", "de": "Pakistan", "fr": "Pakistan", "es": "Pakistán", "it": "Pakistan", "nl": "Pakistan", "tr": "Pakistan", "ar": "باكستان" },
+      "period": {
+        "en": "During BS IT",
+        "de": "Während des BS IT",
+        "fr": "Pendant la licence (BS IT)",
+        "es": "Durante el grado (BS IT)",
+        "it": "Durante la laurea (BS IT)",
+        "nl": "Tijdens de bachelor (BS IT)",
+        "tr": "BS IT eğitimi sırasında",
+        "ar": "خلال دراسة البكالوريوس (BS IT)"
+      },
+      "stack": ["C++", "JSP"],
+      "summary": {
+        "en": "Teaching assistant during my undergraduate studies for Programming Fundamentals (C++), Object-Oriented Programming (C++) and Web Programming (JSP).",
+        "de": "Tutor während meines Bachelorstudiums für Programming Fundamentals (C++), Object-Oriented Programming (C++) und Web Programming (JSP).",
+        "fr": "Assistant d’enseignement pendant ma licence pour les cours Programming Fundamentals (C++), Object-Oriented Programming (C++) et Web Programming (JSP).",
+        "es": "Asistente de docencia durante mi grado en las asignaturas Programming Fundamentals (C++), Object-Oriented Programming (C++) y Web Programming (JSP).",
+        "it": "Assistente alla didattica durante la laurea triennale per i corsi Programming Fundamentals (C++), Object-Oriented Programming (C++) e Web Programming (JSP).",
+        "nl": "Onderwijsassistent tijdens mijn bachelor voor de vakken Programming Fundamentals (C++), Object-Oriented Programming (C++) en Web Programming (JSP).",
+        "tr": "Lisans eğitimim sırasında Programming Fundamentals (C++), Object-Oriented Programming (C++) ve Web Programming (JSP) derslerinde öğretim asistanı.",
+        "ar": "مساعد تدريس خلال دراستي الجامعية لمقررات أساسيات البرمجة والبرمجة كائنية التوجه بلغة C++ وبرمجة الويب بتقنية JSP."
+      },
+      "highlights": {
+        "en": [
+          "Ran lab sessions and guided students through practical exercises.",
+          "Helped students understand programming concepts and get started.",
+          "Supported the course teachers with course tasks."
+        ],
+        "de": [
+          "Leitung von Laborübungen und Begleitung der Studierenden bei praktischen Aufgaben.",
+          "Unterstützung der Studierenden beim Verständnis von Programmierkonzepten und beim Einstieg.",
+          "Unterstützung der Lehrenden bei Kursaufgaben."
+        ],
+        "fr": [
+          "Animation des séances de travaux pratiques et accompagnement des étudiants dans les exercices.",
+          "Aide aux étudiants pour comprendre les concepts de programmation et bien démarrer.",
+          "Soutien aux enseignants dans les tâches liées aux cours."
+        ],
+        "es": [
+          "Dirección de sesiones de laboratorio y acompañamiento de los estudiantes en ejercicios prácticos.",
+          "Ayuda a los estudiantes para entender conceptos de programación y dar sus primeros pasos.",
+          "Apoyo a los profesores en las tareas de los cursos."
+        ],
+        "it": [
+          "Conduzione delle sessioni di laboratorio e guida degli studenti negli esercizi pratici.",
+          "Supporto agli studenti nella comprensione dei concetti di programmazione e nei primi passi.",
+          "Supporto ai docenti nelle attività dei corsi."
+        ],
+        "nl": [
+          "Practica begeleid en studenten door praktische oefeningen geleid.",
+          "Studenten geholpen programmeerconcepten te begrijpen en op weg te komen.",
+          "De docenten ondersteund bij taken rond de vakken."
+        ],
+        "tr": [
+          "Laboratuvar oturumlarının yürütülmesi ve öğrencilere uygulamalı alıştırmalarda rehberlik.",
+          "Öğrencilerin programlama kavramlarını anlamalarına ve başlamalarına yardım.",
+          "Ders sorumlularına ders görevlerinde destek."
+        ],
+        "ar": [
+          "إدارة جلسات المختبر وإرشاد الطلاب خلال التمارين العملية.",
+          "مساعدة الطلاب على فهم مفاهيم البرمجة والبدء فيها.",
+          "دعم أساتذة المقررات في مهام المقررات."
+        ]
+      },
+      "cvLine": {
+        "en": "Lab sessions and student support in C++ and JSP courses.",
+        "de": "Laborübungen und Betreuung von Studierenden in C++- und JSP-Kursen.",
+        "fr": "Travaux pratiques et accompagnement des étudiants en C++ et JSP.",
+        "es": "Laboratorios y apoyo a estudiantes en cursos de C++ y JSP.",
+        "it": "Laboratori e supporto agli studenti nei corsi di C++ e JSP.",
+        "nl": "Practica en studentbegeleiding in vakken over C++ en JSP.",
+        "tr": "C++ ve JSP derslerinde laboratuvar oturumları ve öğrenci desteği.",
+        "ar": "جلسات مختبر ودعم الطلاب في مقررات C++ وJSP."
+      }
     }
   ],
 
@@ -649,6 +739,21 @@
     { "name": "Jenkins", "size": 1, "logos": ["jenkins-plain"] },
     { "name": "Cucumber/Selenium", "size": 1, "logos": ["cucumber-plain", "selenium-original"] },
     { "name": "HTML/CSS", "size": 1, "logos": ["html5-plain", "css3-plain"] },
+    { "name": "JSP", "size": 1, "cv": false },
+    {
+      "name": {
+        "en": "Teaching and mentoring",
+        "de": "Lehre und Mentoring",
+        "fr": "Enseignement et mentorat",
+        "es": "Docencia y mentoría",
+        "it": "Didattica e mentoring",
+        "nl": "Lesgeven en mentoring",
+        "tr": "Öğretim ve mentorluk",
+        "ar": "التدريس والإرشاد"
+      },
+      "size": 1,
+      "cv": false
+    },
     {
       "name": {
         "en": "Data Structures & Algorithms",

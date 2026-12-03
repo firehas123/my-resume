@@ -28,6 +28,8 @@
   "cv": {
     "download": "Özgeçmişi indir",
     "downloadShort": "CV",
+    "forIndustry": "Sektör işleri için CV",
+    "forUniversity": "Üniversite için CV (EN)",
     "fileName": "{name}-Ozgecmis",
     "otherLanguages": "Diğer diller",
     "menu": "Diğer dillerde özgeçmiş",
@@ -262,7 +264,8 @@
       "cv": "Özgeçmiş indirmeleri",
       "linkedin": "LinkedIn",
       "github": "GitHub",
-      "ask": "Soru sorun"
+      "ask": "Soru sorun",
+      "cv-university": "Üniversite CV indirmeleri"
     }
   },
   "cvDocument": {

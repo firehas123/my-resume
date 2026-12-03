@@ -28,8 +28,14 @@ export type Job = {
   role: string;
   city: string;
   country: string;
-  start: string; // "YYYY-MM"
-  end: string | null; // null means "present"
+  /** "YYYY-MM". Left out when only a period is known (see `period`). */
+  start?: string;
+  /** "YYYY-MM", or "YYYY" when only the year is known; null means "present". */
+  end?: string | null;
+  /** Shown instead of dates when no months are known, e.g. "During BS IT". */
+  period?: string;
+  /** One short line the CVs show instead of the bullets (the teaching entry). */
+  cvLine?: string;
   /** Technologies used in this job, most important first; the same in every language. */
   stack?: string[];
   summary: string;

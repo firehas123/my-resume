@@ -54,7 +54,14 @@ export async function Experience() {
                 <LiftCard className={styles.card}>
                   <p className={styles.meta} data-job="">
                     <span className={styles.dot} aria-hidden="true" />
-                    {formatRange(job.start, job.end, intl, tDates)} · {formatDuration(job.start, job.end, intl, tDates)} · {job.city}
+                    {/* Dates, length and city; an entry without months shows its period instead. */}
+                    {[
+                      job.period ?? (job.start && formatRange(job.start, job.end ?? null, intl, tDates)),
+                      job.start && !job.period && formatDuration(job.start, job.end ?? null, intl, tDates),
+                      job.city,
+                    ]
+                      .filter(Boolean)
+                      .join(" · ")}
                   </p>
                   <h3 className={styles.company}>{job.company}</h3>
                   <p className={styles.role}>{job.role}</p>
@@ -71,6 +78,7 @@ export async function Experience() {
                   <p className={styles.summary}>
                     <Marked text={job.summary} terms={plan[0]} />
                   </p>
+                  {job.highlights.length > 0 && (
                   <details className={styles.details}>
                     {/* Native <details>: works and is readable without JavaScript;
                         the height animation is pure CSS where supported. */}
@@ -86,6 +94,7 @@ export async function Experience() {
                       ))}
                     </ul>
                   </details>
+                  )}
                 </LiftCard>
               </Reveal>
             );

@@ -86,7 +86,7 @@ export const STACK_GROUPS = [
     label: "Java ecosystem",
     color: "#c2410c",
     dark: "#fb923c",
-    names: ["Java", "Spring MVC", "Spring Boot", "JPA/Hibernate", "JUnit", "Maven", "JavaFX"],
+    names: ["Java", "Spring MVC", "Spring Boot", "JPA/Hibernate", "JUnit", "Maven", "JavaFX", "JSP"],
   },
   { id: "data", label: "Data and messaging", color: "#047857",
     dark: "#34d399", names: ["PostgreSQL", "Postgres", "Liquibase", "Kafka"] },
@@ -100,8 +100,11 @@ export const STACK_GROUPS = [
   { id: "security", label: "Security and protocols", color: "#1d4ed8",
     dark: "#60a5fa", names: ["OAuth/JWT", "ISO 8583"] },
   { id: "testing", label: "Testing", color: "#475569",
-    dark: "#94a3b8", names: ["Cucumber", "UFT"] },  { id: "ai", label: "AI", color: "#be185d",
+    dark: "#94a3b8", names: ["Cucumber", "UFT"] },
+  { id: "ai", label: "AI", color: "#be185d",
     dark: "#f472b6", names: ["LLMs"] },
+  { id: "lang", label: "Other programming languages", color: "#0e7490",
+    dark: "#22d3ee", names: ["C++"] },
 ];
 
 /**

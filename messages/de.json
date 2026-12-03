@@ -28,6 +28,8 @@
   "cv": {
     "download": "Lebenslauf herunterladen",
     "downloadShort": "CV",
+    "forIndustry": "Lebenslauf für Industriejobs",
+    "forUniversity": "Lebenslauf für Hochschuljobs (EN)",
     "fileName": "{name}-Lebenslauf",
     "otherLanguages": "Auch verfügbar auf",
     "menu": "Lebenslauf in anderen Sprachen",
@@ -262,7 +264,8 @@
       "cv": "Lebenslauf-Downloads",
       "linkedin": "LinkedIn",
       "github": "GitHub",
-      "ask": "Frage stellen"
+      "ask": "Frage stellen",
+      "cv-university": "Downloads Lebenslauf Hochschule"
     }
   },
   "cvDocument": {

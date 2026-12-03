@@ -135,6 +135,18 @@
   padding-top: 8px;
 }
 
+/* On narrow phones a long button label (some languages) wraps inside the
+   pill instead of running off the screen. */
+@media (max-width: 480px) {
+  .buttons a {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+    padding-block: 10px;
+    padding-inline: 24px;
+  }
+}
+
 
 @media (max-width: 640px) {
   .inner {

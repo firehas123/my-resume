@@ -1,5 +1,6 @@
 // The downloadable CVs: one PDF per language, built by `npm run cv` into
-// public/files/cv-<code>.pdf. A Europass CV is offered as well when the file
+// public/files/cv-<code>.pdf (English: the industry CV, see below), plus the
+// English CV for university jobs. A Europass CV is offered as well when the file
 // public/files/europass-cv-<code>.pdf exists (those are made by hand, never
 // generated). Server only: it looks at the files on disk at build time.
 
@@ -21,7 +22,12 @@ export type CvFile = {
   track: string;
 };
 
-export const cvPath = (code: Locale) => `/files/cv-${code}.pdf`;
+// English has two CVs for a kind of job (scripts/build-cv-focused.mjs). The
+// "industry" one is the English CV everywhere on the site; cv-en.pdf is still
+// built, so old links keep working.
+export const INDUSTRY_CV = "/files/cv-industry-en.pdf";
+export const UNIVERSITY_CV = "/files/cv-university-en.pdf";
+export const cvPath = (code: Locale) => (code === "en" ? INDUSTRY_CV : `/files/cv-${code}.pdf`);
 export const europassPath = (code: Locale) => `/files/europass-cv-${code}.pdf`;
 
 async function cvFile(code: Locale, href: string, suffix: string): Promise<CvFile> {
@@ -41,4 +47,10 @@ export async function cvFiles(locale: Locale) {
     ),
   );
   return { current, others, europass };
+}
+
+/** The English CV for university jobs (HiWi, research assistant). */
+export async function universityCv(): Promise<CvFile> {
+  const file = await cvFile("en", UNIVERSITY_CV, "-University");
+  return { ...file, track: "cv-university" };
 }
