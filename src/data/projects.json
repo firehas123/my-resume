@@ -38,23 +38,23 @@
     "languages": [
       {
         "name": "TypeScript",
-        "share": 53.9
+        "share": 52.1
       },
       {
         "name": "JavaScript",
-        "share": 23.7
+        "share": 26.5
       },
       {
         "name": "CSS",
-        "share": 14.8
+        "share": 14.1
       },
       {
         "name": "HTML",
-        "share": 7.6
+        "share": 7.2
       }
     ],
     "readmeSummary": "My personal site, built with Next.js (App Router, TypeScript), plain CSS Modules with CSS variables, Motion for scroll and hover animation, and a canvas dot field in the hero.",
-    "readmeOverview": "My personal site, built with Next.js (App Router, TypeScript), plain CSS Modules\nwith CSS variables, Motion for scroll and hover animation, and a canvas dot field\nin the hero.\n\nWhat it does: eight languages (English and German as working languages), projects\npulled from GitHub every day, a contact form with a captcha, its own cookie-free visit\nstatistics with a weekly backup, a downloadable CV in every language, and dark and\nlight themes.\n\n## Commands\n\n| Command         | What it does                                                                 |\n| --------------- | ---------------------------------------------------------------------------- |\n| `npm install`   | Install dependencies (once, and after pulling changes to `package.json`).    |\n| `npm run dev`   | Development server on port 3000, reachable from other devices on the network. |\n| `npm run build` | Production build (this is what Vercel runs).                                  |\n| `npm run start` | Serve the production build locally.                                           |\n| `npm run sync`  | Refresh `src/data/projects.json` from GitHub (needs the `gh` CLI, logged in). |\n| `npm run cv`    | Build one CV per language (`public/files/cv-.pdf`) from `profile.json`. Runs before every build and dev start. |\n| `npm run qr`    | Build the QR code of the site (`public/files/resume-qr.svg`, `.png`) from `src/data/qr.json`. Runs before every build and dev start; the `/qr` page and the header QR button draw the same code. |\n| `npm run i18n:check` | List texts missing or identical to English, per language.              |\n| `npm run i18n:add`   | After adding a language code: create its messages file, check its fonts. |\n| `npm test`      | Run all unit tests: tab rules, languages, right-to-left text, contact form, stats backups. |\n| `npm run stats:backup` | Back up the statistics by hand (normally the weekly workflow does it). |\n| `npm run stats:restore ` | Load such a backup into an empty statistics database.          |\n| `npm run lint`  | Check the code with ESLint.                                                   |\n\nRequires Node.js 20.9 or newer.",
+    "readmeOverview": "My personal site, built with Next.js (App Router, TypeScript), plain CSS Modules\nwith CSS variables, Motion for scroll and hover animation, and a canvas dot field\nin the hero.\n\nWhat it does: eight languages (English and German as working languages), projects\npulled from GitHub every day, a contact form with a captcha, its own cookie-free visit\nstatistics with a weekly backup, a downloadable CV in every language, and dark and\nlight themes.\n\n### Preview on another device (for example a Mac on the same Wi-Fi)\n\n`npm run dev` listens on all network interfaces. Open `http://:3000`\non the other device, for example `http://192.168.0.67:3000`. If the IP changes,\nalso update `allowedDevOrigins` in `next.config.ts`.\n\n### Update my details\n\nEdit `src/data/profile.json`. Open items that still need my input are listed in\n`TODO.md`.\n\n- **The CVs** are built from the same data as the site, one per language, before every\n  build (`npm run cv` to do it by hand). No phone number; an email address only if\n  `\"cvShowEmail\": true` and `\"cvEmail\"` is set, the photo only if `\"cvShowPhoto\": true`.\n  A file `public/files/europass-cv-.pdf`, if you add one, is offered in the\n  download menu as \"Europass format\".\n- **Two English CVs for a kind of job** (the two hero buttons): \"CV for university jobs\"\n  (`cv-university-en.pdf`: education, teaching, research interests and projects first)\n  and \"CV for industry jobs\" (`cv-industry-en.pdf`: experience, skills, projects; it is\n  also the English CV in the download menu). Which projects, skill groups and sections go\n  in, and in what order, is in `src/data/cv-focused.json`; all texts come from\n  `profile.json` and `overrides.json`.\n- **An entry without exact months** (the teaching assistant job): `\"period\"` instead of\n  `\"start\"`/`\"end\"`, and `\"cvLine\"`, the one short line the CVs show for it. An end date\n  of just a year (`\"end\": \"2026\"`) is shown as is, without a job length.\n- **Show or hide a profile link:** set `\"show\": true` or `false` on the link (Fiverr is\n  currently `false`).\n\n### Add a longer write-up to a project page\n\nCreate `content/projects/.md` with normal Markdown.",
     "readmeImage": null,
     "isFork": false,
     "forkOf": null,
