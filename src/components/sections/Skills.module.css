@@ -59,9 +59,9 @@
 }
 
 /* Technology logos: drawn with a CSS mask, so the SVG's shape is used as-is
-   and filled with one colour. By default that is the pill's text colour; on
-   hover it becomes the technology's brand colour, when that colour is clear
-   enough on this theme's pill (otherwise it simply keeps the text colour). */
+   and filled with one colour. By default that is the pill's text colour; it
+   is the technology's brand colour, adjusted per theme to stay clearly visible
+   on the pill. */
 .icons {
   display: inline-flex;
   align-items: center;
@@ -74,7 +74,8 @@
   height: 1.15em;
   width: calc(1.15em * var(--aspect, 1));
   max-width: 2.6em;
-  background-color: currentColor;
+  /* Brand colour always; the text colour when a logo has none (unix). */
+  background-color: var(--brand, currentColor);
   -webkit-mask: var(--icon) center / contain no-repeat;
   mask: var(--icon) center / contain no-repeat;
   transition: background-color var(--dur-quick) var(--ease-out);
@@ -85,8 +86,7 @@
 }
 
 .pill:hover .icon {
-  /* Falls back to the text colour when no usable brand colour is set. */
-  background-color: var(--brand, currentColor);
+  filter: drop-shadow(0 0 4px var(--brand, transparent));
 }
 
 .small {
