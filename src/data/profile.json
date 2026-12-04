@@ -144,8 +144,7 @@
       "city": { "en": "Berlin", "de": "Berlin", "fr": "Berlin", "es": "Berlín", "it": "Berlino", "nl": "Berlijn", "tr": "Berlin", "ar": "برلين" },
       "country": { "en": "Germany", "de": "Deutschland", "fr": "Allemagne", "es": "Alemania", "it": "Germania", "nl": "Duitsland", "tr": "Almanya", "ar": "ألمانيا" },
       "start": "2024-12",
-      "_endHelp": "The job has ended. \"2026\" (year only) until the last working day is known; then set the month, e.g. \"2026-01\".",
-      "end": "2026",
+      "end": "2027-01",
       "stack": ["Java", "Spring MVC", "JPA/Hibernate", "PostgreSQL", "Liquibase", "JUnit", "Cucumber", "Docker"],
       "summary": {
         "en": "Java and Spring developer on the Z1 SecureMail Gateway, an enterprise S/MIME and PGP email encryption product.",

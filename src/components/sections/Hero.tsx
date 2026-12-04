@@ -18,7 +18,9 @@ import styles from "./Hero.module.css";
  * are lowered ("lowerRoles" in languages.json); other languages keep theirs.
  */
 function statusParts(profile: Profile, t: (key: string, values?: Record<string, string>) => string, lowerRoles: boolean): string[] {
-  const job = profile.experience.find((j) => j.end === null);
+  // No end date, or an end month that has not passed yet (Zertificon until Jan 2027).
+  const thisMonth = new Date().toISOString().slice(0, 7);
+  const job = profile.experience.find((j) => j.end === null || (/^\d{4}-\d{2}$/.test(j.end ?? "") && (j.end as string) >= thisMonth));
   const study = profile.education.find((e) => e.end === "present");
   const parts = [];
   if (job) {
