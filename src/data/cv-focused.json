@@ -7,6 +7,23 @@
     "_order": "Section order, top to bottom.",
     "order": ["education", "teaching", "research", "projects", "experience", "skills", "certifications", "languages"],
     "research": ["AI security", "Large language models (LLMs)"],
+    "_education": "Current degree only: progress in ECTS and relevant FAU courses, never grades (grades go only in the attached transcript of records).",
+    "education": {
+      "progress": "80/120 ECTS",
+      "courses": [
+        "Pattern Recognition",
+        "Deep Learning",
+        "Speech and Language Processing",
+        "Artificial Intelligence I",
+        "Intent Detection and Feedback",
+        "Human-Robot Co-adaptation",
+        "Information Visualization",
+        "Methods of Advanced Data Engineering",
+        "Swarm Intelligence",
+        "Ethics and Philosophy of AI",
+        "Advanced Programming Techniques"
+      ]
+    },
     "jobBullets": 2,
     "projects": [
       { "repo": "made-project-ws2024", "title": "Air pollution and respiratory health in California" },

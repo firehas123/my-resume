@@ -39,3 +39,11 @@ test("each focused CV has every section it lists", () => {
   assert.equal(focused.university.order[0], "education");
   assert.equal(focused.industry.order.find((k) => k !== "profile"), "experience");
 });
+
+test("university CV lists FAU courses and progress without grades; industry CV has the degree line only", () => {
+  const ed = focused.university.education;
+  assert.equal(ed.progress, "80/120 ECTS");
+  assert.equal(ed.courses.length, 11);
+  for (const c of ed.courses) assert.doesNotMatch(c, /\d[.,]\d|\(\d\)|grade|note/i, `no grade in "${c}"`);
+  assert.equal(focused.industry.education, undefined);
+});

@@ -182,9 +182,16 @@ function buildCv(kind) {
     education: () =>
       Section(
         "Education",
-        ...profile.education.map((item, i) =>
-          h(View, { key: i, style: s.entry, wrap: false }, Heading(item.degree, range(item.start, item.end), [item.school, item.note].filter(Boolean).join(" · "))),
-        ),
+        ...profile.education.map((item, i) => {
+          // Only the current degree, only when this CV has an "education" block: ECTS progress and course names, never grades.
+          const extra = cv.education && item.end === "present" ? cv.education : null;
+          return h(
+            View,
+            { key: i, style: s.entry, wrap: false },
+            Heading(item.degree, range(item.start, item.end), [item.school, item.note, extra?.progress].filter(Boolean).join(" · ")),
+            extra?.courses?.length ? h(Text, { style: s.sub }, `Relevant courses: ${extra.courses.join(" · ")}`) : null,
+          );
+        }),
       ),
 
     projects: () =>
