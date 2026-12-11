@@ -38,19 +38,19 @@
     "languages": [
       {
         "name": "TypeScript",
-        "share": 52.2
+        "share": 52.6
       },
       {
         "name": "JavaScript",
-        "share": 26.5
+        "share": 26.4
       },
       {
         "name": "CSS",
-        "share": 14
+        "share": 13.9
       },
       {
         "name": "HTML",
-        "share": 7.2
+        "share": 7.1
       }
     ],
     "readmeSummary": "My personal site, built with Next.js (App Router, TypeScript), plain CSS Modules with CSS variables, Motion for scroll and hover animation, and a canvas dot field in the hero.",
