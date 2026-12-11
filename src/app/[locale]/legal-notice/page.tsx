@@ -12,7 +12,12 @@ import { PageTransition } from "@/components/motion/PageTransition";
 export async function generateMetadata({ params }: PageProps<"/[locale]/legal-notice">): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "legal" });
-  return { title: t("legalNoticeTitle"), alternates: alternates("/legal-notice", locale, LEGAL_LANGUAGES) };
+  // These pages exist in English and German only.
+  const description =
+    locale === "de"
+      ? "Wer die Website von Muhammad Hassan Chattha betreibt und wie Sie Kontakt aufnehmen: Impressum nach deutschem Recht."
+      : "Who runs the website of Muhammad Hassan Chattha and how to get in touch: the legal notice (Impressum) required in Germany.";
+  return { title: t("legalNoticeTitle"), description, alternates: alternates("/legal-notice", locale, LEGAL_LANGUAGES) };
 }
 
 export default async function LegalNoticePage({ params }: PageProps<"/[locale]/legal-notice">) {

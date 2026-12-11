@@ -12,7 +12,12 @@ import { PageTransition } from "@/components/motion/PageTransition";
 export async function generateMetadata({ params }: PageProps<"/[locale]/privacy">): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "legal" });
-  return { title: t("privacyTitle"), alternates: alternates("/privacy", locale, LEGAL_LANGUAGES) };
+  // These pages exist in English and German only.
+  const description =
+    locale === "de"
+      ? "Was diese Website bei einem Besuch oder einer Nachricht speichert, warum, und welche Rechte Sie an Ihren Daten haben."
+      : "What this website stores when you visit it or write a message, why, and what rights you have over your data.";
+  return { title: t("privacyTitle"), description, alternates: alternates("/privacy", locale, LEGAL_LANGUAGES) };
 }
 
 export default async function PrivacyPage({ params }: PageProps<"/[locale]/privacy">) {

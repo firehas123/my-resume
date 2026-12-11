@@ -3,8 +3,9 @@ import { getTranslations } from "next-intl/server";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { contactSetup } from "@/lib/contact";
 import { languageInfo } from "@/i18n/config";
-import { findLink, visibleLinks } from "@/lib/profile";
-import { alternates } from "@/lib/seo";
+import { contactJsonLd, jsonLdText } from "@/lib/jsonLd";
+import { findLink, profileFor, visibleLinks } from "@/lib/profile";
+import { alternates, clipDescription } from "@/lib/seo";
 import { trackName } from "@/lib/stats/track";
 import styles from "./page.module.css";
 import { PageTransition } from "@/components/motion/PageTransition";
@@ -12,7 +13,10 @@ import { PageTransition } from "@/components/motion/PageTransition";
 export async function generateMetadata({ params }: PageProps<"/[locale]/contact">): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "contact" });
-  return { title: t("metaTitle"), description: t("metaDescription"), alternates: alternates("/contact", locale) };
+  const { name, title } = profileFor(locale);
+  // Who, and what to write about: "Contact: Name, Software engineer. About a role, ..."
+  const description = clipDescription(`${t("metaTitle")}: ${name}, ${title}. ${t("lead")}`);
+  return { title: t("metaTitle"), description, alternates: alternates("/contact", locale) };
 }
 
 export default async function ContactPage({ params }: PageProps<"/[locale]/contact">) {
@@ -27,6 +31,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
 
   return (
     <PageTransition>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdText(contactJsonLd(locale, t("metaTitle"))) }} />
       <section className={styles.page} aria-labelledby="contact-title">
         <div className={`container ${styles.inner}`}>
           <div className={styles.intro}>

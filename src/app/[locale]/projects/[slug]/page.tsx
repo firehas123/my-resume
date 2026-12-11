@@ -10,9 +10,10 @@ import { ProjectTile } from "@/components/ui/ProjectTile";
 import { PlatformMarks } from "@/components/ui/PlatformMarks";
 import { languageInfo } from "@/i18n/config";
 import { Link } from "@/i18n/navigation";
+import { jsonLdText, projectJsonLd } from "@/lib/jsonLd";
 import { profileFor } from "@/lib/profile";
 import { formatLanguage, getProject, getProjects, getWriteupHtml, STORES } from "@/lib/projects";
-import { alternates } from "@/lib/seo";
+import { alternates, clipDescription } from "@/lib/seo";
 import styles from "./page.module.css";
 import { PageTransition } from "@/components/motion/PageTransition";
 
@@ -30,7 +31,9 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/projects
   if (!project) return {};
   const t = await getTranslations({ locale, namespace: "project" });
   const group = groupName(project.group, await getTranslations({ locale, namespace: "projects.groups" }));
-  const description = project.summary || t("metaDescription", { title: project.title, group });
+  const about = t("metaDescription", { title: project.title, group });
+  // A very short summary gets the general sentence in front of it.
+  const description = clipDescription(project.summary.length >= 60 ? project.summary : project.summary ? `${about} ${project.summary}` : about);
   const title = `${project.title} · ${profileFor(locale).shortName}`;
   // Own title and description in link previews; the image is this page's
   // generated share image (./opengraph-image.tsx).
@@ -62,6 +65,7 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
 
   return (
     <PageTransition>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdText(projectJsonLd(project, locale)) }} />
       <article className={styles.page}>
         <div className={`container ${styles.inner}`}>
           <Link href={{ pathname: "/", query: { tab: project.group }, hash: "projects" }} className={`u-link ${styles.back}`}>

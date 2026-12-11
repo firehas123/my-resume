@@ -23,3 +23,11 @@ export function languageAlternates(href: Href, languages: Locale[] = LANGUAGES):
 export function alternates(href: Href, locale: Locale, languages?: Locale[]): Metadata["alternates"] {
   return { canonical: absoluteUrl(href, locale), languages: languageAlternates(href, languages) };
 }
+
+/** A meta description of at most `max` characters, cut at a word. */
+export function clipDescription(text: string, max = 158): string {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max - 1);
+  return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[\s,;:.(–-]+$/, "")}…`;
+}
