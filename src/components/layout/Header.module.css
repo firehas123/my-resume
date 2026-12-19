@@ -248,11 +248,34 @@
     margin-inline-start: 0;
   }
 
-  /* Left-aligned like a line of text: a language with longer words wraps
-     to a second line that reads naturally. */
+  /* One row that scrolls sideways (six sections do not fit a phone in any
+     language). The end fades out to show there is more; the extra end
+     padding lets the last link scroll fully out of the fade. */
+  .nav {
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent);
+  }
+
+  .nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  :global([dir="rtl"]) .nav {
+    -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 36px), transparent);
+    mask-image: linear-gradient(to left, #000 calc(100% - 36px), transparent);
+  }
+
   .links {
     justify-content: flex-start;
+    flex-wrap: nowrap;
     gap: 0 18px;
+    padding-inline-end: 36px;
+  }
+
+  .link {
+    white-space: nowrap;
   }
 }
 
