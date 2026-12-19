@@ -67,7 +67,12 @@ export async function Hero() {
             <span className={`${styles.line} ${styles.accent}`}>{lineTwo}</span>
           </h1>
           <p className={styles.pitch}>{profile.intro.pitch}</p>
-          <div className={styles.buttons}>
+          {/* "Currently": studies, then when and where I can start. */}
+          <p className={styles.currently}>
+            <span className={styles.currentlyLabel}>{t("currently")}</span>
+            <span>{profile.availability}</span>
+          </p>
+          <div className={styles.buttons} data-print="hide">
             {/* Two CVs: industry (in the page's language, others in its menu)
                 and university jobs (English only). */}
             <CvDownload {...cv} icon magnetic label={tCv("forIndustry")} />

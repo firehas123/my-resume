@@ -1,0 +1,174 @@
+.work {
+  background: var(--bg);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  padding-block: 112px 64px;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 760px;
+}
+
+.lead {
+  color: var(--muted);
+  font-size: 19px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 40px 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  min-width: 0;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.shot {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--media-bg);
+  box-shadow: 0 1px 0 var(--line);
+  margin-bottom: 8px;
+}
+
+.shot img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top left;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .shot img {
+    transition: transform var(--dur-standard) var(--ease-out);
+  }
+
+  .shot:hover img {
+    transform: scale(1.02);
+  }
+}
+
+.name {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.name a {
+  color: var(--text);
+  display: inline-block;
+  min-height: 44px;
+  padding-block: 6px;
+}
+
+.name a:hover {
+  color: var(--accent);
+}
+
+.summary {
+  color: var(--text);
+  font-size: 17px;
+}
+
+.stack,
+.url {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.url {
+  display: none; /* shown on paper only, where the link cannot be clicked */
+}
+
+.private {
+  border-top: 1px solid var(--line);
+  padding-top: 32px;
+}
+
+.privateTitle {
+  font-size: 15px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+
+.privateList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.privateList li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 17px;
+}
+
+@media print {
+  .inner {
+    padding-block: 0;
+    gap: 12px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 20px;
+  }
+
+  .shot {
+    display: none;
+  }
+
+  .url {
+    display: block;
+  }
+
+  .card {
+    gap: 2px;
+    break-inside: avoid;
+  }
+
+  .name {
+    font-size: 15pt;
+  }
+
+  .name a {
+    min-height: 0;
+    padding: 0;
+  }
+
+  .summary,
+  .privateList li {
+    font-size: 10.5pt;
+  }
+}

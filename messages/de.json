@@ -15,7 +15,8 @@
     "experience": "Erfahrung",
     "projects": "Projekte",
     "skills": "Kenntnisse",
-    "contact": "Kontakt"
+    "contact": "Kontakt",
+    "work": "Apps"
   },
   "theme": {
     "toLight": "Zum hellen Design wechseln",
@@ -44,7 +45,9 @@
   },
   "hero": {
     "statusJob": "{role} bei {company}",
-    "seeProjects": "Projekte ansehen"
+    "seeProjects": "Projekte ansehen",
+    "currently": "Aktuell",
+    "availabilityLabel": "Verfügbarkeit"
   },
   "companies": {
     "title": "Unternehmen, für die ich gearbeitet habe"
@@ -57,6 +60,14 @@
     "showDetails": "Details anzeigen",
     "hideDetails": "Details ausblenden",
     "stack": "Tech-Stack"
+  },
+  "liveWork": {
+    "eyebrow": "Live-Projekte",
+    "title": "Laufen schon heute.",
+    "lead": "Apps, die ich neben dem Studium unter MHC Labs selbst entworfen, gebaut und betrieben habe. Kostenlos zum Ausprobieren.",
+    "open": "{name} öffnen",
+    "stack": "Gebaut mit",
+    "privateTitle": "Private Werkzeuge, die ich für mich gebaut habe"
   },
   "projects": {
     "title": "Was ich gebaut habe.",
@@ -280,7 +291,8 @@
     "translated": "Zur besseren Lesbarkeit übersetzt. Arbeitssprachen: {languages}.",
     "roleAt": "{role}, {company}",
     "place": "{city}, {country}",
-    "stack": "Tech-Stack:"
+    "stack": "Tech-Stack:",
+    "liveWork": "Live-Projekte"
   },
   "qr": {
     "metaTitle": "QR-Code",

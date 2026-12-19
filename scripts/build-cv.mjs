@@ -58,7 +58,7 @@ const SITE_URL = (
 
 // Colours from globals.css (light theme): text, muted text, the one accent,
 // hairline. All dark enough to print well in black and white.
-const COLOR = { text: "#0a0a0c", muted: "#55555c", accent: "#0b7a54", line: "#dcdce0" };
+const COLOR = { text: "#17140f", muted: "#5d554b", accent: "#34434e", line: "#e2dacd" };
 
 
 // ---------------------------------------------------------------------------
@@ -149,7 +149,7 @@ function buildCv(code) {
     // No ligatures in Latin text: Manrope joins "fi", "ff" and "tt" into one
     // glyph, and many job-portal parsers then read "Chattha" as "Chatha" or
     // "firehas123" as "frehas123". Joined scripts (Arabic) keep theirs, they need them.
-    page: { ...(joined ? {} : { fontFeatureSettings: NO_LIGATURES }), fontFamily: family, fontSize: 8.7, lineHeight: joined ? 1.45 : 1.32, color: COLOR.text, paddingVertical: 26, paddingHorizontal: 36, textAlign: align },
+    page: { ...(joined ? {} : { fontFeatureSettings: NO_LIGATURES }), fontFamily: family, fontSize: 8.7, lineHeight: joined ? 1.45 : 1.32, color: COLOR.text, paddingVertical: 22, paddingHorizontal: 36, textAlign: align },
     docHeading: { fontSize: 7.5, fontWeight: 700, letterSpacing: joined ? 0 : 1.4, textTransform: joined ? "none" : "uppercase", color: COLOR.muted, marginBottom: 4 },
     headerRow: { flexDirection: row, justifyContent: "space-between", alignItems: "flex-start" },
     name: { fontSize: 22, lineHeight: 1.15, fontWeight: 800, letterSpacing: joined ? 0 : -0.4 },
@@ -159,7 +159,7 @@ function buildCv(code) {
     link: { color: COLOR.muted, textDecoration: "none" },
     photo: { width: 64, height: 64, borderRadius: 32, objectFit: "cover" },
     translated: { marginTop: 6, paddingTop: 4, borderTopWidth: 1, borderTopColor: COLOR.line, fontSize: 8, color: COLOR.muted },
-    section: { marginTop: 7 },
+    section: { marginTop: 6 },
     heading: {
       fontSize: 8,
       fontWeight: 800,
@@ -286,6 +286,7 @@ function buildCv(code) {
   ].filter(Boolean);
   const contact = contactParts.flatMap((part, i) => (i === 0 ? [part] : [h(Text, { key: `sep-${i}`, style: s.separator }, "|"), part]));
 
+  const liveApps = rtl ? [] : (profile.liveWork ?? []).filter((w) => w.url);
   const photoFile = profile.cvShowPhoto && profile.cvPhoto ? join(ROOT, "public", profile.cvPhoto) : null;
   const header = h(
     View,
@@ -298,8 +299,21 @@ function buildCv(code) {
         { style: { flex: 1 } },
         T(s.docHeading, words.heading),
         T(s.name, profile.name),
-        T(s.tagline, profile.title),
+        // "Software Engineer · Open to work from 6 Jan 2027, anywhere in the EU" (one line).
+        T(s.tagline, [profile.title, profile.availability].filter(Boolean).join("  ·  ")),
         h(View, { style: s.contact }, ...contact),
+        // My own live apps (profile.json "liveWork"): one line of linked
+        // names, no heading, so the CV stays on one page. Private tools are left out.
+        liveApps.length > 0 &&
+          h(
+            Text,
+            { style: { marginTop: 3, fontSize: 8.5 } },
+            h(Text, { style: [s.strong, { color: COLOR.muted }] }, `${words.liveWork}: `),
+            ...liveApps.flatMap((w, i) => [
+              i > 0 ? h(Text, { key: `sep-${i}`, style: s.muted }, "  ·  ") : null,
+              h(Link, { key: `l-${i}`, style: { color: COLOR.accent, fontWeight: 700, textDecoration: "none" }, src: w.url }, w.name),
+            ]),
+          ),
       ),
       photoFile && existsSync(photoFile) ? h(Image, { style: s.photo, src: photoFile }) : null,
     ),
@@ -376,7 +390,10 @@ function buildCv(code) {
   const certifications = Section(
     words.certifications,
     ...profile.certifications.map((c, i) =>
-      h(View, { key: i, style: s.item, wrap: false }, T(s.strong, c.name), T(s.muted, c.detail)),
+      // Name and detail on one line (wrapping when long) to keep the CV on one page.
+      rtl
+        ? h(View, { key: i, style: s.item, wrap: false }, T(s.strong, c.name), T(s.muted, c.detail))
+        : h(View, { key: i, style: s.item, wrap: false }, h(Text, null, h(Text, { style: s.strong }, c.name), h(Text, { style: s.muted }, `  ${c.detail}`))),
     ),
   );
 

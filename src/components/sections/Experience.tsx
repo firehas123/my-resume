@@ -79,7 +79,7 @@ export async function Experience() {
                     <Marked text={job.summary} terms={plan[0]} />
                   </p>
                   {job.highlights.length > 0 && (
-                  <details className={styles.details}>
+                  <details className={styles.details} data-print="hide">
                     {/* Native <details>: works and is readable without JavaScript;
                         the height animation is pure CSS where supported. */}
                     <summary>

@@ -5,7 +5,7 @@
     "file": "cv-university-en.pdf",
     "title": "M.Sc. Artificial Intelligence student · Software Engineer",
     "_order": "Section order, top to bottom.",
-    "order": ["education", "teaching", "research", "projects", "experience", "skills", "certifications", "languages"],
+    "order": ["education", "teaching", "research", "projects", "liveWork", "experience", "skills", "certifications", "languages"],
     "research": ["AI security", "Large language models (LLMs)"],
     "_education": "Current degree only: progress in ECTS and relevant FAU courses, never grades (grades go only in the attached transcript of records).",
     "education": {
@@ -45,7 +45,7 @@
   "industry": {
     "file": "cv-industry-en.pdf",
     "title": "Software Engineer · Backend, DevOps, LLM applications",
-    "order": ["profile", "experience", "skills", "projects", "education", "certifications", "languages"],
+    "order": ["profile", "experience", "liveWork", "skills", "projects", "education", "certifications", "languages"],
     "jobBullets": null,
     "projects": [
       { "repo": "my-resume", "title": "Personal website in eight languages" },

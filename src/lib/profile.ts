@@ -52,6 +52,17 @@ export type Education = {
   note?: string;
 };
 
+/** One of my own live apps. url null = private: described only, never linked. */
+export type LiveWork = {
+  id: string;
+  name: string;
+  url: string | null;
+  /** Screenshot in public/work/, 960x600 webp; null for private tools. */
+  image: string | null;
+  stack: string[];
+  summary: string;
+};
+
 export type Certification = { name: string; detail: string };
 export type Language = { name: string; level?: string };
 export type Skill = {
@@ -72,6 +83,9 @@ export type Profile = {
   city: string;
   location: string;
   intro: { headline: [string, string]; pitch: string };
+  /** "Open to work from 6 Jan 2027, anywhere in the EU": the hero's "Currently" line and the CV header. */
+  availability: string;
+  liveWork: LiveWork[];
   /** statements: short lines shown one per line; the last one is in the accent colour. */
   about: { headline: string; statements: string[]; image: string; imageAlt: string };
   /** The Profile paragraph at the top of the CV. */

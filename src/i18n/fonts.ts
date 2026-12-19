@@ -1,18 +1,33 @@
-// Fonts per script. Manrope is the site's font for every language; scripts
+// Fonts per script. Geist is the site's text font for every language; scripts
 // it does not cover get a matching typeface after it in the font stack.
 // Next downloads all fonts at build time and serves them from this domain,
 // so visitors never contact Google. The extra fonts are not preloaded: the
 // browser only downloads a file when a page actually uses its letters, so
 // Arabic is only fetched on Arabic pages.
 
-import { Cairo, Manrope } from "next/font/google";
+import { Cairo, Fraunces, Geist, Geist_Mono } from "next/font/google";
 import config from "./languages.json";
 
-const manrope = Manrope({
+// Design v2 (MHC design language): Geist for text, Fraunces for headings
+// (with an italic accent line), Geist Mono for small overlines and stacks.
+const text = Geist({
   subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-manrope",
+  variable: "--font-text",
   display: "swap",
+});
+
+const display = Fraunces({
+  subsets: ["latin", "latin-ext"],
+  style: ["normal", "italic"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const mono = Geist_Mono({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-mono",
+  display: "swap",
+  preload: false,
 });
 
 // Arabic script (ar, ur): Cairo, a geometric Arabic typeface with the same
@@ -38,5 +53,5 @@ const scripts = config.scripts as Record<string, { site: string | null }>;
 export function fontClassNames(script: string): string {
   const site = scripts[script]?.site;
   const extra = site ? SCRIPT_FONTS[site]?.variable : undefined;
-  return [manrope.variable, extra].filter(Boolean).join(" ");
+  return [text.variable, display.variable, mono.variable, extra].filter(Boolean).join(" ");
 }

@@ -17,7 +17,7 @@ export async function CompanyStrip() {
   }));
 
   return (
-    <section className={styles.strip} aria-labelledby="companies-title">
+    <section className={styles.strip} aria-labelledby="companies-title" data-print="hide">
       {/* Arrives as the hero eases back. */}
       <Reveal>
         <div className="container">

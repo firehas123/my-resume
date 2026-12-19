@@ -33,8 +33,7 @@ export async function Projects() {
   return (
     <section
       id="projects"
-      className={`blend-top ${styles.projects}`}
-      style={{ "--blend-from": "var(--band-light-bg)" } as React.CSSProperties}
+      className={styles.projects}
       aria-labelledby="projects-title"
     >
       <div className={`container ${styles.inner}`}>

@@ -91,7 +91,7 @@ export function ProjectTabs({ projects, groups, heading, githubUrl }: ProjectTab
     <>
       <Reveal className={styles.header}>
         {heading}
-        <div className={styles.tabs} role="group" aria-label={t("filterLabel")}>
+        <div className={styles.tabs} role="group" aria-label={t("filterLabel")} data-print="hide">
           {groups.map((group) => (
             <button
               key={group}
@@ -161,7 +161,7 @@ function ProjectCard({ project }: { project: ProjectCardData }) {
     <TiltCard className={styles.card}>
       {/* Shared with the project page: the image grows into its hero image. */}
       <ViewTransition name={`project-media-${project.slug}`} share="morph" default="none">
-        <div className={styles.media}>
+        <div className={styles.media} data-print="hide">
           {project.image ? (
             <Image src={project.image} alt="" fill sizes="(max-width: 960px) 100vw, 540px" className={styles.mediaImage} />
           ) : (

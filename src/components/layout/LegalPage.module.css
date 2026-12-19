@@ -13,8 +13,9 @@
 .title {
   font-size: clamp(40px, 6vw, 72px);
   line-height: var(--script-line-height, 1.02);
-  font-weight: 800;
-  letter-spacing: -0.035em;
+  font-family: var(--font-display), var(--font-script), Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.02em;
 }
 
 .body {
@@ -29,7 +30,8 @@
   margin-top: 16px;
   font-size: 24px;
   line-height: 1.2;
-  font-weight: 800;
+  font-family: var(--font-display), var(--font-script), Georgia, serif;
+  font-weight: 500;
   letter-spacing: -0.02em;
   color: var(--text);
 }

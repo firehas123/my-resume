@@ -15,7 +15,8 @@
     "experience": "Experience",
     "projects": "Projects",
     "skills": "Skills",
-    "contact": "Contact"
+    "contact": "Contact",
+    "work": "Apps"
   },
   "theme": {
     "toLight": "Switch to light theme",
@@ -44,7 +45,9 @@
   },
   "hero": {
     "statusJob": "{role} at {company}",
-    "seeProjects": "See projects"
+    "seeProjects": "See projects",
+    "currently": "Currently",
+    "availabilityLabel": "Availability"
   },
   "companies": {
     "title": "Companies I’ve worked with"
@@ -57,6 +60,14 @@
     "showDetails": "Show details",
     "hideDetails": "Hide details",
     "stack": "Tech stack"
+  },
+  "liveWork": {
+    "eyebrow": "Live work",
+    "title": "Running today.",
+    "lead": "Apps I designed, built and run myself under MHC Labs, alongside my studies. Free to try.",
+    "open": "Open {name}",
+    "stack": "Built with",
+    "privateTitle": "Private tools I built for myself"
   },
   "projects": {
     "title": "Things I’ve built.",
@@ -280,7 +291,8 @@
     "translated": "Translated for convenience. Working languages: {languages}.",
     "roleAt": "{role}, {company}",
     "place": "{city}, {country}",
-    "stack": "Stack:"
+    "stack": "Stack:",
+    "liveWork": "Live projects"
   },
   "qr": {
     "metaTitle": "QR code",

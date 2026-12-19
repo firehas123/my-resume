@@ -19,8 +19,9 @@
 .title {
   font-size: clamp(44px, 6vw, 80px);
   line-height: 1;
-  font-weight: 800;
-  letter-spacing: -0.04em;
+  font-family: var(--font-display), var(--font-script), Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.02em;
 }
 
 .accent {

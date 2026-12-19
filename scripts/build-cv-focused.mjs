@@ -44,7 +44,7 @@ const SITE_URL = (
   (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://my-resume-pied-tau.vercel.app")
 ).replace(/\/$/, "");
 
-const COLOR = { text: "#0a0a0c", muted: "#55555c", accent: "#0b7a54", line: "#dcdce0" };
+const COLOR = { text: "#17140f", muted: "#5d554b", accent: "#34434e", line: "#e2dacd" };
 
 for (const weight of [400, 600, 700, 800]) {
   const file = (part) => join(ROOT, "node_modules", "@fontsource", "manrope", "files", `manrope-${part}-${weight}-normal.woff`);
@@ -214,6 +214,22 @@ function buildCv(kind) {
         }),
       ),
 
+    // My own live apps (profile.json "liveWork"), with link, one line and stack.
+    liveWork: () =>
+      Section(
+        "Live projects (MHC Labs, my own apps)",
+        // One compact paragraph per app: name, link, one line. Private tools are left out.
+        ...profile.liveWork.filter((w) => w.url).map((w, i) =>
+          h(
+            Text,
+            { key: i, style: { marginBottom: 2 } },
+            h(Text, { style: s.strong }, w.name),
+            h(Text, { style: s.muted }, "  ", h(Link, { style: s.link, src: w.url }, plainUrl(w.url)), "  "),
+            w.summary,
+          ),
+        ),
+      ),
+
     skills: () => {
       const known = knownSkillNames();
       // wrap: false keeps the short skills list together on one page.
@@ -257,6 +273,7 @@ function buildCv(kind) {
     h(Text, { style: s.docHeading }, "Curriculum Vitae"),
     h(Text, { style: s.name }, profile.name),
     h(Text, { style: s.tagline }, cv.title),
+    profile.availability ? h(Text, { style: { color: COLOR.muted, fontWeight: 600, marginTop: 1 } }, profile.availability) : null,
     h(View, { style: s.contact }, ...contact),
   );
 

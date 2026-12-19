@@ -13,8 +13,9 @@
 .title {
   font-size: clamp(32px, 4vw, 48px);
   line-height: var(--script-line-height, 1.05);
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  font-family: var(--font-display), var(--font-script), Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.02em;
 }
 
 .grid {
@@ -55,8 +56,9 @@
 .heading {
   font-size: 28px;
   line-height: var(--script-line-height, 1.15);
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  font-family: var(--font-display), var(--font-script), Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.02em;
 }
 
 .muted {

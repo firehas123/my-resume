@@ -304,3 +304,25 @@ single-page site comes back on the next deploy.
   docs rely on the page to require the check, which this site does). Closing that gap
   would need a server-side check with an hCaptcha secret key, which the shared
   free-plan site key does not provide.
+
+## Redesign v2 (19 Dec 2026, branch `redesign-v2`)
+
+Waiting for Hassan's approval in the Design Review site (Now vs Proposed). Approval there
+= merge to main and deploy.
+
+- Look: MHC design language v2 (warm paper and ink, slate accent, Fraunces headings with
+  an italic second line, Geist text, Geist Mono overlines). Bands are warm ink and warm
+  paper instead of black and grey.
+- Hero: a "Currently" line: "Open to work from 6 Jan 2027, anywhere in the EU"
+  (`availability` in profile.json). The status pill still shows the job and the M.Sc.
+- New "Live work" section (nav "Apps"): Horizon, MHC Tools, Universe Zoom, Stars Tonight,
+  Steuerklar, Zusteht with screenshot, one line, stack and live link. Problem Radar, Job
+  hunter and Markets Lab are private: described, never linked. Facts only; no numbers
+  or reviews invented.
+- Print: a print stylesheet (black on white, no header, buttons, photos or skill cloud;
+  cards in two columns). The CV PDFs stay the polished one-page version.
+- CVs: the job title line now ends with the availability; a "Live projects" line of
+  linked app names sits under the contact line (all 8 one-page CVs still fit one page;
+  section spacing was tightened by 1pt and certifications are one line each). The two
+  focused English CVs get a "Live projects" section (2 pages each).
+- Not done: translations of the new texts beyond en/de (see TODO.md).

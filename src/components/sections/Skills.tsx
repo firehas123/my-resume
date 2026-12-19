@@ -17,7 +17,7 @@ export async function Skills() {
   }));
 
   return (
-    <section id="skills" className={styles.skills} aria-labelledby="skills-title">
+    <section id="skills" className={styles.skills} aria-labelledby="skills-title" data-print="hide">
       <div className={`container ${styles.inner}`}>
         <RevealText id="skills-title" className="section-title" text={t("title")} />
         <SkillCloud skills={skills} label={t("cloudLabel")} />

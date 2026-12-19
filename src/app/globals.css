@@ -6,8 +6,8 @@
 
 :root {
   /* The two accents. Changing either one is a one-line change here. */
-  --accent-bright: #5be3a8; /* dark theme and the black bands */
-  --accent-deep: #0b7a54; /* light theme and the light Experience band */
+  --accent-bright: #b9c6cf; /* dark theme and the dark bands (slate, design v2) */
+  --accent-deep: #34434e; /* light theme and the light Experience band (slate, design v2) */
 
   /* Layout */
   --container: 1120px;
@@ -49,23 +49,23 @@
 :root[data-theme="dark"],
 .band-dark {
   color-scheme: dark;
-  --bg: #000000;
-  --bg-alt: #0a0a0c;
-  --card: #141417;
+  --bg: #14120f;
+  --bg-alt: #1a1713;
+  --card: #1d1a16;
   --card-border: transparent;
-  --text: #f4f4f5;
-  --muted: #a1a1aa;
-  --line: #1f1f24;
+  --text: #f4efe6;
+  --muted: #ada395;
+  --line: #2c2822;
   --accent: var(--accent-bright);
-  --on-accent: #000000; /* text placed on an accent fill */
-  --btn-bg: #f4f4f5;
-  --btn-text: #000000;
-  --btn-outline: #3f3f46;
-  --header-bg: #0a0a0c;
-  --pill-bg: #17171b;
+  --on-accent: #14120f; /* text placed on an accent fill */
+  --btn-bg: #f4efe6;
+  --btn-text: #14120f;
+  --btn-outline: #4a443b;
+  --header-bg: #14120f;
+  --pill-bg: #1d1a16;
   --pill-border: transparent;
-  --track-bg: #141417;
-  --media-bg: #1b1b20;
+  --track-bg: #1d1a16;
+  --media-bg: #24201b;
   --error: #ff9a8f;
   --lift-shadow: 0 16px 40px rgb(0 0 0 / 0.45);
   /* Tech stack groups (chips and highlighted terms), lighter for dark surfaces.
@@ -81,23 +81,23 @@
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #f7f7f8;
-  --bg-alt: #efeff1;
-  --card: #ffffff;
-  --card-border: #e2e2e6;
-  --text: #0b0b0d;
-  --muted: #55555e;
-  --line: #e2e2e6;
+  --bg: #f7f4ee;
+  --bg-alt: #efeae0;
+  --card: #fffdf8;
+  --card-border: #e2dacd;
+  --text: #17140f;
+  --muted: #5d554b;
+  --line: #e2dacd;
   --accent: var(--accent-deep);
   --on-accent: #ffffff;
-  --btn-bg: #0b0b0d;
-  --btn-text: #ffffff;
-  --btn-outline: #c4c4cc;
-  --header-bg: #ffffff;
-  --pill-bg: #ffffff;
-  --pill-border: #e2e2e6;
-  --track-bg: #e9e9ec;
-  --media-bg: #ededf0;
+  --btn-bg: #17140f;
+  --btn-text: #f7f4ee;
+  --btn-outline: #cfc5b5;
+  --header-bg: #f7f4ee;
+  --pill-bg: #fffdf8;
+  --pill-border: #e2dacd;
+  --track-bg: #ece6da;
+  --media-bg: #ece6da;
   --error: #b42318;
   --lift-shadow: 0 16px 40px rgb(11 11 13 / 0.07);
   /* Tech stack groups, the same colours as in the CV (scripts/lib/stack.mjs). */
@@ -113,20 +113,20 @@
 /* Background of the closing "Get in touch" band and the footer. Kept out of
    the shared list above so the bands themselves inherit the theme's value. */
 :root {
-  --band-black: #000000;
+  --band-black: #0f0d0b;
   /* The page's own backgrounds, also readable inside bands (which redefine
      --bg): used by the colour blends between sections. */
-  --page-bg: #000000;
-  --page-bg-alt: #0a0a0c;
+  --page-bg: #14120f;
+  --page-bg-alt: #1a1713;
   /* The two fixed bands, the same in both themes. */
-  --band-dark-bg: #0a0a0c; /* About */
-  --band-light-bg: #f1f2f4; /* Experience */
+  --band-dark-bg: #17140f; /* About */
+  --band-light-bg: #efeae0; /* Experience */
 }
 
 :root[data-theme="light"] {
-  --band-black: #0a0a0c;
-  --page-bg: #f7f7f8;
-  --page-bg-alt: #efeff1;
+  --band-black: #17140f;
+  --page-bg: #f7f4ee;
+  --page-bg-alt: #efeae0;
 }
 
 /* Inside a black band, keep dark colours even in the light theme. */
@@ -138,17 +138,17 @@
 .band-light {
   color-scheme: light;
   --bg: var(--band-light-bg);
-  --card: #ffffff;
+  --card: #fffdf8;
   --card-border: transparent;
-  --text: #0a0a0c;
-  --muted: #52525b;
-  --line: #e2e2e6;
+  --text: #17140f;
+  --muted: #5d554b;
+  --line: #e2dacd;
   --accent: var(--accent-deep);
   --on-accent: #ffffff;
-  --btn-bg: #0a0a0c;
-  --btn-text: #ffffff;
-  --btn-outline: #c4c4cc;
-  --lift-shadow: 0 16px 40px rgb(10 10 12 / 0.07);
+  --btn-bg: #17140f;
+  --btn-text: #f7f4ee;
+  --btn-outline: #cfc5b5;
+  --lift-shadow: 0 16px 40px rgb(23 20 15 / 0.07);
   /* Tech stack groups, the same colours as in the CV (scripts/lib/stack.mjs). */
   --stack-java: #c2410c;
   --stack-data: #047857;
@@ -177,8 +177,8 @@
 }
 
 html {
-  /* The font for the language's script, after Manrope (src/i18n/fonts.ts sets
-     it for scripts Manrope does not cover, e.g. Cairo for Arabic). */
+  /* The font for the language's script, after Geist (src/i18n/fonts.ts sets
+     it for scripts Geist does not cover, e.g. Cairo for Arabic). */
   --font-script: "Segoe UI";
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -200,7 +200,7 @@ body {
   min-height: 100vh;
   background: var(--bg);
   color: var(--text);
-  font-family: var(--font-manrope), var(--font-script), "Segoe UI", Helvetica, Arial, sans-serif;
+  font-family: var(--font-text), var(--font-script), "Segoe UI", Helvetica, Arial, sans-serif;
   font-size: 18px;
   line-height: 1.55;
   font-weight: 400;
@@ -314,15 +314,20 @@ html.theme-transition *::after {
 
 /* Section headings shared by most sections */
 .section-title {
+  font-family: var(--font-display), var(--font-script), Georgia, serif;
   font-size: clamp(40px, 5.6vw, 72px);
-  line-height: var(--script-line-height, 1.02);
-  font-weight: 800;
-  letter-spacing: -0.035em;
+  line-height: var(--script-line-height, 1.04);
+  font-weight: 500;
+  letter-spacing: -0.02em;
 }
 
+/* Small mono overline above a section title (design v2). */
 .eyebrow {
-  font-size: 20px;
-  font-weight: 700;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 14px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
   color: var(--accent);
 }
 
@@ -603,3 +608,137 @@ html.theme-switching::view-transition-new(root) {
   }
 }
 
+
+/* ==========================================================================
+   Print (and "Save as PDF" from the browser)
+   One clean black-on-white document: no header, buttons, photos, motion or
+   dark bands. The CV PDFs in public/files are the polished one-page version;
+   this keeps the web page itself readable on paper too.
+   ========================================================================== */
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 14mm 16mm;
+  }
+
+  :root,
+  :root[data-theme="dark"],
+  :root[data-theme="light"],
+  .band-dark,
+  .band-light {
+    color-scheme: light;
+    --bg: #ffffff;
+    --bg-alt: #ffffff;
+    --card: #ffffff;
+    --card-border: #d6d0c4;
+    --text: #000000;
+    --muted: #3d3830;
+    --line: #d6d0c4;
+    --accent: #34434e;
+    --page-bg: #ffffff;
+    --page-bg-alt: #ffffff;
+    --band-black: #ffffff;
+    --band-dark-bg: #ffffff;
+    --band-light-bg: #ffffff;
+    --lift-shadow: none;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000;
+    font-size: 10.5pt;
+  }
+
+  header,
+  footer,
+  nav,
+  button,
+  canvas,
+  .skip-link,
+  main section.band-dark,
+  [data-print="hide"] {
+    display: none !important;
+  }
+
+  /* Motion and reveal states: everything visible, nothing moved. */
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+  }
+
+  [data-reveal],
+  [style*="opacity"] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .blend-top::before {
+    display: none;
+  }
+
+  section {
+    background: #ffffff !important;
+  }
+
+  section > .container {
+    padding-block: 10pt !important;
+    gap: 10pt !important;
+  }
+
+  .section-title {
+    font-size: 22pt;
+  }
+
+  h1 {
+    font-size: 30pt !important;
+  }
+
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  li,
+  article {
+    break-inside: avoid;
+  }
+
+  /* Cards and grids: two columns on paper, flat (CSS module class names
+     end in "__grid" / "__card"). */
+  #experience [class*="__grid"],
+  #projects [class*="__grid"] {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8pt !important;
+  }
+
+  #experience [class*="__card"],
+  #projects [class*="__card"] {
+    padding: 10pt !important;
+    border: 1px solid #d6d0c4 !important;
+    border-radius: 6pt !important;
+    min-height: 0 !important;
+    break-inside: avoid;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* The timeline line beside the experience cards. */
+  #experience [class*="__line"],
+  #projects [class*="__languageTags"],
+  #projects [class*="__links"] {
+    display: none !important;
+  }
+
+  #experience [class*="__timeline"] {
+    padding-inline-start: 0 !important;
+    margin-inline-start: 0 !important;
+  }
+}
