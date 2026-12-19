@@ -129,6 +129,12 @@
   color: var(--muted);
 }
 
+.note a {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* Styles for the Markdown write-up */
 .writeup {
   padding-top: 40px;
