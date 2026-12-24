@@ -60,6 +60,155 @@
     }
   },
 
+  "availability": {
+    "en": "Open to work from 6 Jan 2027, anywhere in the EU",
+    "de": "Ab 6. Januar 2027 verfügbar, überall in der EU"
+  },
+
+  "_liveWorkHelp": "Live work: my own apps (MHC Labs). url null = private, described only, never linked. image = screenshot in public/work/ (960x600 webp). Only en and de are written; other languages show English (see TODO.md).",
+  "liveWork": [
+    {
+      "id": "horizon",
+      "name": "Horizon",
+      "url": "https://horizon-five-xi.vercel.app",
+      "image": "/work/horizon.webp",
+      "stack": [
+        "Next.js",
+        "Supabase",
+        "next-intl",
+        "chrono-node",
+        "MCP"
+      ],
+      "summary": {
+        "en": "A student planner: type or say a plan in plain words, it becomes dated tasks; it also works as an MCP server for AI assistants.",
+        "de": "Ein Planer für Studierende: Pläne in eigenen Worten tippen oder sprechen, daraus werden Aufgaben mit Datum; auch als MCP-Server für KI-Assistenten."
+      }
+    },
+    {
+      "id": "tools",
+      "name": "MHC Tools",
+      "url": "https://mhc-tools.vercel.app",
+      "image": "/work/tools.webp",
+      "stack": [
+        "WebAssembly",
+        "ffmpeg.wasm",
+        "pdf.js",
+        "tesseract.js",
+        "transformers.js"
+      ],
+      "summary": {
+        "en": "PDF, image, video and text tools that run fully in the browser with WebAssembly, so files never leave the device.",
+        "de": "PDF-, Bild-, Video- und Text-Werkzeuge, die mit WebAssembly ganz im Browser laufen; Dateien verlassen das Gerät nie."
+      }
+    },
+    {
+      "id": "zoom",
+      "name": "Universe Zoom",
+      "url": "https://mhc-zoom.vercel.app",
+      "image": "/work/zoom.webp",
+      "stack": [
+        "three.js",
+        "astronomy-engine",
+        "TypeScript"
+      ],
+      "summary": {
+        "en": "One continuous 3D zoom from the cosmic web down to a proton, with real star and planet positions.",
+        "de": "Ein durchgehender 3D-Zoom vom kosmischen Netz bis zum Proton, mit echten Stern- und Planetenpositionen."
+      }
+    },
+    {
+      "id": "stars",
+      "name": "Stars Tonight",
+      "url": "https://mhc-stars.vercel.app",
+      "image": "/work/stars.webp",
+      "stack": [
+        "Leaflet",
+        "astronomy-engine",
+        "satellite.js"
+      ],
+      "summary": {
+        "en": "Tap any place on a map and see its sky tonight, dimmed by the real light pollution, Moon and clouds there.",
+        "de": "Einen Ort auf der Karte antippen und seinen Himmel heute Nacht sehen, gedimmt durch die echte Lichtverschmutzung, den Mond und die Wolken dort."
+      }
+    },
+    {
+      "id": "steuerklar",
+      "name": "Steuerklar",
+      "url": "https://mhc-steuerklar.vercel.app",
+      "image": "/work/steuerklar.webp",
+      "stack": [
+        "Next.js",
+        "Supabase",
+        "TypeScript"
+      ],
+      "summary": {
+        "en": "German tax return help in plain language, part of a suite of apps for everyday life in Germany.",
+        "de": "Hilfe bei der Steuererklärung in einfacher Sprache, Teil einer Reihe von Apps für den Alltag in Deutschland."
+      }
+    },
+    {
+      "id": "zusteht",
+      "name": "Zusteht",
+      "url": "https://mhc-zusteht.vercel.app",
+      "image": "/work/zusteht.webp",
+      "stack": [
+        "Next.js",
+        "Supabase",
+        "TypeScript"
+      ],
+      "summary": {
+        "en": "Shows newcomers in Germany which benefits, bonuses and free courses may apply to them, each with its official source.",
+        "de": "Zeigt Neuen in Deutschland, welche Leistungen, Boni und kostenlosen Kurse für sie in Frage kommen, jeweils mit offizieller Quelle."
+      }
+    },
+    {
+      "id": "problem-radar",
+      "name": "Problem Radar",
+      "url": null,
+      "image": null,
+      "stack": [
+        "Python",
+        "FastAPI",
+        "SQLite"
+      ],
+      "summary": {
+        "en": "Reads public tenders, job ads and SEC filings and groups them into recurring business problems worth solving. Private tool.",
+        "de": "Liest öffentliche Ausschreibungen, Stellenanzeigen und SEC-Meldungen und fasst sie zu wiederkehrenden Geschäftsproblemen zusammen. Privates Werkzeug."
+      }
+    },
+    {
+      "id": "job-hunter",
+      "name": "Job hunter",
+      "url": null,
+      "image": null,
+      "stack": [
+        "Next.js",
+        "Supabase",
+        "pdf-lib"
+      ],
+      "summary": {
+        "en": "Collects jobs from 14 countries twice a day and scores how well each one fits my CV. Private tool.",
+        "de": "Sammelt zweimal am Tag Stellen aus 14 Ländern und bewertet, wie gut jede zu meinem Lebenslauf passt. Privates Werkzeug."
+      }
+    },
+    {
+      "id": "markets-lab",
+      "name": "Markets Lab",
+      "url": null,
+      "image": null,
+      "stack": [
+        "Python",
+        "FastAPI",
+        "TimescaleDB",
+        "LightGBM"
+      ],
+      "summary": {
+        "en": "A paper-trading lab that tests classic machine-learning models on market data with fake money, no LLMs. Private tool.",
+        "de": "Ein Übungslabor, das klassische Machine-Learning-Modelle mit Spielgeld an Marktdaten testet, ohne LLMs. Privates Werkzeug."
+      }
+    }
+  ],
+
   "about": {
     "headline": {
       "en": "Easy to work with. Hard to replace.",

@@ -1,19 +1,37 @@
 /* ==========================================================================
-   Design tokens
+   Design tokens: MHC design language v3 ("premium", approved 20 Dec 2026)
    Every colour on the site comes from these variables. Components never use
-   hex values directly, so both themes stay consistent.
+   hex values directly, so both themes stay consistent. The values come from
+   the shared MHC design language (mhc-design-review/proposals/_mhc/mhc.css,
+   product "resume"): warm paper and ink, one slate accent, soft layered
+   shadows instead of hard borders.
    ========================================================================== */
 
 :root {
   /* The two accents. Changing either one is a one-line change here. */
-  --accent-bright: #5be3a8; /* dark theme and the black bands */
-  --accent-deep: #0b7a54; /* light theme and the light Experience band */
+  --accent-bright: #b9c6cf; /* dark theme and the dark bands (slate) */
+  --accent-deep: #34434e; /* light theme (slate) */
 
   /* Layout */
-  --container: 1120px;
-  --gutter: 24px;
-  --radius-card: 28px;
+  --container: 1184px; /* 74rem page width + gutters */
+  --gutter: clamp(20px, 4vw, 40px);
+  --radius-card: 24px;
   --radius-pill: 999px;
+  /* Section rhythm (v3 is roomier) and the 4px spacing steps. */
+  --section: clamp(72px, 6vw + 44px, 152px);
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 72px;
+  /* Type scale (fluid: phone value to desktop value). */
+  --fs-display: clamp(2.75rem, 1.45rem + 5.2vw, 5.6rem);
+  --fs-h2: clamp(1.75rem, 1.35rem + 1.7vw, 2.7rem);
+  --fs-h3: 1.22rem;
+  --fs-lead: clamp(1.1rem, 1.02rem + 0.45vw, 1.36rem);
   /* The QR code is always black on white, in both themes: scanners read
      dark-on-light codes reliably, inverted ones often not at all. */
   --qr-light: #ffffff;
@@ -22,11 +40,12 @@
 
   /* Motion: one shared set of timings and easings for the whole site.
      src/lib/motion.ts mirrors these for JavaScript animations; keep them equal. */
-  --dur-quick: 200ms;
-  --dur-standard: 450ms;
-  --dur-slow: 800ms;
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1); /* soft ease-out, the default */
+  --dur-quick: 220ms;
+  --dur-standard: 420ms;
+  --dur-slow: 700ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); /* expo-out: arrivals, the default */
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); /* for things that move and stop */
+  --spring: cubic-bezier(0.34, 1.45, 0.64, 1); /* small overshoot: press release, success */
 
   /* Reading direction, for the few things logical CSS properties cannot
      express (transform origins, gradients, slide directions). Right-to-left
@@ -43,31 +62,38 @@
   --dir: -1;
 }
 
-/* Dark theme (the default). `.band-dark` reuses the same values so the black
-   sections (About, Get in touch, footer) look identical in the light theme. */
+/* Dark theme. `.band-dark` reuses the same values so the ink bands (About,
+   footer) look identical in the light theme. */
 :root,
 :root[data-theme="dark"],
 .band-dark {
   color-scheme: dark;
-  --bg: #000000;
-  --bg-alt: #0a0a0c;
-  --card: #141417;
+  --bg: #100f0d;
+  --bg-alt: #161411;
+  --card: #1a1815;
   --card-border: transparent;
-  --text: #f4f4f5;
-  --muted: #a1a1aa;
-  --line: #1f1f24;
+  --text: #f3eee5;
+  --text-2: #d8d0c3; /* secondary text (leads) */
+  --muted: #aaa093;
+  --line: #2e2a25;
   --accent: var(--accent-bright);
-  --on-accent: #000000; /* text placed on an accent fill */
-  --btn-bg: #f4f4f5;
-  --btn-text: #000000;
-  --btn-outline: #3f3f46;
-  --header-bg: #0a0a0c;
-  --pill-bg: #17171b;
+  --accent-soft: #293035;
+  --on-accent: #14120f; /* text placed on an accent fill */
+  --btn-bg: #f3eee5;
+  --btn-text: #14120f;
+  --btn-outline: #474139;
+  --header-bg: color-mix(in srgb, #1a1815 76%, transparent);
+  --pill-bg: #1a1815;
   --pill-border: transparent;
-  --track-bg: #141417;
-  --media-bg: #1b1b20;
-  --error: #ff9a8f;
-  --lift-shadow: 0 16px 40px rgb(0 0 0 / 0.45);
+  --track-bg: #1a1815;
+  --media-bg: #24211c;
+  --error: #f4a39c;
+  --success: #8fd39a;
+  /* Depth: a hairline ring plus soft layered shadows instead of borders. */
+  --ring: 0 0 0 1px rgb(255 255 255 / 0.07);
+  --card-shadow: var(--ring), 0 1px 2px rgb(0 0 0 / 0.4);
+  --lift-shadow: var(--ring), 0 14px 32px -12px rgb(0 0 0 / 0.7);
+  --float-shadow: var(--ring), 0 30px 70px -20px rgb(0 0 0 / 0.85);
   /* Tech stack groups (chips and highlighted terms), lighter for dark surfaces.
      The values come from STACK_GROUPS in scripts/lib/stack.mjs (a test checks). */
   --stack-java: #fb923c;
@@ -81,25 +107,31 @@
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #f7f7f8;
-  --bg-alt: #efeff1;
+  --bg: #f6f4ef;
+  --bg-alt: #eeebe4;
   --card: #ffffff;
-  --card-border: #e2e2e6;
-  --text: #0b0b0d;
-  --muted: #55555e;
-  --line: #e2e2e6;
+  --card-border: transparent;
+  --text: #16140f;
+  --text-2: #3b372f;
+  --muted: #5f584e;
+  --line: #e6e1d7;
   --accent: var(--accent-deep);
+  --accent-soft: #e3e8eb;
   --on-accent: #ffffff;
-  --btn-bg: #0b0b0d;
-  --btn-text: #ffffff;
-  --btn-outline: #c4c4cc;
-  --header-bg: #ffffff;
+  --btn-bg: #16140f;
+  --btn-text: #fffdf9;
+  --btn-outline: #cdc5b7;
+  --header-bg: color-mix(in srgb, #ffffff 72%, transparent);
   --pill-bg: #ffffff;
-  --pill-border: #e2e2e6;
-  --track-bg: #e9e9ec;
-  --media-bg: #ededf0;
-  --error: #b42318;
-  --lift-shadow: 0 16px 40px rgb(11 11 13 / 0.07);
+  --pill-border: transparent;
+  --track-bg: #eeebe4;
+  --media-bg: #eeebe4;
+  --error: #b3261e;
+  --success: #2a6a33;
+  --ring: 0 0 0 1px rgb(22 20 15 / 0.07);
+  --card-shadow: var(--ring), 0 1px 2px rgb(22 20 15 / 0.05), 0 2px 6px -2px rgb(22 20 15 / 0.05);
+  --lift-shadow: var(--ring), 0 2px 4px -1px rgb(22 20 15 / 0.05), 0 12px 28px -10px rgb(22 20 15 / 0.16);
+  --float-shadow: var(--ring), 0 4px 8px -2px rgb(22 20 15 / 0.06), 0 28px 64px -20px rgb(22 20 15 / 0.28);
   /* Tech stack groups, the same colours as in the CV (scripts/lib/stack.mjs). */
   --stack-java: #c2410c;
   --stack-data: #047857;
@@ -110,46 +142,40 @@
   --stack-lang: #0e7490;
 }
 
-/* Background of the closing "Get in touch" band and the footer. Kept out of
-   the shared list above so the bands themselves inherit the theme's value. */
+/* Fixed backgrounds, readable inside bands (which redefine --bg). */
 :root {
-  --band-black: #000000;
-  /* The page's own backgrounds, also readable inside bands (which redefine
-     --bg): used by the colour blends between sections. */
-  --page-bg: #000000;
-  --page-bg-alt: #0a0a0c;
-  /* The two fixed bands, the same in both themes. */
-  --band-dark-bg: #0a0a0c; /* About */
-  --band-light-bg: #f1f2f4; /* Experience */
+  --band-black: #16140f; /* the ink band (footer, the contact card) */
+  --page-bg: #100f0d;
+  --page-bg-alt: #161411;
+  --band-dark-bg: #16140f; /* About */
+  --band-light-bg: #eeebe4;
 }
 
 :root[data-theme="light"] {
-  --band-black: #0a0a0c;
-  --page-bg: #f7f7f8;
-  --page-bg-alt: #efeff1;
+  --page-bg: #f6f4ef;
+  --page-bg-alt: #eeebe4;
 }
 
-/* Inside a black band, keep dark colours even in the light theme. */
+/* Inside an ink band, keep dark colours even in the light theme. */
 .band-dark {
   color-scheme: dark;
 }
 
-/* The Experience section is a light band in both themes. */
+/* Kept for old markup: a light surface in both themes. Design v3 uses no
+   light band on the home page any more (Experience follows the theme). */
 .band-light {
   color-scheme: light;
   --bg: var(--band-light-bg);
   --card: #ffffff;
-  --card-border: transparent;
-  --text: #0a0a0c;
-  --muted: #52525b;
-  --line: #e2e2e6;
+  --text: #16140f;
+  --text-2: #3b372f;
+  --muted: #5f584e;
+  --line: #e6e1d7;
   --accent: var(--accent-deep);
   --on-accent: #ffffff;
-  --btn-bg: #0a0a0c;
-  --btn-text: #ffffff;
-  --btn-outline: #c4c4cc;
-  --lift-shadow: 0 16px 40px rgb(10 10 12 / 0.07);
-  /* Tech stack groups, the same colours as in the CV (scripts/lib/stack.mjs). */
+  --btn-bg: #16140f;
+  --btn-text: #fffdf9;
+  --btn-outline: #cdc5b7;
   --stack-java: #c2410c;
   --stack-data: #047857;
   --stack-devops: #6d28d9;
@@ -177,8 +203,8 @@
 }
 
 html {
-  /* The font for the language's script, after Manrope (src/i18n/fonts.ts sets
-     it for scripts Manrope does not cover, e.g. Cairo for Arabic). */
+  /* The font for the language's script, after Geist (src/i18n/fonts.ts sets
+     it for scripts Geist does not cover, e.g. Cairo for Arabic). */
   --font-script: "Segoe UI";
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -200,12 +226,20 @@ body {
   min-height: 100vh;
   background: var(--bg);
   color: var(--text);
-  font-family: var(--font-manrope), var(--font-script), "Segoe UI", Helvetica, Arial, sans-serif;
-  font-size: 18px;
-  line-height: 1.55;
+  font-family: var(--font-text), var(--font-script), "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 16px; /* 16px minimum on phones (design v3), 17px on wide screens */
+  line-height: 1.62;
   font-weight: 400;
+  font-feature-settings: "ss01", "cv11";
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (min-width: 1100px) {
+  body {
+    font-size: 17px;
+  }
 }
 
 main {
@@ -248,7 +282,7 @@ textarea {
 
 /* Visible keyboard focus everywhere, in the accent colour. */
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2.5px solid var(--accent);
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -312,18 +346,112 @@ html.theme-transition *::after {
   color: var(--btn-text);
 }
 
-/* Section headings shared by most sections */
+/* Section headings shared by most sections (design v3: light Fraunces at a
+   large optical size, the last word in italic accent via .accent). */
 .section-title {
-  font-size: clamp(40px, 5.6vw, 72px);
-  line-height: var(--script-line-height, 1.02);
-  font-weight: 800;
-  letter-spacing: -0.035em;
+  font-family: var(--font-display), var(--font-script), Georgia, serif;
+  font-size: var(--fs-h2);
+  line-height: var(--script-line-height, 1.1);
+  font-weight: 420;
+  font-optical-sizing: auto;
+  font-variation-settings: "opsz" 144, "SOFT" 30;
+  letter-spacing: -0.018em;
+  text-wrap: balance;
 }
 
-.eyebrow {
-  font-size: 20px;
-  font-weight: 700;
+/* The italic accent phrase in headings ("Studying AI.", "worked."). */
+.accent-italic {
+  font-style: italic;
+  font-weight: 360;
   color: var(--accent);
+  font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+  letter-spacing: -0.01em;
+}
+
+/* An overline and a section title, stacked. */
+.section-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s4);
+}
+
+/* Small mono overline above a section title: a short accent line, then the
+   label in small capitals. */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7em;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  line-height: 1.2;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 20px;
+  height: 1.5px;
+  background: var(--accent);
+}
+
+/* Small surface chip (tech stacks, skills): neutral, the colour carries no
+   meaning, so it stays calm. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-alt);
+  color: var(--text-2);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+/* A floating message at the bottom of the screen ("Downloading ..."). */
+.toast {
+  position: fixed;
+  inset-inline: 0;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 90;
+  width: fit-content;
+  max-width: calc(100% - 32px);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--card) 86%, transparent);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  backdrop-filter: saturate(1.4) blur(14px);
+  box-shadow: var(--float-shadow);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.toast svg {
+  flex: none;
+  color: var(--success);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .toast {
+    animation: toast-in var(--dur-standard) var(--spring) both;
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
 }
 
 /* Small interaction details ------------------------------------------------ */
@@ -359,7 +487,8 @@ html.theme-transition *::after {
     transition-timing-function: var(--ease-out);
   }
 
-  button:not(:disabled):active {
+  button:not(:disabled):active,
+  a[data-press]:active {
     transform: scale(0.97);
   }
 
@@ -603,3 +732,137 @@ html.theme-switching::view-transition-new(root) {
   }
 }
 
+
+/* ==========================================================================
+   Print (and "Save as PDF" from the browser)
+   One clean black-on-white document: no header, buttons, photos, motion or
+   dark bands. The CV PDFs in public/files are the polished one-page version;
+   this keeps the web page itself readable on paper too.
+   ========================================================================== */
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 14mm 16mm;
+  }
+
+  :root,
+  :root[data-theme="dark"],
+  :root[data-theme="light"],
+  .band-dark,
+  .band-light {
+    color-scheme: light;
+    --bg: #ffffff;
+    --bg-alt: #ffffff;
+    --card: #ffffff;
+    --card-border: #d6d0c4;
+    --text: #000000;
+    --muted: #3d3830;
+    --line: #d6d0c4;
+    --accent: #34434e;
+    --page-bg: #ffffff;
+    --page-bg-alt: #ffffff;
+    --band-black: #ffffff;
+    --band-dark-bg: #ffffff;
+    --band-light-bg: #ffffff;
+    --lift-shadow: none;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000;
+    font-size: 10.5pt;
+  }
+
+  header,
+  footer,
+  nav,
+  button,
+  canvas,
+  .skip-link,
+  main section.band-dark,
+  [data-print="hide"] {
+    display: none !important;
+  }
+
+  /* Motion and reveal states: everything visible, nothing moved. */
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+  }
+
+  [data-reveal],
+  [style*="opacity"] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .blend-top::before {
+    display: none;
+  }
+
+  section {
+    background: #ffffff !important;
+  }
+
+  section > .container {
+    padding-block: 10pt !important;
+    gap: 10pt !important;
+  }
+
+  .section-title {
+    font-size: 22pt;
+  }
+
+  h1 {
+    font-size: 30pt !important;
+  }
+
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  li,
+  article {
+    break-inside: avoid;
+  }
+
+  /* Cards and grids: two columns on paper, flat (CSS module class names
+     end in "__grid" / "__card"). */
+  #experience [class*="__grid"],
+  #projects [class*="__grid"] {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8pt !important;
+  }
+
+  #experience [class*="__card"],
+  #projects [class*="__card"] {
+    padding: 10pt !important;
+    border: 1px solid #d6d0c4 !important;
+    border-radius: 6pt !important;
+    min-height: 0 !important;
+    break-inside: avoid;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* The timeline line beside the experience cards. */
+  #experience [class*="__line"],
+  #projects [class*="__languageTags"],
+  #projects [class*="__links"] {
+    display: none !important;
+  }
+
+  #experience [class*="__timeline"] {
+    padding-inline-start: 0 !important;
+    margin-inline-start: 0 !important;
+  }
+}

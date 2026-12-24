@@ -18,8 +18,8 @@ export async function Footer() {
   const legalLocale = language.hasLegal ? locale : "en";
 
   return (
-    // band-dark: the footer stays black in both themes.
-    <footer className={`band-dark ${styles.footer}`}>
+    // Design v3: the footer follows the theme (the ink card above it closes the page).
+    <footer className={styles.footer}>
       <div className={`container ${styles.inner}`}>
         <p>{profile.name}</p>
         <p className={styles.note}>

@@ -8,6 +8,7 @@ import { RevealText } from "@/components/motion/RevealText";
 export async function Skills() {
   const profile = await getProfile();
   const t = await getTranslations("skills");
+  const tNav = await getTranslations("nav");
   // Resolve each skill's logos here, on the server, so the browser only
   // receives plain data (icon URL, shape and hover colours).
   const skills: CloudSkill[] = profile.skills.map((skill) => ({
@@ -17,9 +18,10 @@ export async function Skills() {
   }));
 
   return (
-    <section id="skills" className={styles.skills} aria-labelledby="skills-title">
+    <section id="skills" className={styles.skills} aria-labelledby="skills-title" data-print="hide">
       <div className={`container ${styles.inner}`}>
-        <RevealText id="skills-title" className="section-title" text={t("title")} />
+        <p className="eyebrow">{tNav("skills")}</p>
+        <RevealText id="skills-title" className="section-title" text={t("title")} accentFrom={t("title").split(" ").length - 1} accentClassName="accent-italic" />
         <SkillCloud skills={skills} label={t("cloudLabel")} />
       </div>
     </section>

@@ -13,8 +13,10 @@
 .title {
   font-size: clamp(40px, 6vw, 72px);
   line-height: var(--script-line-height, 1.02);
-  font-weight: 800;
-  letter-spacing: -0.035em;
+  font-family: var(--font-display), var(--font-script), Georgia, serif;
+  font-weight: 420;
+  font-variation-settings: "opsz" 144;
+  letter-spacing: -0.02em;
 }
 
 .body {
@@ -22,14 +24,15 @@
   flex-direction: column;
   gap: 20px;
   font-size: 18px;
-  color: var(--muted);
+  color: var(--text-2);
 }
 
 .body h2 {
   margin-top: 16px;
   font-size: 24px;
   line-height: 1.2;
-  font-weight: 800;
+  font-family: var(--font-display), var(--font-script), Georgia, serif;
+  font-weight: 500;
   letter-spacing: -0.02em;
   color: var(--text);
 }
@@ -43,4 +46,16 @@
 
 .body strong {
   color: var(--text);
+}
+
+/* Links inside the text are underlined so they don't rely on colour alone. */
+.body a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+.body a:hover {
+  text-decoration-thickness: 2px;
 }

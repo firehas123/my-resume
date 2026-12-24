@@ -15,7 +15,8 @@
     "experience": "Experience",
     "projects": "Projects",
     "skills": "Skills",
-    "contact": "Contact"
+    "contact": "Contact",
+    "work": "Apps"
   },
   "theme": {
     "toLight": "Switch to light theme",
@@ -34,17 +35,21 @@
     "otherLanguages": "Also available in",
     "menu": "CV in other languages",
     "europassIn": "Europass format, {language}",
-    "close": "Close"
+    "close": "Close",
+    "downloading": "Downloading “{name}” ({type})."
   },
   "dates": {
     "present": "present",
     "range": "{start} to {end}",
     "years": "{count, plural, one {# yr} other {# yrs}}",
-    "months": "{count, plural, one {# mo} other {# mos}}"
+    "months": "{count, plural, one {# mo} other {# mos}}",
+    "contractTo": "contract to {end}"
   },
   "hero": {
     "statusJob": "{role} at {company}",
-    "seeProjects": "See projects"
+    "seeProjects": "See projects",
+    "currently": "Currently",
+    "availabilityLabel": "Availability"
   },
   "companies": {
     "title": "Companies I’ve worked with"
@@ -57,6 +62,14 @@
     "showDetails": "Show details",
     "hideDetails": "Hide details",
     "stack": "Tech stack"
+  },
+  "liveWork": {
+    "eyebrow": "Live work",
+    "title": "Running today.",
+    "lead": "Apps I designed, built and run myself under MHC Labs, alongside my studies. Free to try.",
+    "open": "Open {name}",
+    "stack": "Built with",
+    "privateTitle": "Private tools I built for myself"
   },
   "projects": {
     "title": "Things I’ve built.",
@@ -137,7 +150,10 @@
       "messageShort": "Please write a message of at least {min} characters.",
       "messageLong": "Please keep your message under {max} characters.",
       "captcha": "Please complete the check above, so I know you are not a bot."
-    }
+    },
+    "sentThanks": "Thanks, {name}.",
+    "tryAgain": "Try again",
+    "characters": "{count} of {max} characters"
   },
   "footer": {
     "updated": "Updated <date></date>",
@@ -280,7 +296,8 @@
     "translated": "Translated for convenience. Working languages: {languages}.",
     "roleAt": "{role}, {company}",
     "place": "{city}, {country}",
-    "stack": "Stack:"
+    "stack": "Stack:",
+    "liveWork": "Live projects"
   },
   "qr": {
     "metaTitle": "QR code",

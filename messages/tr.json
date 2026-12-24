@@ -34,13 +34,15 @@
     "otherLanguages": "Diğer diller",
     "menu": "Diğer dillerde özgeçmiş",
     "europassIn": "Europass formatı, {language}",
-    "close": "Kapat"
+    "close": "Kapat",
+    "downloading": "“{name}” indiriliyor ({type})."
   },
   "dates": {
     "present": "günümüz",
     "range": "{start} – {end}",
     "years": "{count, plural, other {# yıl}}",
-    "months": "{count, plural, other {# ay}}"
+    "months": "{count, plural, other {# ay}}",
+    "contractTo": "sözleşme {end} tarihine kadar"
   },
   "hero": {
     "statusJob": "{company} şirketinde {role}",
@@ -137,7 +139,10 @@
       "messageShort": "Lütfen en az {min} karakterlik bir mesaj yazın.",
       "messageLong": "Mesajınız en fazla {max} karakter olabilir.",
       "captcha": "Bot olmadığınızı bilmem için lütfen yukarıdaki doğrulamayı tamamlayın."
-    }
+    },
+    "sentThanks": "Teşekkürler, {name}.",
+    "tryAgain": "Tekrar dene",
+    "characters": "{max} karakterden {count}"
   },
   "footer": {
     "updated": "Güncelleme: <date></date>",

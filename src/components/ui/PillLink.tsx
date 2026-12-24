@@ -12,7 +12,8 @@ type PillLinkProps = {
   /** A page of this site ("/contact", { pathname: "/", hash: "projects" }), an external URL or a file. */
   href: PageHref | string;
   children: React.ReactNode;
-  variant?: "primary" | "outline";
+  /** primary = ink pill, accent = the one accent button, outline, link = text link with an arrow. */
+  variant?: "primary" | "accent" | "outline" | "link";
   size?: "small" | "large";
   /** Set to a file name to download instead of navigating (used for the CV). */
   download?: string;
@@ -40,7 +41,7 @@ export function PillLink({
   onClick,
   linkProps,
 }: PillLinkProps) {
-  const classes = [styles.pill, styles[variant], styles[size], className].filter(Boolean).join(" ");
+  const classes = (variant === "link" ? [styles.link, className] : [styles.pill, styles[variant], styles[size], className]).filter(Boolean).join(" ");
 
   if (typeof href === "string" && (download !== undefined || isExternal(href) || href.startsWith("/files/"))) {
     const external = isExternal(href);
@@ -51,6 +52,7 @@ export function PillLink({
         className={classes}
         download={download}
         data-track={track}
+        data-press=""
         onClick={onClick}
         target={external ? "_blank" : undefined}
         rel={external ? "noopener noreferrer" : undefined}
@@ -61,7 +63,7 @@ export function PillLink({
   }
 
   return (
-    <Link href={href as PageHref} className={classes} data-track={track}>
+    <Link href={href as PageHref} className={classes} data-track={track} data-press="">
       {children}
     </Link>
   );

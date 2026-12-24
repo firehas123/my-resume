@@ -1,22 +1,27 @@
+/* Pill buttons (design v3): one accent button for the first action, ink or
+   outlined pills for the rest. They lift a little on hover and compress when
+   pressed (with a short vibration on phones, see Feedback.tsx). */
 .pill {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
   border-radius: var(--radius-pill);
-  font-weight: 700;
+  font-weight: 600;
+  letter-spacing: -0.005em;
   white-space: nowrap;
   transition:
     background-color var(--dur-quick) var(--ease-out),
     border-color var(--dur-quick) var(--ease-out),
+    box-shadow var(--dur-quick) var(--ease-out),
     color var(--dur-quick) var(--ease-out),
-    transform var(--dur-quick) var(--ease-out);
+    transform var(--dur-quick) var(--spring);
 }
 
 .large {
-  min-height: 56px;
-  padding: 0 32px;
-  font-size: 18px;
+  min-height: 52px;
+  padding: 0 26px;
+  font-size: 16px;
 }
 
 .small {
@@ -35,17 +40,59 @@
   background: color-mix(in srgb, var(--btn-bg) 86%, var(--bg));
 }
 
+/* The one accent button of a screen (the hero's "CV for industry jobs"). */
+.accent,
+.accent:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 6px 18px -8px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+
+.accent:hover {
+  background: color-mix(in srgb, var(--accent) 88%, var(--text));
+}
+
 .outline,
 .outline:hover {
-  border: 1.5px solid var(--btn-outline);
+  box-shadow: inset 0 0 0 1.5px var(--btn-outline);
   color: var(--text);
 }
 
 .outline:hover {
-  border-color: var(--text);
+  box-shadow: inset 0 0 0 1.5px var(--text);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .pill:hover {
+    transform: translateY(-1px);
+  }
 }
 
 /* Pressed: a slight compress (all pill buttons). */
 .pill:active {
   transform: scale(0.97);
+}
+
+/* A plain text link with an arrow that moves on hover ("See projects"). */
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-inline: 6px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.link::after {
+  content: "→";
+  transition: transform var(--dur-quick) var(--ease-out);
+}
+
+:global([dir="rtl"]) .link::after {
+  content: "←";
+}
+
+.link:hover::after {
+  transform: translateX(calc(3px * var(--dir)));
 }

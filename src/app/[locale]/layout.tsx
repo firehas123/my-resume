@@ -9,6 +9,7 @@ import { Header } from "@/components/layout/Header";
 import { INTRO_TRAVEL_SCRIPT, IntroScreen } from "@/components/layout/IntroScreen";
 import { MotionProvider } from "@/components/ui/MotionProvider";
 import { VisitTracker } from "@/components/analytics/VisitTracker";
+import { Feedback } from "@/components/ui/Feedback";
 import { LANGUAGES, isLocale, languageInfo } from "@/i18n/config";
 import { fontClassNames } from "@/i18n/fonts";
 import { isProductionDeployment, statsEnabled } from "@/lib/env";
@@ -82,6 +83,8 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           </MotionProvider>
           {/* The site's own privacy-friendly visit counter (production only). */}
           <VisitTracker enabled={statsEnabled} />
+          {/* Download toasts and the tap vibration on phones (design v3). */}
+          <Feedback />
         </NextIntlClientProvider>
         {/* Vercel Web Analytics: only on the production deployment, never in
             previews or local development. (No Speed Insights: paid feature.) */}

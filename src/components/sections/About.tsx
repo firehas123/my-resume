@@ -9,6 +9,13 @@ import { RevealText } from "@/components/motion/RevealText";
 // Full-width black band in both themes. On wide screens the photo fills the
 // band with me on the far side and the text over the dark side nearest the
 // start of the line; on phones the photo sits above the text.
+/** Index of the first word of the second sentence (after a word ending in "." "!" or "?"); none: no accent. */
+function secondSentence(text: string): number | undefined {
+  const words = text.split(" ");
+  const end = words.findIndex((word) => /[.!?。]$/.test(word));
+  return end >= 0 && end < words.length - 1 ? end + 1 : undefined;
+}
+
 export async function About() {
   const profile = await getProfile();
   const t = await getTranslations("about");
@@ -37,15 +44,34 @@ export async function About() {
           <h2 id="about-title" className="eyebrow">
             {t("eyebrow")}
           </h2>
-          <RevealText as="p" className={styles.lead} text={profile.about.headline} />
+          {/* "Easy to work with. Hard to replace.": the second sentence in the italic accent. */}
+          <RevealText
+            as="p"
+            className={styles.lead}
+            text={profile.about.headline}
+            accentFrom={secondSentence(profile.about.headline)}
+            accentClassName="accent-italic"
+          />
           {/* One statement per line, each fading in a little after the one
-              before it; the last one is in the accent colour. */}
+              before it; the words after the first in the italic accent
+              ("Reliable by default."). */}
           <ul className={styles.statements}>
-            {profile.about.statements.map((statement, i, all) => (
-              <li key={statement} className={i === all.length - 1 ? styles.accent : undefined}>
-                <Reveal delay={0.35 + i * 0.15}>{statement}</Reveal>
-              </li>
-            ))}
+            {profile.about.statements.map((statement, i) => {
+              const space = statement.indexOf(" ");
+              return (
+                <li key={statement}>
+                  <Reveal delay={0.35 + i * 0.15}>
+                    {space > 0 ? (
+                      <>
+                        {statement.slice(0, space)} <span className="accent-italic">{statement.slice(space + 1)}</span>
+                      </>
+                    ) : (
+                      statement
+                    )}
+                  </Reveal>
+                </li>
+              );
+            })}
           </ul>
         </Reveal>
       </div>

@@ -3,6 +3,11 @@
 Everything here still needs something from you. Nothing on this list is shown on the
 website; the site uses neutral, true wording until an item is done.
 
+- **Translate the new "Live work" texts** (redesign v2): the apps' one-liners
+  (`liveWork` in `src/data/profile.json`), the availability line and the section texts
+  (`liveWork` in `messages/*.json`) exist in English and German only; fr, es, it, nl, tr
+  and ar show English there. The Arabic one-page CV leaves the live-apps line out
+  (right-to-left layout of mixed Latin names needs a check first).
 - **Switch the contact form to the server check** (about 10 minutes, two free
   accounts): hCaptcha site and secret key, a Resend API key on your Gmail address, four
   variables in Vercel, redeploy, test, then delete the old Web3Forms key. Steps: README,

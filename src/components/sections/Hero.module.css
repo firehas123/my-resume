@@ -18,7 +18,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 56px;
-  padding-block: 120px 112px;
+  padding-block: clamp(56px, 8vw, 128px) var(--section);
 }
 
 .text {
@@ -26,7 +26,7 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: var(--s5);
 }
 
 /* Status line: what I am doing now, with a softly pulsing dot. */
@@ -66,10 +66,12 @@
 .statusDot {
   position: relative;
   flex: none;
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
+  margin-inline-start: 2px;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--success);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--success) 18%, transparent);
 }
 
 .statusDot::after {
@@ -77,7 +79,7 @@
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--success);
   opacity: 0;
 }
 
@@ -99,32 +101,60 @@
 }
 
 .location {
-  font-size: 20px;
-  font-weight: 600;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 500;
   color: var(--muted);
 }
 
 .title {
-  font-size: clamp(44px, 8.2vw, 108px);
-  line-height: var(--script-line-height, 0.98);
-  font-weight: 800;
-  letter-spacing: -0.04em;
+  font-size: var(--fs-display);
+  line-height: var(--script-line-height, 1);
+  font-family: var(--font-display), var(--font-script), Georgia, serif;
+  font-weight: 390;
+  font-optical-sizing: auto;
+  font-variation-settings: "opsz" 144, "SOFT" 30;
+  letter-spacing: -0.022em;
 }
 
 .line {
   display: block;
 }
 
-.accent {
+/* "Currently: open to work from ..." under the pitch. */
+/* "Currently": a small raised card. */
+.currently {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  align-self: flex-start;
+  gap: 4px 12px;
+  max-width: 34rem;
+  padding: var(--s4) var(--s5);
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: var(--card-shadow);
+  font-weight: 500;
+}
+
+.currentlyLabel {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
   color: var(--accent);
 }
 
 .pitch {
-  max-width: 26em;
-  font-size: 24px;
-  line-height: 1.4;
-  font-weight: 500;
-  color: var(--muted);
+  max-width: 36rem;
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: -0.005em;
+  color: var(--text-2);
 }
 
 .buttons {
@@ -144,17 +174,6 @@
     text-align: center;
     padding-block: 10px;
     padding-inline: 24px;
-  }
-}
-
-
-@media (max-width: 640px) {
-  .inner {
-    padding-block: 72px 80px;
-  }
-
-  .pitch {
-    font-size: 20px;
   }
 }
 

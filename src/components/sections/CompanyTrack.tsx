@@ -22,15 +22,18 @@ function CompanyList({ companies, hidden }: { companies: StripCompany[]; hidden:
           <span className={styles.item} data-push-item="">
             {company.logo ? (
               // A plain <img>: logos are small local files, and SVGs are not
-              // processed by Next's image optimiser. The company name is the
-              // accessible label (empty on the decorative repeat copies).
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={company.logo}
-                alt={hidden ? "" : company.name}
-                className={styles.logo}
-                style={{ "--letter-ratio": company.letterRatio } as React.CSSProperties}
-              />
+              // processed by Next's image optimiser. The visible name under
+              // the logo is the label (some logos, like i2c's, show no name).
+              <>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={company.logo}
+                  alt=""
+                  className={styles.logo}
+                  style={{ "--letter-ratio": company.letterRatio } as React.CSSProperties}
+                />
+                <span className={styles.caption}>{company.name}</span>
+              </>
             ) : (
               <span className={styles.wordmark}>{company.name}</span>
             )}

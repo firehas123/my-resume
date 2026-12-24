@@ -3,10 +3,10 @@
 // --dur-standard, --dur-slow, --ease-out); change both together.
 
 export const DURATION = {
-  quick: 0.2, // seconds
-  standard: 0.45,
-  slow: 0.8,
+  quick: 0.22, // seconds
+  standard: 0.42,
+  slow: 0.7,
 } as const;
 
-/** Soft ease-out: fast start, long gentle settle. Same curve as --ease-out. */
-export const EASE_OUT = [0.22, 1, 0.36, 1] as const;
+/** Expo-out: fast start, long gentle settle (design v3). Same curve as --ease-out. */
+export const EASE_OUT = [0.16, 1, 0.3, 1] as const;

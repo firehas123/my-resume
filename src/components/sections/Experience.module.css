@@ -1,3 +1,7 @@
+/* Experience as a timeline (design v3): a line down the start side (left, or
+   right in right-to-left languages), drawn by scrolling, and a ringed dot
+   beside each job that fills in as the job comes into view. */
+
 .experience {
   background: var(--bg);
   color: var(--text);
@@ -6,129 +10,156 @@
 .inner {
   display: flex;
   flex-direction: column;
-  gap: 48px;
-  padding-block: 112px;
+  gap: var(--s6);
+  padding-block: var(--section);
 }
 
-.grid {
-  display: grid;
-  /* Two columns on wide screens, one on narrow ones. min() keeps a single
-     column from overflowing on very small phones. */
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
-  gap: 24px;
-}
-
-.cell {
-  min-width: 0;
-  display: flex;
-}
-
-.card {
-  flex: 1;
+.heading {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 40px;
-  border-radius: var(--radius-card);
-  background: var(--card);
-  border: 1px solid var(--card-border);
-  transition: box-shadow var(--dur-quick) var(--ease-out);
+  align-items: flex-start;
+  gap: var(--s4);
 }
 
-.card:hover {
-  box-shadow: var(--lift-shadow);
+.timeline {
+  position: relative;
+  max-width: 50rem;
+  padding-inline-start: 40px;
+}
+
+.line {
+  position: absolute;
+  inset-inline-start: 7px;
+  top: 30px;
+  bottom: 30px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.lineProgress {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: top;
+}
+
+.item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-block: var(--s5);
+  border-bottom: 1px solid var(--line);
+}
+
+.item:last-child {
+  border-bottom: 0;
+}
+
+/* The dot sits on the line, at the height of the dates. */
+.dot {
+  position: absolute;
+  inset-inline-start: -40px;
+  top: calc(var(--s5) + 2px);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--card);
+  box-shadow: 0 0 0 2px var(--line);
+  transition:
+    background-color var(--dur-standard) var(--ease-out),
+    box-shadow var(--dur-standard) var(--ease-out);
+}
+
+.dot[data-lit] {
+  background: var(--card);
+  box-shadow:
+    0 0 0 2px var(--accent),
+    inset 0 0 0 4px var(--card),
+    inset 0 0 0 8px var(--accent);
 }
 
 .meta {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 15px;
-  font-weight: 700;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
   color: var(--muted);
 }
 
 .company {
-  font-size: 36px;
-  line-height: var(--script-line-height, 1.1);
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  margin-top: 4px;
+  font-family: var(--font-display), var(--font-script), Georgia, serif;
+  font-size: clamp(1.5rem, 1.3rem + 0.6vw, 1.75rem);
+  line-height: var(--script-line-height, 1.15);
+  font-weight: 420;
+  font-variation-settings: "opsz" 144;
+  letter-spacing: -0.015em;
 }
 
 .role {
-  font-size: 19px;
-  font-weight: 700;
+  font-weight: 600;
+  color: var(--accent);
 }
 
 .summary {
-  font-size: 17px;
-  color: var(--muted);
+  margin-top: 6px;
+  max-width: 46rem;
+  color: var(--text-2);
 }
 
-/* Stack terms in the summary and bullets: bold, in their group's colour
-   (--stack-color is set per term in Experience.tsx; the accent if none). */
+/* Stack terms in the summary and bullets: bold, in the text colour. */
 .summary strong,
-.details li strong {
+.highlights strong {
   font-weight: 700;
-  color: var(--stack-color, var(--accent));
-  white-space: nowrap; /* keeps "ISO 8583" or "Spring Boot" on one line */
+  color: var(--text);
 }
 
-/* Tech stack chips: small outlined pills in their group's colour (as in the CV). */
-.stack {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.chip {
-  padding: 3px 12px;
-  border: 1px solid var(--stack-color, var(--accent));
-  border-radius: 999px;
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.4;
-  color: var(--stack-color, var(--accent));
-}
-
-.details {
-  margin-top: auto;
-  padding-top: 8px;
-  font-size: 16px;
-  color: var(--muted);
+.printStack {
+  display: none;
 }
 
 .details summary {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   min-height: 44px;
-  font-weight: 700;
-  color: var(--accent);
+  margin-top: 4px;
   cursor: pointer;
   list-style: none;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent);
+  border-radius: 8px;
 }
 
 .details summary::-webkit-details-marker {
   display: none;
 }
 
-/* A small chevron drawn with borders; rotates when open. */
+/* A small chevron that turns when open. */
 .details summary::after {
   content: "";
   width: 7px;
   height: 7px;
-  border-right: 2px solid currentColor;
-  border-bottom: 2px solid currentColor;
-  transform: translateY(-2px) rotate(45deg);
+  margin-top: -3px;
+  border-inline-end: 1.6px solid currentColor;
+  border-bottom: 1.6px solid currentColor;
+  transform: rotate(45deg);
   transition: transform var(--dur-quick) var(--ease-out);
 }
 
 .details[open] summary::after {
-  transform: translateY(2px) rotate(-135deg);
+  margin-top: 3px;
+  transform: rotate(-135deg);
+}
+
+.details summary:hover {
+  color: var(--accent-hover);
 }
 
 .hideLabel,
@@ -163,80 +194,48 @@
   }
 }
 
-.details ul {
+.more {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+  padding: 4px 0 var(--s2);
+}
+
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0;
+  list-style: none;
+}
+
+.highlights {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 8px 0 0 20px;
-}
-
-@media (max-width: 640px) {
-  .inner {
-    padding-block: 80px;
-  }
-
-  .card {
-    padding: 32px 24px;
-  }
-
-  .company {
-    font-size: 30px;
-  }
-}
-
-/* Timeline: a line down the start side of the job cards (left, or right in
-   right-to-left languages), drawn by scrolling, and a
-   dot beside each job that lights up as its card comes into view. */
-.timeline {
-  position: relative;
-  padding-inline-start: 40px;
-}
-
-.line {
-  position: absolute;
-  inset-inline-start: 11px;
-  top: 8px;
-  bottom: 8px;
-  width: 2px;
-  border-radius: 1px;
-  background: var(--line);
-  overflow: hidden;
-}
-
-.lineProgress {
-  display: block;
-  width: 100%;
-  height: 100%;
-  background: var(--accent);
-  transform-origin: top;
-}
-
-.dot {
-  flex-shrink: 0;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  border: 2px solid var(--line);
-  background: var(--card);
-  transition:
-    background-color var(--dur-standard) var(--ease-out),
-    border-color var(--dur-standard) var(--ease-out),
-    transform var(--dur-standard) var(--ease-out);
-}
-
-[data-lit] > .dot {
-  border-color: var(--accent);
-  background: var(--accent);
-  transform: scale(1.15);
+  max-width: 46rem;
+  padding-inline-start: 20px;
+  color: var(--text-2);
 }
 
 @media (max-width: 640px) {
   .timeline {
-    padding-inline-start: 24px;
+    padding-inline-start: 32px;
   }
 
   .line {
-    inset-inline-start: 4px;
+    inset-inline-start: 7px;
+  }
+
+  .dot {
+    inset-inline-start: -32px;
   }
 }
 
+@media print {
+  .printStack {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+  }
+}

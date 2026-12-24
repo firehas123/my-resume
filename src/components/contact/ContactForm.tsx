@@ -62,6 +62,8 @@ export function ContactForm({ setup, linkedinUrl }: ContactFormProps) {
   const [fields, setFields] = useState<Fields>(EMPTY);
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>("idle");
+  // The first name of the last sender, for the personal thank-you.
+  const [sentName, setSentName] = useState("");
   const honeypot = useRef<HTMLInputElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const captchaRef = useRef<HCaptcha>(null);
@@ -121,6 +123,7 @@ export function ContactForm({ setup, linkedinUrl }: ContactFormProps) {
             });
       const result = await response.json().catch(() => ({}));
       if (!response.ok || result.success !== true) throw new Error(result.message ?? `Status ${response.status}`);
+      setSentName(fields.name.trim().split(/\s+/)[0] ?? "");
       setStatus("sent");
       setFields(EMPTY);
     } catch {
@@ -140,6 +143,7 @@ export function ContactForm({ setup, linkedinUrl }: ContactFormProps) {
           <circle className={styles.checkCircle} cx="26" cy="26" r="24" />
           <path className={styles.checkMark} d="M15 27l7 7 15-16" />
         </svg>
+        {sentName && <p className={styles.thanks}>{t("sentThanks", { name: sentName })}</p>}
         <p className={styles.noticeTitle}>{t("sentTitle")}</p>
         <p>{t("sentText")}</p>
         <button type="button" className={styles.textButton} onClick={() => setStatus("idle")}>
@@ -191,14 +195,24 @@ export function ContactForm({ setup, linkedinUrl }: ContactFormProps) {
           value={fields.message}
           onChange={(e) => update("message", e.target.value)}
           aria-invalid={Boolean(errors.message)}
-          aria-describedby={errors.message ? "message-error" : undefined}
+          aria-describedby={errors.message ? "message-error message-count" : "message-count"}
           required
         />
+        {/* Live character count; turns amber near the limit. */}
+        <p
+          id="message-count"
+          className={styles.counter}
+          data-warn={fields.message.length > LIMITS.message * 0.9 ? "" : undefined}
+          aria-label={t("characters", { count: fields.message.length, max: LIMITS.message })}
+        >
+          {fields.message.length} / {LIMITS.message}
+        </p>
       </Field>
 
       {/* Honeypot (Web3Forms "botcheck"): hidden from people and screen
-          readers; bots that tick every box give themselves away. */}
-      <div className={styles.honeypot} aria-hidden="true">
+          readers (display: none, as Web3Forms recommends); bots that tick
+          every box give themselves away. */}
+      <div className={styles.honeypot} aria-hidden="true" hidden>
         <label htmlFor="botcheck">{t("honeypot")}</label>
         <input ref={honeypot} id="botcheck" name="botcheck" type="checkbox" tabIndex={-1} autoComplete="off" />
       </div>
@@ -250,7 +264,16 @@ export function ContactForm({ setup, linkedinUrl }: ContactFormProps) {
       )}
 
       <button type="submit" className={styles.submit} disabled={sending}>
-        {sending ? t("sending") : t("send")}
+        {sending ? (
+          <>
+            <span className={styles.spinner} aria-hidden="true" />
+            {t("sending")}
+          </>
+        ) : status === "failed" ? (
+          t("tryAgain")
+        ) : (
+          t("send")
+        )}
       </button>
     </form>
   );

@@ -34,7 +34,7 @@ test("every project in the focused CVs is on the site and has a summary", () => 
 });
 
 test("each focused CV has every section it lists", () => {
-  const known = ["profile", "experience", "teaching", "research", "education", "projects", "skills", "certifications", "languages"];
+  const known = ["profile", "experience", "teaching", "research", "education", "projects", "skills", "certifications", "languages", "liveWork"];
   for (const kind of ["university", "industry"]) for (const key of focused[kind].order) assert.ok(known.includes(key), `${kind}: ${key}`);
   assert.equal(focused.university.order[0], "education");
   assert.equal(focused.industry.order.find((k) => k !== "profile"), "experience");

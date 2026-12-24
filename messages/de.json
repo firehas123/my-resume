@@ -15,7 +15,8 @@
     "experience": "Erfahrung",
     "projects": "Projekte",
     "skills": "Kenntnisse",
-    "contact": "Kontakt"
+    "contact": "Kontakt",
+    "work": "Apps"
   },
   "theme": {
     "toLight": "Zum hellen Design wechseln",
@@ -34,17 +35,21 @@
     "otherLanguages": "Auch verfügbar auf",
     "menu": "Lebenslauf in anderen Sprachen",
     "europassIn": "Europass-Format, {language}",
-    "close": "Schließen"
+    "close": "Schließen",
+    "downloading": "„{name}“ wird heruntergeladen ({type})."
   },
   "dates": {
     "present": "heute",
     "range": "{start} bis {end}",
     "years": "{count, plural, one {# Jahr} other {# Jahre}}",
-    "months": "{count, plural, one {# Monat} other {# Monate}}"
+    "months": "{count, plural, one {# Monat} other {# Monate}}",
+    "contractTo": "Vertrag bis {end}"
   },
   "hero": {
     "statusJob": "{role} bei {company}",
-    "seeProjects": "Projekte ansehen"
+    "seeProjects": "Projekte ansehen",
+    "currently": "Aktuell",
+    "availabilityLabel": "Verfügbarkeit"
   },
   "companies": {
     "title": "Unternehmen, für die ich gearbeitet habe"
@@ -57,6 +62,14 @@
     "showDetails": "Details anzeigen",
     "hideDetails": "Details ausblenden",
     "stack": "Tech-Stack"
+  },
+  "liveWork": {
+    "eyebrow": "Live-Projekte",
+    "title": "Laufen schon heute.",
+    "lead": "Apps, die ich neben dem Studium unter MHC Labs selbst entworfen, gebaut und betrieben habe. Kostenlos zum Ausprobieren.",
+    "open": "{name} öffnen",
+    "stack": "Gebaut mit",
+    "privateTitle": "Private Werkzeuge, die ich für mich gebaut habe"
   },
   "projects": {
     "title": "Was ich gebaut habe.",
@@ -137,7 +150,10 @@
       "messageShort": "Bitte schreiben Sie eine Nachricht mit mindestens {min} Zeichen.",
       "messageLong": "Bitte fassen Sie Ihre Nachricht in höchstens {max} Zeichen.",
       "captcha": "Bitte schließen Sie die Prüfung oben ab, damit ich weiß, dass Sie kein Bot sind."
-    }
+    },
+    "sentThanks": "Danke, {name}.",
+    "tryAgain": "Noch einmal versuchen",
+    "characters": "{count} von {max} Zeichen"
   },
   "footer": {
     "updated": "Aktualisiert am <date></date>",
@@ -280,7 +296,8 @@
     "translated": "Zur besseren Lesbarkeit übersetzt. Arbeitssprachen: {languages}.",
     "roleAt": "{role}, {company}",
     "place": "{city}, {country}",
-    "stack": "Tech-Stack:"
+    "stack": "Tech-Stack:",
+    "liveWork": "Live-Projekte"
   },
   "qr": {
     "metaTitle": "QR-Code",

@@ -7,6 +7,7 @@ import { RevealText } from "@/components/motion/RevealText";
 
 export async function Projects() {
   const t = await getTranslations("projects");
+  const tNav = await getTranslations("nav");
   const all = getProjects(await getLocale());
   // Plain objects only: this data is handed to a client component.
   const projects: ProjectCardData[] = all.map((p) => ({
@@ -27,14 +28,16 @@ export async function Projects() {
   const github = findLink("github");
 
   const heading = (
-    <RevealText id="projects-title" className="section-title" text={t("title")} />
+    <div className="section-head">
+      <p className="eyebrow">{tNav("projects")}</p>
+      <RevealText id="projects-title" className="section-title" text={t("title")} accentFrom={t("title").split(" ").length - 1} accentClassName="accent-italic" />
+    </div>
   );
 
   return (
     <section
       id="projects"
-      className={`blend-top ${styles.projects}`}
-      style={{ "--blend-from": "var(--band-light-bg)" } as React.CSSProperties}
+      className={styles.projects}
       aria-labelledby="projects-title"
     >
       <div className={`container ${styles.inner}`}>
