@@ -1,0 +1,196 @@
+/* AI-built projects page (design v3): intro with numbers, the architecture
+   on a soft accent tint, the live sites, then the private tools. */
+.intro {
+  background: var(--bg);
+}
+
+.introInner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s4);
+  padding-block: clamp(40px, 7vw, 110px) var(--s8);
+}
+
+.title {
+  max-width: 14ch;
+  font-size: var(--fs-display);
+  line-height: var(--script-line-height, 1.02);
+  font-family: var(--font-display), var(--font-script), Georgia, serif;
+  font-weight: 400;
+  font-variation-settings: "opsz" 144, "SOFT" 30;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+
+.lead {
+  max-width: 40rem;
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+.honest {
+  max-width: 40rem;
+  color: var(--text-2);
+}
+
+/* Four numbers in raised cards: 2 x 2 on phones, one row on wide screens. */
+.numbers {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s3);
+  margin: var(--s5) 0 0;
+}
+
+@media (min-width: 860px) {
+  .numbers {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.number {
+  display: flex;
+  flex-direction: column-reverse; /* the number on top, its label below (dt stays first in the HTML) */
+  justify-content: flex-end;
+  gap: var(--s2);
+  padding: var(--s5);
+  border-radius: var(--radius-card);
+  background: var(--card);
+  box-shadow: var(--card-shadow);
+}
+
+.number dd {
+  margin: 0;
+  font-family: var(--font-display), var(--font-script), Georgia, serif;
+  font-size: var(--fs-h2);
+  font-variation-settings: "opsz" 144;
+  line-height: 1;
+}
+
+.number dt {
+  color: var(--text-2);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.counted {
+  font-family: var(--font-mono), var(--font-script), ui-monospace, monospace;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Sections */
+.arch {
+  background: color-mix(in srgb, var(--accent-soft) 38%, var(--bg));
+}
+
+.sites,
+.private {
+  background: var(--bg);
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s7);
+  padding-block: var(--section);
+}
+
+.private .block {
+  padding-top: 0;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 760px;
+}
+
+.sectionLead {
+  color: var(--text-2);
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+}
+
+/* How it works: four numbered steps. */
+.howTitle {
+  font-family: var(--font-mono), var(--font-script), ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: calc(-1 * var(--s5));
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--s4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  padding: var(--s5);
+  border-radius: var(--radius-card);
+  background: var(--card);
+  box-shadow: var(--card-shadow);
+}
+
+.stepNumber {
+  font-family: var(--font-mono), var(--font-script), ui-monospace, monospace;
+  font-size: 12px;
+  color: var(--accent);
+}
+
+.stepTitle {
+  font-family: var(--font-text), var(--font-script), sans-serif;
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  margin: 0; /* the card's gap does the spacing */
+}
+
+.stepText {
+  margin: 0;
+  color: var(--text-2);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--s4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grid > li {
+  min-width: 0;
+}
+
+.privateTitle {
+  font-family: var(--font-display), var(--font-script), Georgia, serif;
+  font-size: var(--fs-h2);
+  font-weight: 400;
+  font-variation-settings: "opsz" 144;
+  line-height: 1.1;
+}
+
+@media print {
+  .arch {
+    display: none;
+  }
+
+  .block,
+  .introInner {
+    padding-block: 12px;
+  }
+}

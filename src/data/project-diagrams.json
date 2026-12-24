@@ -1,0 +1,998 @@
+{
+  "_help": "One flow diagram per project on the site (keyed by repository name), drawn by src/components/projects/ProjectDiagram.tsx. Based on each project's real code: labels are the real file, class or service names (max 18 characters), 'role' is a word from messages → diagram.roles (translated). Up to 4 columns with up to 2 boxes each; a link goes from an earlier column to a later one; a third value 'both' draws arrows at both ends, 'back' points the arrow back to the earlier column. Checked by scripts/diagrams.test.mjs.",
+  "diagrams": {
+    "air-traffic-control": {
+      "columns": [
+        [
+          {
+            "id": "touch",
+            "label": "Touch gestures",
+            "role": "input"
+          }
+        ],
+        [
+          {
+            "id": "clf",
+            "label": "GestureClassifier",
+            "role": "logic"
+          }
+        ],
+        [
+          {
+            "id": "flow",
+            "label": "GameFlow",
+            "role": "game"
+          }
+        ],
+        [
+          {
+            "id": "plane",
+            "label": "AircraftController",
+            "role": "motion"
+          },
+          {
+            "id": "fb",
+            "label": "FeedbackSystem",
+            "role": "feedback"
+          }
+        ]
+      ],
+      "links": [
+        [
+          "touch",
+          "clf"
+        ],
+        [
+          "clf",
+          "flow"
+        ],
+        [
+          "flow",
+          "plane"
+        ],
+        [
+          "flow",
+          "fb"
+        ]
+      ]
+    },
+    "my-resume": {
+      "columns": [
+        [
+          {
+            "id": "gh",
+            "label": "GitHub API",
+            "role": "extapi"
+          },
+          {
+            "id": "prof",
+            "label": "profile.json",
+            "role": "files"
+          }
+        ],
+        [
+          {
+            "id": "sync",
+            "label": "sync-projects",
+            "role": "script"
+          },
+          {
+            "id": "cv",
+            "label": "build-cv",
+            "role": "build"
+          }
+        ],
+        [
+          {
+            "id": "site",
+            "label": "Next.js on Vercel",
+            "role": "frontend"
+          }
+        ],
+        [
+          {
+            "id": "redis",
+            "label": "Upstash Redis",
+            "role": "database"
+          },
+          {
+            "id": "form",
+            "label": "Web3Forms",
+            "role": "extapi"
+          }
+        ]
+      ],
+      "links": [
+        [
+          "gh",
+          "sync"
+        ],
+        [
+          "prof",
+          "cv"
+        ],
+        [
+          "sync",
+          "site"
+        ],
+        [
+          "cv",
+          "site"
+        ],
+        [
+          "site",
+          "redis"
+        ],
+        [
+          "site",
+          "form"
+        ]
+      ]
+    },
+    "INFO-VIZ": {
+      "columns": [
+        [
+          {
+            "id": "page",
+            "label": "index.html",
+            "role": "page"
+          },
+          {
+            "id": "imp",
+            "label": "importer.js",
+            "role": "input"
+          }
+        ],
+        [
+          {
+            "id": "quiz",
+            "label": "quiz.js",
+            "role": "quiz"
+          },
+          {
+            "id": "code",
+            "label": "coding.js",
+            "role": "editor"
+          }
+        ],
+        [
+          {
+            "id": "ls",
+            "label": "localStorage",
+            "role": "storage"
+          },
+          {
+            "id": "frame",
+            "label": "Sandboxed iframe",
+            "role": "sandbox"
+          }
+        ]
+      ],
+      "links": [
+        [
+          "page",
+          "quiz"
+        ],
+        [
+          "page",
+          "code"
+        ],
+        [
+          "imp",
+          "quiz"
+        ],
+        [
+          "quiz",
+          "ls"
+        ],
+        [
+          "code",
+          "frame"
+        ]
+      ]
+    },
+    "SLU": {
+      "columns": [
+        [
+          {
+            "id": "html",
+            "label": "slu_classroom.html",
+            "role": "page"
+          }
+        ],
+        [
+          {
+            "id": "pages",
+            "label": "GitHub Pages",
+            "role": "hosting"
+          }
+        ],
+        [
+          {
+            "id": "user",
+            "label": "Browser",
+            "role": "browser"
+          }
+        ]
+      ],
+      "links": [
+        [
+          "html",
+          "pages"
+        ],
+        [
+          "pages",
+          "user"
+        ]
+      ]
+    },
+    "Fintech-Lending-Application": {
+      "columns": [
+        [
+          {
+            "id": "user",
+            "label": "Browser",
+            "role": "browser"
+          }
+        ],
+        [
+          {
+            "id": "web",
+            "label": "React + Vite",
+            "role": "frontend"
+          },
+          {
+            "id": "admin",
+            "label": "Admin area",
+            "role": "admin"
+          }
+        ],
+        [
+          {
+            "id": "api",
+            "label": "Express API",
+            "role": "api"
+          }
+        ],
+        [
+          {
+            "id": "db",
+            "label": "MongoDB",
+            "role": "database"
+          }
+        ]
+      ],
+      "links": [
+        [
+          "user",
+          "web"
+        ],
+        [
+          "user",
+          "admin"
+        ],
+        [
+          "web",
+          "api"
+        ],
+        [
+          "admin",
+          "api"
+        ],
+        [
+          "api",
+          "db"
+        ]
+      ]
+    },
+    "made-project-ws2024": {
+      "columns": [
+        [
+          {
+            "id": "epa",
+            "label": "EPA AQS API",
+            "role": "extapi"
+          },
+          {
+            "id": "cdc",
+            "label": "CDC open data",
+            "role": "extapi"
+          }
+        ],
+        [
+          {
+            "id": "etl",
+            "label": "Python ETL",
+            "role": "etl"
+          }
+        ],
+        [
+          {
+            "id": "csv",
+            "label": "CSV files",
+            "role": "files"
+          }
+        ],
+        [
+          {
+            "id": "nb",
+            "label": "Jupyter notebook",
+            "role": "analysis"
+          }
+        ]
+      ],
+      "links": [
+        [
+          "epa",
+          "etl"
+        ],
+        [
+          "cdc",
+          "etl"
+        ],
+        [
+          "etl",
+          "csv"
+        ],
+        [
+          "csv",
+          "nb"
+        ]
+      ]
+    },
+    "JAVA-EDITOR-RUN": {
+      "columns": [
+        [
+          {
+            "id": "ed",
+            "label": "Swing editor",
+            "role": "editor"
+          }
+        ],
+        [
+          {
+            "id": "run",
+            "label": "RunAction",
+            "role": "logic"
+          }
+        ],
+        [
+          {
+            "id": "javac",
+            "label": "javac",
+            "role": "compiler"
+          }
+        ],
+        [
+          {
+            "id": "exec",
+            "label": "Runtime.exec",
+            "role": "process"
+          }
+        ]
+      ],
+      "links": [
+        [
+          "ed",
+          "run"
+        ],
+        [
+          "run",
+          "javac"
+        ],
+        [
+          "javac",
+          "exec"
+        ]
+      ]
+    },
+    "Medizintechnik-II-Final-Project": {
+      "columns": [
+        [
+          {
+            "id": "ij",
+            "label": "ImageJ image",
+            "role": "image"
+          }
+        ],
+        [
+          {
+            "id": "seg",
+            "label": "Threshold, Otsu",
+            "role": "plugin"
+          },
+          {
+            "id": "edge",
+            "label": "Filters, Canny",
+            "role": "plugin"
+          }
+        ],
+        [
+          {
+            "id": "ev",
+            "label": "Evaluation",
+            "role": "evaluation"
+          },
+          {
+            "id": "tex",
+            "label": "LaTeX report",
+            "role": "report"
+          }
+        ]
+      ],
+      "links": [
+        [
+          "ij",
+          "seg"
+        ],
+        [
+          "ij",
+          "edge"
+        ],
+        [
+          "seg",
+          "ev"
+        ],
+        [
+          "edge",
+          "tex"
+        ]
+      ]
+    },
+    "E-Commerce-Clothing": {
+      "columns": [
+        [
+          {
+            "id": "shop",
+            "label": "React + Redux shop",
+            "role": "frontend"
+          },
+          {
+            "id": "admin",
+            "label": "React admin",
+            "role": "admin"
+          }
+        ],
+        [
+          {
+            "id": "api",
+            "label": "Express + JWT",
+            "role": "api"
+          }
+        ],
+        [
+          {
+            "id": "db",
+            "label": "MongoDB",
+            "role": "database"
+          },
+          {
+            "id": "pay",
+            "label": "Stripe",
+            "role": "payments"
+          }
+        ]
+      ],
+      "links": [
+        [
+          "shop",
+          "api"
+        ],
+        [
+          "admin",
+          "api"
+        ],
+        [
+          "api",
+          "db"
+        ],
+        [
+          "api",
+          "pay"
+        ]
+      ]
+    },
+    "my-tralive-netlifyapp": {
+      "columns": [
+        [
+          {
+            "id": "app",
+            "label": "React app",
+            "role": "frontend"
+          }
+        ],
+        [
+          {
+            "id": "build",
+            "label": "Static build",
+            "role": "build"
+          }
+        ],
+        [
+          {
+            "id": "host",
+            "label": "Netlify",
+            "role": "hosting"
+          }
+        ]
+      ],
+      "links": [
+        [
+          "app",
+          "build"
+        ],
+        [
+          "build",
+          "host"
+        ]
+      ]
+    },
+    "Hockey-proj-JSP": {
+      "columns": [
+        [
+          {
+            "id": "form",
+            "label": "HTML forms",
+            "role": "page"
+          }
+        ],
+        [
+          {
+            "id": "jsp",
+            "label": "JSP + Servlets",
+            "role": "server"
+          }
+        ],
+        [
+          {
+            "id": "db",
+            "label": "MySQL via JDBC",
+            "role": "database"
+          }
+        ]
+      ],
+      "links": [
+        [
+          "form",
+          "jsp"
+        ],
+        [
+          "jsp",
+          "db"
+        ]
+      ]
+    },
+    "GitHub-Essentials-Guide": {
+      "columns": [
+        [
+          {
+            "id": "html",
+            "label": "index.html",
+            "role": "page"
+          }
+        ],
+        [
+          {
+            "id": "user",
+            "label": "Browser",
+            "role": "browser"
+          }
+        ]
+      ],
+      "links": [
+        [
+          "html",
+          "user"
+        ]
+      ]
+    },
+    "UnitConverter": {
+      "columns": [
+        [
+          {
+            "id": "user",
+            "label": "User",
+            "role": "user"
+          }
+        ],
+        [
+          {
+            "id": "layout",
+            "label": "activity_main.xml",
+            "role": "ui"
+          }
+        ],
+        [
+          {
+            "id": "act",
+            "label": "MainActivity",
+            "role": "logic"
+          }
+        ]
+      ],
+      "links": [
+        [
+          "user",
+          "layout"
+        ],
+        [
+          "layout",
+          "act",
+          "both"
+        ]
+      ]
+    },
+    "Advanced-Account-Management-System": {
+      "columns": [
+        [
+          {
+            "id": "menu",
+            "label": "Console menu",
+            "role": "ui"
+          }
+        ],
+        [
+          {
+            "id": "cust",
+            "label": "Customer class",
+            "role": "logic"
+          }
+        ],
+        [
+          {
+            "id": "list",
+            "label": "std::list",
+            "role": "memory"
+          }
+        ]
+      ],
+      "links": [
+        [
+          "menu",
+          "cust"
+        ],
+        [
+          "cust",
+          "list"
+        ]
+      ]
+    },
+    "keyLogger": {
+      "columns": [
+        [
+          {
+            "id": "kb",
+            "label": "Keyboard",
+            "role": "input"
+          }
+        ],
+        [
+          {
+            "id": "hook",
+            "label": "JNativeHook",
+            "role": "input"
+          }
+        ],
+        [
+          {
+            "id": "kl",
+            "label": "KeyLogger.java",
+            "role": "logic"
+          }
+        ],
+        [
+          {
+            "id": "log",
+            "label": "Log4j 2",
+            "role": "log"
+          }
+        ]
+      ],
+      "links": [
+        [
+          "kb",
+          "hook"
+        ],
+        [
+          "hook",
+          "kl"
+        ],
+        [
+          "kl",
+          "log"
+        ]
+      ]
+    },
+    "Chat-Java": {
+      "columns": [
+        [
+          {
+            "id": "client",
+            "label": "Client.java",
+            "role": "desktop"
+          }
+        ],
+        [
+          {
+            "id": "server",
+            "label": "Server.java",
+            "role": "server"
+          }
+        ],
+        [
+          {
+            "id": "thread",
+            "label": "ClientThread",
+            "role": "network"
+          }
+        ]
+      ],
+      "links": [
+        [
+          "client",
+          "server",
+          "both"
+        ],
+        [
+          "server",
+          "thread"
+        ]
+      ]
+    },
+    "Comprehensive-C-MCQ-Platform-for-Educational-Assessment": {
+      "columns": [
+        [
+          {
+            "id": "menu",
+            "label": "main.cpp menu",
+            "role": "ui"
+          }
+        ],
+        [
+          {
+            "id": "q",
+            "label": "addquest.h",
+            "role": "quiz"
+          },
+          {
+            "id": "g",
+            "label": "grades.h",
+            "role": "grading"
+          }
+        ],
+        [
+          {
+            "id": "txt",
+            "label": "Text files",
+            "role": "files"
+          }
+        ]
+      ],
+      "links": [
+        [
+          "menu",
+          "q"
+        ],
+        [
+          "menu",
+          "g"
+        ],
+        [
+          "q",
+          "txt"
+        ],
+        [
+          "g",
+          "txt"
+        ]
+      ]
+    },
+    "Dynamic-Country-Explorer": {
+      "columns": [
+        [
+          {
+            "id": "page",
+            "label": "index.html",
+            "role": "page"
+          }
+        ],
+        [
+          {
+            "id": "js",
+            "label": "scripts.js",
+            "role": "logic"
+          }
+        ],
+        [
+          {
+            "id": "api",
+            "label": "Country data API",
+            "role": "extapi"
+          }
+        ]
+      ],
+      "links": [
+        [
+          "page",
+          "js"
+        ],
+        [
+          "js",
+          "api",
+          "both"
+        ]
+      ]
+    },
+    "Admin-Patient-GUI": {
+      "columns": [
+        [
+          {
+            "id": "admin",
+            "label": "Admin app",
+            "role": "desktop"
+          },
+          {
+            "id": "patient",
+            "label": "Patient app",
+            "role": "desktop"
+          }
+        ],
+        [
+          {
+            "id": "jdbc",
+            "label": "JDBC",
+            "role": "logic"
+          }
+        ],
+        [
+          {
+            "id": "db",
+            "label": "MySQL in Docker",
+            "role": "database"
+          }
+        ]
+      ],
+      "links": [
+        [
+          "admin",
+          "jdbc"
+        ],
+        [
+          "patient",
+          "jdbc"
+        ],
+        [
+          "jdbc",
+          "db",
+          "both"
+        ]
+      ]
+    },
+    "google-app-script-sheet-data-dumping": {
+      "columns": [
+        [
+          {
+            "id": "api",
+            "label": "REST API",
+            "role": "extapi"
+          }
+        ],
+        [
+          {
+            "id": "gas",
+            "label": "Apps Script",
+            "role": "script"
+          }
+        ],
+        [
+          {
+            "id": "sheet",
+            "label": "Google Sheet",
+            "role": "sheet"
+          }
+        ]
+      ],
+      "links": [
+        [
+          "api",
+          "gas"
+        ],
+        [
+          "gas",
+          "sheet"
+        ]
+      ]
+    },
+    "Dots-Game": {
+      "columns": [
+        [
+          {
+            "id": "user",
+            "label": "Player",
+            "role": "user"
+          }
+        ],
+        [
+          {
+            "id": "page",
+            "label": "Index.html",
+            "role": "page"
+          }
+        ],
+        [
+          {
+            "id": "js",
+            "label": "script.js + jQuery",
+            "role": "game"
+          }
+        ]
+      ],
+      "links": [
+        [
+          "user",
+          "page"
+        ],
+        [
+          "page",
+          "js",
+          "both"
+        ]
+      ]
+    },
+    "Employee-Management-System": {
+      "columns": [
+        [
+          {
+            "id": "menu",
+            "label": "Console menu",
+            "role": "ui"
+          }
+        ],
+        [
+          {
+            "id": "c",
+            "label": "task.c",
+            "role": "logic"
+          }
+        ],
+        [
+          {
+            "id": "staged",
+            "label": "StagedChanges.txt",
+            "role": "files"
+          },
+          {
+            "id": "log",
+            "label": "Log.txt",
+            "role": "log"
+          }
+        ],
+        [
+          {
+            "id": "list",
+            "label": "EmployeeList.txt",
+            "role": "files"
+          }
+        ]
+      ],
+      "links": [
+        [
+          "menu",
+          "c"
+        ],
+        [
+          "c",
+          "staged"
+        ],
+        [
+          "c",
+          "log"
+        ],
+        [
+          "staged",
+          "list"
+        ]
+      ]
+    }
+  }
+}

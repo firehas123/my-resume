@@ -16,7 +16,7 @@
     "projects": "Projects",
     "skills": "Skills",
     "contact": "Contact",
-    "work": "Apps"
+    "aiProjects": "AI-built"
   },
   "theme": {
     "toLight": "Switch to light theme",
@@ -64,12 +64,12 @@
     "stack": "Tech stack"
   },
   "liveWork": {
-    "eyebrow": "Live work",
+    "eyebrow": "AI-built projects",
     "title": "Running today.",
-    "lead": "Apps I designed, built and run myself under MHC Labs, alongside my studies. Free to try.",
+    "lead": "Sites I designed, specified, reviewed and run myself under MHC Labs, alongside my studies. The code is written with AI coding agents (Claude Code) on my own home server. Free to try.",
     "open": "Open {name}",
     "stack": "Built with",
-    "privateTitle": "Private tools I built for myself"
+    "all": "All {count} sites and how they are built"
   },
   "projects": {
     "title": "Things I’ve built.",
@@ -107,7 +107,8 @@
     "readmeInEnglish": "From the project’s README on GitHub, in English.",
     "metaDescription": "{title}, a {group} project on GitHub.",
     "shareEyebrow": "{name} · {group}",
-    "shareAlt": "{title}, a project by {name}"
+    "shareAlt": "{title}, a project by {name}",
+    "howBuilt": "How it is built"
   },
   "skills": {
     "title": "What I work with.",
@@ -297,7 +298,7 @@
     "roleAt": "{role}, {company}",
     "place": "{city}, {country}",
     "stack": "Stack:",
-    "liveWork": "Live projects"
+    "liveWork": "AI-built live projects"
   },
   "qr": {
     "metaTitle": "QR code",
@@ -312,5 +313,160 @@
     "copied": "Link copied",
     "fullScreen": "Open full page",
     "imageAlt": "QR code for {url}"
+  },
+  "diagram": {
+    "flow": "How {name} is built: {flow}",
+    "roles": {
+      "user": "user",
+      "browser": "browser",
+      "page": "web page",
+      "ui": "interface",
+      "frontend": "front end",
+      "admin": "admin",
+      "api": "API",
+      "server": "server",
+      "database": "database",
+      "files": "files",
+      "storage": "storage",
+      "memory": "in memory",
+      "script": "script",
+      "logic": "logic",
+      "input": "input",
+      "motion": "movement",
+      "feedback": "feedback",
+      "desktop": "desktop app",
+      "extapi": "external API",
+      "etl": "ETL",
+      "analysis": "analysis",
+      "report": "report",
+      "hosting": "hosting",
+      "sheet": "spreadsheet",
+      "editor": "editor",
+      "compiler": "compiler",
+      "image": "image",
+      "plugin": "plugin",
+      "payments": "payments",
+      "build": "build",
+      "log": "log",
+      "network": "network",
+      "game": "game logic",
+      "quiz": "quiz",
+      "grading": "grading",
+      "evaluation": "evaluation",
+      "process": "process",
+      "sandbox": "sandbox"
+    }
+  },
+  "aiProjects": {
+    "metaTitle": "AI-built projects",
+    "eyebrow": "Vibe coding",
+    "title": "AI-built <accent>projects.</accent>",
+    "lead": "Designed, specified, reviewed and operated by me. The code is written by AI coding agents (Claude Code) running on my own home server.",
+    "honest": "I do not write this code by hand. My part is the product and the system around it: deciding what to build, writing the specifications and rules, reviewing what the agents deliver, and running the sites, servers and releases.",
+    "numbers": {
+      "sites": "public sites live",
+      "tasks": "tasks run by the agents since {date}",
+      "tests": "automated test files in the public sites",
+      "private": "private tools"
+    },
+    "countedOn": "Counted on {date}; every listed site answered that day.",
+    "archEyebrow": "Architecture",
+    "archTitle": "How it is wired.",
+    "archLead": "From a task on my phone to a live site. Tap a box to see what it does.",
+    "diagramLabel": "Architecture diagram. Choose a box to read what it does.",
+    "open": "Open {name}",
+    "stack": "Built with",
+    "edges": {
+      "task": "task",
+      "pickUp": "picks up",
+      "deploy": "deploys",
+      "aiJobs": "AI jobs",
+      "wakes": "wakes"
+    },
+    "nodes": {
+      "phone": {
+        "label": "My phone",
+        "title": "My phone",
+        "text": "I describe a task in a chat on my phone: what to build or fix and the rules it must follow. It is saved as a short Markdown file. Results, links and status come back to the phone."
+      },
+      "inbox": {
+        "label": "Task inbox",
+        "title": "Task inbox (GitHub)",
+        "text": "A private GitHub repository of task files. It works as the queue: tasks wait there until the home server picks them up, and each result is written back to it."
+      },
+      "server": {
+        "label": "Home server",
+        "title": "Home server",
+        "text": "A small mini PC running Ubuntu around the clock. It runs the watcher, the coding agents, the private tools and the monitoring."
+      },
+      "watcher": {
+        "label": "Watcher",
+        "title": "Watcher",
+        "text": "A small program that checks the inbox, starts one task at a time and keeps track of retries, results and usage limits."
+      },
+      "claude": {
+        "label": "Coding agent",
+        "title": "Claude Code sessions",
+        "text": "Each task runs in its own Claude Code session. The agent reads the specification, writes the code and the tests, runs the checks and releases the work by pushing to GitHub."
+      },
+      "apps": {
+        "label": "Live apps",
+        "title": "Live apps (Vercel + Supabase)",
+        "text": "Vercel builds every site from its main branch on the free plan. Data and logins live in Supabase, hosted in the EU."
+      },
+      "hub": {
+        "label": "Hub",
+        "title": "Hub",
+        "text": "One private start page with every link and a live status check for each site and tool."
+      },
+      "monitoring": {
+        "label": "Monitoring",
+        "title": "Monitoring (Grafana, Prometheus, Loki)",
+        "text": "Dashboards for the servers, the sites, the task runs and the AI queue, with alerts when something fails."
+      },
+      "collectors": {
+        "label": "Collectors",
+        "title": "Collectors",
+        "text": "Scheduled jobs that gather public data for the tools: news feeds, league tables, public tenders and market data."
+      },
+      "gateway": {
+        "label": "AI gateway & queue",
+        "title": "AI gateway and queue",
+        "text": "The only service reachable from the internet. Apps send their AI requests here, and they wait in one queue until the GPU PC is on."
+      },
+      "pc": {
+        "label": "Desktop GPU PC",
+        "title": "Desktop GPU PC",
+        "text": "Runs the local AI models. The home server wakes it with Wake-on-LAN when enough jobs are waiting, when a job has waited a day, or when someone taps an AI button. Automatic wake-ups never happen at night."
+      },
+      "tailnet": {
+        "label": "Private network",
+        "title": "Tailscale private network",
+        "text": "Joins the home server, the GPU PC and my phone in one private network. The private tools can only be reached inside it."
+      }
+    },
+    "howTitle": "How it works",
+    "steps": {
+      "describe": {
+        "title": "Describe",
+        "text": "I write the task: what to build, the specification it follows and the rules it must keep (design, privacy, free plans only)."
+      },
+      "build": {
+        "title": "Build",
+        "text": "The watcher starts a Claude Code session on the home server. The agent writes the code and the tests."
+      },
+      "check": {
+        "title": "Check",
+        "text": "Tests, a production build and browser checks run before anything ships. I review the result and correct the course with the next task."
+      },
+      "release": {
+        "title": "Release and run",
+        "text": "The agent merges to main and Vercel deploys. Monitoring then watches every site and service, and the Hub shows the status at a glance."
+      }
+    },
+    "sitesTitle": "Live and free.",
+    "sitesLead": "Every card opens the live site.",
+    "privateTitle": "Private tools",
+    "privateLead": "These are for my own use and are not public, so they have no link."
   }
 }

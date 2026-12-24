@@ -15,7 +15,8 @@
     "experience": "Esperienza",
     "projects": "Progetti",
     "skills": "Competenze",
-    "contact": "Contatti"
+    "contact": "Contatti",
+    "aiProjects": "Fatti con l’IA"
   },
   "theme": {
     "toLight": "Passa al tema chiaro",
@@ -46,7 +47,9 @@
   },
   "hero": {
     "statusJob": "{role} presso {company}",
-    "seeProjects": "Vedi i progetti"
+    "seeProjects": "Vedi i progetti",
+    "currently": "Al momento",
+    "availabilityLabel": "Disponibilità"
   },
   "companies": {
     "title": "Aziende con cui ho lavorato"
@@ -96,7 +99,8 @@
     "readmeInEnglish": "Dal README del progetto su GitHub, in inglese.",
     "metaDescription": "{title}, un progetto {group} su GitHub.",
     "shareEyebrow": "{name} · {group}",
-    "shareAlt": "{title}, un progetto di {name}"
+    "shareAlt": "{title}, un progetto di {name}",
+    "howBuilt": "Come è costruito"
   },
   "skills": {
     "title": "Con cosa lavoro.",
@@ -285,7 +289,8 @@
     "translated": "Tradotto per comodità. Lingue di lavoro: {languages}.",
     "roleAt": "{role}, {company}",
     "place": "{city}, {country}",
-    "stack": "Tecnologie:"
+    "stack": "Tecnologie:",
+    "liveWork": "Progetti online fatti con l’IA"
   },
   "qr": {
     "metaTitle": "Codice QR",
@@ -300,5 +305,168 @@
     "copied": "Link copiato",
     "fullScreen": "Apri a pagina intera",
     "imageAlt": "Codice QR per {url}"
+  },
+  "liveWork": {
+    "eyebrow": "Progetti fatti con l’IA",
+    "title": "Attivi oggi.",
+    "lead": "Siti che ho progettato, specificato, verificato e che gestisco io stesso con MHC Labs, mentre studio. Il codice è scritto da agenti di programmazione IA (Claude Code) sul mio server di casa. Gratis da provare.",
+    "open": "Apri {name}",
+    "stack": "Realizzato con",
+    "all": "Tutti i {count} siti e come sono costruiti"
+  },
+  "diagram": {
+    "flow": "Come è costruito {name}: {flow}",
+    "roles": {
+      "user": "utente",
+      "browser": "browser",
+      "page": "pagina web",
+      "ui": "interfaccia",
+      "frontend": "front-end",
+      "admin": "admin",
+      "api": "API",
+      "server": "server",
+      "database": "database",
+      "files": "file",
+      "storage": "archiviazione",
+      "memory": "in memoria",
+      "script": "script",
+      "logic": "logica",
+      "input": "input",
+      "motion": "movimento",
+      "feedback": "feedback",
+      "desktop": "app desktop",
+      "extapi": "API esterna",
+      "etl": "ETL",
+      "analysis": "analisi",
+      "report": "relazione",
+      "hosting": "hosting",
+      "sheet": "foglio di calcolo",
+      "editor": "editor",
+      "compiler": "compilatore",
+      "image": "immagine",
+      "plugin": "plugin",
+      "payments": "pagamenti",
+      "build": "build",
+      "log": "log",
+      "network": "rete",
+      "game": "logica di gioco",
+      "quiz": "quiz",
+      "grading": "valutazione",
+      "evaluation": "verifica",
+      "process": "processo",
+      "sandbox": "sandbox"
+    }
+  },
+  "aiProjects": {
+    "metaTitle": "Progetti fatti con l’IA",
+    "eyebrow": "Vibe coding",
+    "title": "Progetti fatti <accent>con l’IA.</accent>",
+    "lead": "Progettati, specificati, verificati e gestiti da me. Il codice è scritto da agenti di programmazione IA (Claude Code) che girano sul mio server di casa.",
+    "honest": "Questo codice non lo scrivo a mano. La mia parte è il prodotto e il sistema intorno: decidere cosa costruire, scrivere specifiche e regole, verificare ciò che consegnano gli agenti e gestire siti, server e rilasci.",
+    "numbers": {
+      "sites": "siti pubblici online",
+      "tasks": "attività svolte dagli agenti dal {date}",
+      "tests": "file di test automatici nei siti pubblici",
+      "private": "strumenti privati"
+    },
+    "countedOn": "Contati il {date}; ogni sito elencato ha risposto quel giorno.",
+    "archEyebrow": "Architettura",
+    "archTitle": "Come è collegato.",
+    "archLead": "Da un’attività sul mio telefono a un sito online. Tocca un riquadro per vedere cosa fa.",
+    "diagramLabel": "Schema dell’architettura. Scegli un riquadro per leggere cosa fa.",
+    "open": "Apri {name}",
+    "stack": "Realizzato con",
+    "edges": {
+      "task": "attività",
+      "pickUp": "preleva",
+      "deploy": "pubblica",
+      "aiJobs": "lavori IA",
+      "wakes": "accende"
+    },
+    "nodes": {
+      "phone": {
+        "label": "Il mio telefono",
+        "title": "Il mio telefono",
+        "text": "Descrivo un’attività in una chat sul telefono: cosa costruire o correggere e quali regole seguire. Viene salvata come breve file Markdown. Risultati, link e stato tornano sul telefono."
+      },
+      "inbox": {
+        "label": "Casella attività",
+        "title": "Casella delle attività (GitHub)",
+        "text": "Un repository GitHub privato di file di attività. Fa da coda: le attività aspettano lì finché il server di casa non le preleva, e ogni risultato viene riscritto lì."
+      },
+      "server": {
+        "label": "Server di casa",
+        "title": "Server di casa",
+        "text": "Un piccolo mini PC con Ubuntu acceso giorno e notte. Fa girare il watcher, gli agenti di programmazione, gli strumenti privati e il monitoraggio."
+      },
+      "watcher": {
+        "label": "Watcher",
+        "title": "Watcher",
+        "text": "Un piccolo programma che controlla la casella, avvia un’attività alla volta e tiene traccia di nuovi tentativi, risultati e limiti di utilizzo."
+      },
+      "claude": {
+        "label": "Agente di codice",
+        "title": "Sessioni Claude Code",
+        "text": "Ogni attività gira in una propria sessione Claude Code. L’agente legge la specifica, scrive codice e test, esegue i controlli e rilascia il lavoro con un push su GitHub."
+      },
+      "apps": {
+        "label": "App online",
+        "title": "App online (Vercel + Supabase)",
+        "text": "Vercel costruisce ogni sito dal suo branch main con il piano gratuito. Dati e accessi stanno su Supabase, ospitato nell’UE."
+      },
+      "hub": {
+        "label": "Hub",
+        "title": "Hub",
+        "text": "Una pagina iniziale privata con ogni link e un controllo di stato in tempo reale per ogni sito e strumento."
+      },
+      "monitoring": {
+        "label": "Monitoraggio",
+        "title": "Monitoraggio (Grafana, Prometheus, Loki)",
+        "text": "Dashboard per i server, i siti, l’esecuzione delle attività e la coda IA, con avvisi quando qualcosa si guasta."
+      },
+      "collectors": {
+        "label": "Raccoglitori",
+        "title": "Raccoglitori",
+        "text": "Lavori pianificati che raccolgono dati pubblici per gli strumenti: notizie, classifiche di campionato, bandi pubblici e dati di mercato."
+      },
+      "gateway": {
+        "label": "Gateway IA",
+        "title": "Gateway e coda IA",
+        "text": "L’unico servizio raggiungibile da internet. Le app mandano qui le richieste di IA, che aspettano in un’unica coda finché il PC con GPU è acceso."
+      },
+      "pc": {
+        "label": "PC con GPU",
+        "title": "PC desktop con GPU",
+        "text": "Fa girare i modelli di IA locali. Il server di casa lo accende con Wake-on-LAN quando aspettano abbastanza lavori, quando un lavoro aspetta da un giorno o quando qualcuno tocca un pulsante IA. Mai accensioni automatiche di notte."
+      },
+      "tailnet": {
+        "label": "Rete privata",
+        "title": "Rete privata Tailscale",
+        "text": "Unisce il server di casa, il PC con GPU e il mio telefono in un’unica rete privata. Gli strumenti privati sono raggiungibili solo al suo interno."
+      }
+    },
+    "howTitle": "Come funziona",
+    "steps": {
+      "describe": {
+        "title": "Descrivere",
+        "text": "Scrivo l’attività: cosa costruire, la specifica da seguire e le regole da rispettare (design, privacy, solo piani gratuiti)."
+      },
+      "build": {
+        "title": "Costruire",
+        "text": "Il watcher avvia una sessione Claude Code sul server di casa. L’agente scrive il codice e i test."
+      },
+      "check": {
+        "title": "Verificare",
+        "text": "Test, build di produzione e controlli nel browser girano prima di qualsiasi rilascio. Verifico il risultato e correggo la rotta con l’attività successiva."
+      },
+      "release": {
+        "title": "Rilasciare e gestire",
+        "text": "L’agente fa il merge in main e Vercel pubblica. Poi il monitoraggio sorveglia ogni sito e servizio, e l’Hub mostra lo stato a colpo d’occhio."
+      }
+    },
+    "sitesTitle": "Online e gratis.",
+    "sitesLead": "Ogni scheda apre il sito online.",
+    "privateTitle": "Strumenti privati",
+    "privateLead": "Sono per uso personale e non sono pubblici, quindi non hanno link."
   }
 }

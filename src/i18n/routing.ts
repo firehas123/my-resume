@@ -21,6 +21,7 @@ export const routing = defineRouting({
   pathnames: {
     "/": "/",
     "/contact": "/contact",
+    "/ai-projects": "/ai-projects",
     "/stats": "/stats",
     "/qr": "/qr",
     "/projects/[slug]": "/projects/[slug]",

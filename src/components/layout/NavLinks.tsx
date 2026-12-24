@@ -5,7 +5,7 @@ import { Link, usePathname } from "@/i18n/navigation";
 import styles from "./Header.module.css";
 
 /** A section of the home page ("about"), or a page of its own ("/contact"). */
-type NavItem = { label: string } & ({ section: string; page?: never } | { page: "/contact"; section?: never });
+type NavItem = { label: string } & ({ section: string; page?: never } | { page: "/contact" | "/ai-projects"; section?: never });
 
 /** The header links; the one for the section in view (or the current page) is highlighted. */
 export function NavLinks({ items }: { items: NavItem[] }) {

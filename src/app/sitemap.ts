@@ -18,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...entries("/", LANGUAGES),
     ...entries("/contact", LANGUAGES),
+    ...entries("/ai-projects", LANGUAGES),
     ...entries("/legal-notice", LEGAL_LANGUAGES),
     ...entries("/privacy", LEGAL_LANGUAGES),
     ...getProjects().flatMap((project) =>

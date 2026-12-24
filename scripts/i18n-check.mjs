@@ -3,7 +3,7 @@
 // Lists, per language, every text that is missing or still identical to the
 // English one:
 //   - interface texts in messages/<code>.json (compared with messages/en.json),
-//   - translated fields in src/data/profile.json,
+//   - translated fields in src/data/profile.json and src/data/ai-projects.json,
 //   - project summaries in src/data/overrides.json, for every project the
 //     site shows (repos without a summary in a language show English there).
 //
@@ -24,6 +24,7 @@ const codes = knownCodes(config);
 const others = config.languages.filter((code) => code !== "en");
 const english = read("messages/en.json");
 const profile = read("src/data/profile.json");
+const aiProjects = read("src/data/ai-projects.json");
 const overrides = read("src/data/overrides.json");
 const projects = read("src/data/projects.json");
 
@@ -43,6 +44,11 @@ for (const code of others) {
 // 2. profile.json
 for (const gap of translationGaps(profile, others, codes)) {
   gaps[gap.locale].push({ where: `profile.json → ${gap.path}`, problem: gap.problem });
+}
+
+// 2b. ai-projects.json (the AI-built sites and private tools)
+for (const gap of translationGaps(aiProjects, others, codes)) {
+  gaps[gap.locale].push({ where: `ai-projects.json → ${gap.path}`, problem: gap.problem });
 }
 
 // 3. Project summaries of the projects on the site

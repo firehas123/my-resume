@@ -326,3 +326,23 @@ Waiting for Hassan's approval in the Design Review site (Now vs Proposed). Appro
   section spacing was tightened by 1pt and certifications are one line each). The two
   focused English CVs get a "Live projects" section (2 pages each).
 - Not done: translations of the new texts beyond en/de (see TODO.md).
+
+## AI-built projects (24 Dec 2026)
+
+- New page `/ai-projects` (nav "AI-built", all 8 languages): 19 public live sites with
+  screenshot, one line, stack and live link; 7 private tools described without links
+  (news map, Markets Lab, Problem Radar, Studio, Hub, Grafana monitoring, Job hunter).
+  Wording: designed, specified, reviewed and operated by Hassan; code written with AI
+  coding agents (Claude Code) on his home server. Never "hand-written".
+- Interactive architecture diagram (tap or keyboard): phone, task inbox, watcher, Claude
+  Code, live apps, Hub, monitoring, collectors, AI gateway, GPU PC, private network. No
+  hostnames, IPs, ports or internal URLs.
+- Numbers, counted on 24 Dec 2026: 19 public sites (each answered that day), 349 inbox
+  tasks since 30 Oct 2026, 212 automated test files in the public sites' repos, 7 private
+  tools.
+- The home page "Live work" section is now a teaser (six featured sites) linking to the
+  new page.
+- Every shown project has a "how it is built" diagram (cards and project pages), based
+  on its code.
+- Left out: Steady (private health tracker, personal health data).
+

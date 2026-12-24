@@ -17,6 +17,7 @@ import { marked } from "marked";
 import synced from "@/data/projects.json";
 import overridesFile from "@/data/overrides.json";
 import groupRules from "@/data/language-groups.json";
+import { diagramFor, type Diagram } from "@/lib/diagrams";
 import { CATALOG_CODES, DEFAULT_LOCALE, type Locale } from "@/i18n/config";
 import { isLocalized } from "../../scripts/lib/i18n.mjs";
 // The same grouping code the sync script uses, so the tab order is defined once.
@@ -84,6 +85,7 @@ export type Project = {
   featured: boolean;
   order: number;
   image: string | null; // manual screenshot, else README image; null = generated tile
+  diagram: Diagram | null; // flow diagram from project-diagrams.json
   studio: string | null; // "MHC Studio" -> shown as "by MHC Studio"
   platforms: Platform[]; // e.g. Android and iOS, with their marks
   stores: { id: StoreId; url: string }[]; // only stores that have a URL
@@ -162,6 +164,7 @@ function toProject(repo: SyncedRepo, locale: Locale): Project {
     featured: o.featured ?? false,
     order: o.order ?? Number.MAX_SAFE_INTEGER,
     image: findImage(repo.name) ?? repo.readmeImage,
+    diagram: diagramFor(repo.name),
     studio: o.studio?.trim() || null,
     platforms: (o.platforms ?? []).map((id) => ({ id, label: PLATFORMS[id].label, icon: skillIcon(PLATFORMS[id].logo) })),
     stores: (Object.keys(STORES) as StoreId[]).flatMap((id) => (o.stores?.[id] ? [{ id, url: o.stores[id] }] : [])),

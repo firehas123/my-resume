@@ -1,0 +1,77 @@
+/* Project flow diagrams: theme colours only, single 1.6 strokes. */
+.wrap {
+  container-type: inline-size;
+  width: 100%;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Wide space: columns side by side; narrow space: stacked. */
+.column {
+  display: none;
+}
+
+@container (max-width: 520px) {
+  .row {
+    display: none;
+  }
+
+  .column {
+    display: block;
+  }
+}
+
+.full .row {
+  max-width: 900px;
+  margin-inline: auto;
+}
+
+.full .column {
+  max-width: 420px;
+  margin-inline: auto;
+}
+
+/* Inside a project card the drawing fills the fixed media box. */
+.card {
+  height: 100%;
+  padding: 14px;
+}
+
+/* Fill the box; the drawing keeps its proportions and is centred (SVG default). */
+.card .svg {
+  height: 100%;
+}
+
+.box {
+  fill: var(--card);
+  stroke: var(--line);
+  stroke-width: 1.2;
+}
+
+.card .box {
+  stroke: color-mix(in srgb, var(--muted) 45%, transparent);
+}
+
+.label {
+  fill: var(--text);
+  font-family: var(--font-text), var(--font-script), sans-serif;
+  font-weight: 600;
+}
+
+.role {
+  fill: var(--muted);
+  font-family: var(--font-mono), var(--font-script), ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.line path {
+  stroke: var(--muted);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

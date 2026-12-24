@@ -15,7 +15,8 @@
     "experience": "Deneyim",
     "projects": "Projeler",
     "skills": "Yetkinlikler",
-    "contact": "İletişim"
+    "contact": "İletişim",
+    "aiProjects": "Yapay zekâyla"
   },
   "theme": {
     "toLight": "Açık temaya geç",
@@ -46,7 +47,9 @@
   },
   "hero": {
     "statusJob": "{company} şirketinde {role}",
-    "seeProjects": "Projeleri gör"
+    "seeProjects": "Projeleri gör",
+    "currently": "Şu anda",
+    "availabilityLabel": "Uygunluk"
   },
   "companies": {
     "title": "Çalıştığım şirketler"
@@ -96,7 +99,8 @@
     "readmeInEnglish": "Projenin GitHub’daki README dosyasından, İngilizce.",
     "metaDescription": "{title}, GitHub’da bir {group} projesi.",
     "shareEyebrow": "{name} · {group}",
-    "shareAlt": "{title}, {name} tarafından geliştirilen bir proje"
+    "shareAlt": "{title}, {name} tarafından geliştirilen bir proje",
+    "howBuilt": "Nasıl yapıldı"
   },
   "skills": {
     "title": "Neyle çalışıyorum.",
@@ -285,7 +289,8 @@
     "translated": "Kolaylık için çevrilmiştir. Çalışma dilleri: {languages}.",
     "roleAt": "{role}, {company}",
     "place": "{city}, {country}",
-    "stack": "Teknolojiler:"
+    "stack": "Teknolojiler:",
+    "liveWork": "Yapay zekâyla yapılan canlı projeler"
   },
   "qr": {
     "metaTitle": "QR kodu",
@@ -300,5 +305,168 @@
     "copied": "Bağlantı kopyalandı",
     "fullScreen": "Tam sayfa aç",
     "imageAlt": "{url} için QR kodu"
+  },
+  "liveWork": {
+    "eyebrow": "Yapay zekâyla yapılan projeler",
+    "title": "Bugün yayında.",
+    "lead": "Okurken MHC Labs çatısı altında tasarladığım, tanımladığım, incelediğim ve kendim işlettiğim siteler. Kodu, kendi ev sunucumda çalışan yapay zekâ kodlama ajanları (Claude Code) yazıyor. Ücretsiz deneyebilirsin.",
+    "open": "{name} sitesini aç",
+    "stack": "Kullanılanlar",
+    "all": "{count} sitenin hepsi ve nasıl yapıldıkları"
+  },
+  "diagram": {
+    "flow": "{name} nasıl yapıldı: {flow}",
+    "roles": {
+      "user": "kullanıcı",
+      "browser": "tarayıcı",
+      "page": "web sayfası",
+      "ui": "arayüz",
+      "frontend": "ön yüz",
+      "admin": "yönetim",
+      "api": "API",
+      "server": "sunucu",
+      "database": "veritabanı",
+      "files": "dosyalar",
+      "storage": "depolama",
+      "memory": "bellekte",
+      "script": "betik",
+      "logic": "mantık",
+      "input": "girdi",
+      "motion": "hareket",
+      "feedback": "geri bildirim",
+      "desktop": "masaüstü uygulaması",
+      "extapi": "harici API",
+      "etl": "ETL",
+      "analysis": "analiz",
+      "report": "rapor",
+      "hosting": "barındırma",
+      "sheet": "elektronik tablo",
+      "editor": "editör",
+      "compiler": "derleyici",
+      "image": "görüntü",
+      "plugin": "eklenti",
+      "payments": "ödemeler",
+      "build": "derleme",
+      "log": "kayıt",
+      "network": "ağ",
+      "game": "oyun mantığı",
+      "quiz": "test",
+      "grading": "notlandırma",
+      "evaluation": "değerlendirme",
+      "process": "süreç",
+      "sandbox": "korumalı alan"
+    }
+  },
+  "aiProjects": {
+    "metaTitle": "Yapay zekâyla yapılan projeler",
+    "eyebrow": "Vibe coding",
+    "title": "Yapay zekâyla yapılan <accent>projeler.</accent>",
+    "lead": "Tasarımı, tanımı, incelemesi ve işletimi bana ait. Kodu, kendi ev sunucumda çalışan yapay zekâ kodlama ajanları (Claude Code) yazıyor.",
+    "honest": "Bu kodu elle yazmıyorum. Benim payım ürün ve onu çevreleyen sistem: neyin yapılacağına karar vermek, şartnameleri ve kuralları yazmak, ajanların teslim ettiklerini incelemek ve siteleri, sunucuları ve yayınları işletmek.",
+    "numbers": {
+      "sites": "yayındaki herkese açık site",
+      "tasks": "{date} tarihinden beri ajanların yürüttüğü görev",
+      "tests": "herkese açık sitelerdeki otomatik test dosyası",
+      "private": "özel araç"
+    },
+    "countedOn": "{date} tarihinde sayıldı; listedeki her site o gün yanıt verdi.",
+    "archEyebrow": "Mimari",
+    "archTitle": "Her şey nasıl bağlı.",
+    "archLead": "Telefonumdaki bir görevden yayındaki siteye. Ne yaptığını görmek için bir kutuya dokun.",
+    "diagramLabel": "Mimari şeması. Ne yaptığını okumak için bir kutu seç.",
+    "open": "{name} sitesini aç",
+    "stack": "Kullanılanlar",
+    "edges": {
+      "task": "görev",
+      "pickUp": "alır",
+      "deploy": "yayınlar",
+      "aiJobs": "YZ işleri",
+      "wakes": "uyandırır"
+    },
+    "nodes": {
+      "phone": {
+        "label": "Telefonum",
+        "title": "Telefonum",
+        "text": "Telefondaki bir sohbette bir görevi anlatırım: neyin yapılacağını ya da düzeltileceğini ve uyulacak kuralları. Görev kısa bir Markdown dosyası olarak kaydedilir. Sonuçlar, bağlantılar ve durum telefona geri gelir."
+      },
+      "inbox": {
+        "label": "Görev kutusu",
+        "title": "Görev kutusu (GitHub)",
+        "text": "Görev dosyalarından oluşan özel bir GitHub deposu. Kuyruk görevi görür: görevler, ev sunucusu onları alana kadar burada bekler ve her sonuç buraya geri yazılır."
+      },
+      "server": {
+        "label": "Ev sunucusu",
+        "title": "Ev sunucusu",
+        "text": "Gece gündüz çalışan, Ubuntu yüklü küçük bir mini bilgisayar. Watcher’ı, kodlama ajanlarını, özel araçları ve izlemeyi çalıştırır."
+      },
+      "watcher": {
+        "label": "Watcher",
+        "title": "Watcher",
+        "text": "Kutuyu kontrol eden, görevleri birer birer başlatan ve yeniden denemeleri, sonuçları ve kullanım sınırlarını takip eden küçük bir program."
+      },
+      "claude": {
+        "label": "Kodlama ajanı",
+        "title": "Claude Code oturumları",
+        "text": "Her görev kendi Claude Code oturumunda çalışır. Ajan şartnameyi okur, kodu ve testleri yazar, kontrolleri çalıştırır ve işi GitHub’a göndererek yayınlar."
+      },
+      "apps": {
+        "label": "Canlı uygulamalar",
+        "title": "Canlı uygulamalar (Vercel + Supabase)",
+        "text": "Vercel her siteyi ücretsiz planda main dalından derler. Veriler ve oturum açma bilgileri AB’de barındırılan Supabase’te durur."
+      },
+      "hub": {
+        "label": "Hub",
+        "title": "Hub",
+        "text": "Her site ve araç için bağlantı ve canlı durum kontrolü içeren tek bir özel başlangıç sayfası."
+      },
+      "monitoring": {
+        "label": "İzleme",
+        "title": "İzleme (Grafana, Prometheus, Loki)",
+        "text": "Sunucular, siteler, görev çalıştırmaları ve yapay zekâ kuyruğu için panolar; bir şey bozulduğunda uyarılar."
+      },
+      "collectors": {
+        "label": "Toplayıcılar",
+        "title": "Toplayıcılar",
+        "text": "Araçlar için herkese açık verileri toplayan zamanlanmış işler: haber akışları, lig tabloları, kamu ihaleleri ve piyasa verileri."
+      },
+      "gateway": {
+        "label": "YZ ağ geçidi",
+        "title": "Yapay zekâ ağ geçidi ve kuyruğu",
+        "text": "İnternetten erişilebilen tek servis. Uygulamalar yapay zekâ isteklerini buraya gönderir; istekler GPU’lu bilgisayar açılana kadar tek bir kuyrukta bekler."
+      },
+      "pc": {
+        "label": "GPU’lu bilgisayar",
+        "title": "GPU’lu masaüstü bilgisayar",
+        "text": "Yerel yapay zekâ modellerini çalıştırır. Ev sunucusu, yeterince iş beklediğinde, bir iş bir gün beklediğinde ya da biri bir yapay zekâ düğmesine dokunduğunda onu Wake-on-LAN ile uyandırır. Gece hiçbir zaman kendiliğinden uyandırılmaz."
+      },
+      "tailnet": {
+        "label": "Özel ağ",
+        "title": "Tailscale özel ağı",
+        "text": "Ev sunucusunu, GPU’lu bilgisayarı ve telefonumu tek bir özel ağda birleştirir. Özel araçlara yalnızca bu ağın içinden erişilebilir."
+      }
+    },
+    "howTitle": "Nasıl çalışır",
+    "steps": {
+      "describe": {
+        "title": "Anlat",
+        "text": "Görevi yazarım: neyin yapılacağını, izlenecek şartnameyi ve uyulacak kuralları (tasarım, gizlilik, yalnızca ücretsiz planlar)."
+      },
+      "build": {
+        "title": "Yap",
+        "text": "Watcher ev sunucusunda bir Claude Code oturumu başlatır. Ajan kodu ve testleri yazar."
+      },
+      "check": {
+        "title": "Kontrol et",
+        "text": "Hiçbir şey yayına çıkmadan önce testler, üretim derlemesi ve tarayıcı kontrolleri çalışır. Sonucu inceler, bir sonraki görevle rotayı düzeltirim."
+      },
+      "release": {
+        "title": "Yayınla ve işlet",
+        "text": "Ajan main dalına birleştirir ve Vercel yayınlar. Ardından izleme her siteyi ve servisi gözetir, Hub da durumu tek bakışta gösterir."
+      }
+    },
+    "sitesTitle": "Yayında ve ücretsiz.",
+    "sitesLead": "Her kart yayındaki siteyi açar.",
+    "privateTitle": "Özel araçlar",
+    "privateLead": "Bunlar kendi kullanımım için ve herkese açık değil, bu yüzden bağlantıları yok."
   }
 }
