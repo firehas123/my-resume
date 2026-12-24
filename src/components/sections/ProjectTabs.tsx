@@ -8,6 +8,8 @@ import { motion, useReducedMotion } from "motion/react";
 import { useState, useSyncExternalStore, ViewTransition } from "react";
 import { TiltCard } from "@/components/motion/TiltCard";
 import { ProjectTile } from "@/components/ui/ProjectTile";
+import { ProjectDiagram } from "@/components/projects/ProjectDiagram";
+import type { Diagram } from "@/lib/diagrams";
 import { PlatformMarks, type PlatformMark } from "@/components/ui/PlatformMarks";
 import { Reveal } from "@/components/ui/Reveal";
 import styles from "./Projects.module.css";
@@ -24,6 +26,7 @@ export type ProjectCardData = {
   codeUrl: string;
   demoUrl: string | null;
   image: string | null;
+  diagram: Diagram | null; // flow diagram, shown when there is no screenshot
   studio: string | null; // shown as "by <studio>"
   platforms: PlatformMark[];
   stores: { id: string; name: string; url: string }[];
@@ -164,6 +167,8 @@ function ProjectCard({ project }: { project: ProjectCardData }) {
         <div className={styles.media} data-print="hide">
           {project.image ? (
             <Image src={project.image} alt="" fill sizes="(max-width: 960px) 100vw, 540px" className={styles.mediaImage} />
+          ) : project.diagram ? (
+            <ProjectDiagram diagram={project.diagram} name={project.title} variant="card" />
           ) : (
             <ProjectTile name={project.slug} />
           )}

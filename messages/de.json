@@ -16,7 +16,7 @@
     "projects": "Projekte",
     "skills": "Kenntnisse",
     "contact": "Kontakt",
-    "work": "Apps"
+    "aiProjects": "Mit KI gebaut"
   },
   "theme": {
     "toLight": "Zum hellen Design wechseln",
@@ -64,12 +64,12 @@
     "stack": "Tech-Stack"
   },
   "liveWork": {
-    "eyebrow": "Live-Projekte",
-    "title": "Laufen schon heute.",
-    "lead": "Apps, die ich neben dem Studium unter MHC Labs selbst entworfen, gebaut und betrieben habe. Kostenlos zum Ausprobieren.",
+    "eyebrow": "Mit KI gebaute Projekte",
+    "title": "Heute in Betrieb.",
+    "lead": "Websites, die ich neben dem Studium unter MHC Labs entworfen, spezifiziert, geprüft und selbst betrieben habe. Den Code schreiben KI-Coding-Agenten (Claude Code) auf meinem eigenen Heimserver. Kostenlos ausprobieren.",
     "open": "{name} öffnen",
     "stack": "Gebaut mit",
-    "privateTitle": "Private Werkzeuge, die ich für mich gebaut habe"
+    "all": "Alle {count} Websites und wie sie entstehen"
   },
   "projects": {
     "title": "Was ich gebaut habe.",
@@ -107,7 +107,8 @@
     "readmeInEnglish": "Aus der README des Projekts auf GitHub, auf Englisch.",
     "metaDescription": "{title}, ein {group}-Projekt auf GitHub.",
     "shareEyebrow": "{name} · {group}",
-    "shareAlt": "{title}, ein Projekt von {name}"
+    "shareAlt": "{title}, ein Projekt von {name}",
+    "howBuilt": "So ist es aufgebaut"
   },
   "skills": {
     "title": "Womit ich arbeite.",
@@ -297,7 +298,7 @@
     "roleAt": "{role}, {company}",
     "place": "{city}, {country}",
     "stack": "Tech-Stack:",
-    "liveWork": "Live-Projekte"
+    "liveWork": "Mit KI gebaute Live-Projekte"
   },
   "qr": {
     "metaTitle": "QR-Code",
@@ -312,5 +313,160 @@
     "copied": "Link kopiert",
     "fullScreen": "Als ganze Seite öffnen",
     "imageAlt": "QR-Code für {url}"
+  },
+  "diagram": {
+    "flow": "So ist {name} aufgebaut: {flow}",
+    "roles": {
+      "user": "Nutzer",
+      "browser": "Browser",
+      "page": "Webseite",
+      "ui": "Oberfläche",
+      "frontend": "Frontend",
+      "admin": "Admin",
+      "api": "API",
+      "server": "Server",
+      "database": "Datenbank",
+      "files": "Dateien",
+      "storage": "Speicher",
+      "memory": "im Speicher",
+      "script": "Skript",
+      "logic": "Logik",
+      "input": "Eingabe",
+      "motion": "Bewegung",
+      "feedback": "Rückmeldung",
+      "desktop": "Desktop-App",
+      "extapi": "externe API",
+      "etl": "ETL",
+      "analysis": "Analyse",
+      "report": "Bericht",
+      "hosting": "Hosting",
+      "sheet": "Tabelle",
+      "editor": "Editor",
+      "compiler": "Compiler",
+      "image": "Bild",
+      "plugin": "Plugin",
+      "payments": "Zahlungen",
+      "build": "Build",
+      "log": "Protokoll",
+      "network": "Netzwerk",
+      "game": "Spiellogik",
+      "quiz": "Quiz",
+      "grading": "Bewertung",
+      "evaluation": "Auswertung",
+      "process": "Prozess",
+      "sandbox": "Sandbox"
+    }
+  },
+  "aiProjects": {
+    "metaTitle": "Mit KI gebaute Projekte",
+    "eyebrow": "Vibe Coding",
+    "title": "Mit KI gebaute <accent>Projekte.</accent>",
+    "lead": "Von mir entworfen, spezifiziert, geprüft und betrieben. Den Code schreiben KI-Coding-Agenten (Claude Code), die auf meinem eigenen Heimserver laufen.",
+    "honest": "Diesen Code schreibe ich nicht von Hand. Mein Teil ist das Produkt und das System drumherum: entscheiden, was gebaut wird, Spezifikationen und Regeln schreiben, prüfen, was die Agenten liefern, und Websites, Server und Releases betreiben.",
+    "numbers": {
+      "sites": "öffentliche Websites online",
+      "tasks": "Aufgaben, die die Agenten seit dem {date} erledigt haben",
+      "tests": "automatisierte Testdateien in den öffentlichen Websites",
+      "private": "private Werkzeuge"
+    },
+    "countedOn": "Gezählt am {date}; jede aufgeführte Website hat an diesem Tag geantwortet.",
+    "archEyebrow": "Architektur",
+    "archTitle": "So hängt alles zusammen.",
+    "archLead": "Von einer Aufgabe auf meinem Handy bis zur Live-Website. Tippe auf einen Kasten, um zu sehen, was er macht.",
+    "diagramLabel": "Architekturdiagramm. Wähle einen Kasten, um zu lesen, was er macht.",
+    "open": "{name} öffnen",
+    "stack": "Gebaut mit",
+    "edges": {
+      "task": "Aufgabe",
+      "pickUp": "holt ab",
+      "deploy": "veröffentlicht",
+      "aiJobs": "KI-Aufträge",
+      "wakes": "weckt"
+    },
+    "nodes": {
+      "phone": {
+        "label": "Mein Handy",
+        "title": "Mein Handy",
+        "text": "Ich beschreibe eine Aufgabe in einem Chat auf dem Handy: was gebaut oder repariert werden soll und welche Regeln gelten. Sie wird als kurze Markdown-Datei gespeichert. Ergebnisse, Links und Status kommen aufs Handy zurück."
+      },
+      "inbox": {
+        "label": "Aufgaben-Eingang",
+        "title": "Aufgaben-Eingang (GitHub)",
+        "text": "Ein privates GitHub-Repository mit Aufgabendateien. Es ist die Warteschlange: Aufgaben warten dort, bis der Heimserver sie abholt, und jedes Ergebnis wird dorthin zurückgeschrieben."
+      },
+      "server": {
+        "label": "Heimserver",
+        "title": "Heimserver",
+        "text": "Ein kleiner Mini-PC mit Ubuntu, der rund um die Uhr läuft. Auf ihm laufen der Watcher, die Coding-Agenten, die privaten Werkzeuge und das Monitoring."
+      },
+      "watcher": {
+        "label": "Watcher",
+        "title": "Watcher",
+        "text": "Ein kleines Programm, das den Eingang prüft, eine Aufgabe nach der anderen startet und Wiederholungen, Ergebnisse und Nutzungslimits im Blick behält."
+      },
+      "claude": {
+        "label": "Coding-Agent",
+        "title": "Claude-Code-Sitzungen",
+        "text": "Jede Aufgabe läuft in einer eigenen Claude-Code-Sitzung. Der Agent liest die Spezifikation, schreibt Code und Tests, führt die Prüfungen aus und veröffentlicht die Arbeit per Push zu GitHub."
+      },
+      "apps": {
+        "label": "Live-Apps",
+        "title": "Live-Apps (Vercel + Supabase)",
+        "text": "Vercel baut jede Website im kostenlosen Tarif aus ihrem main-Branch. Daten und Logins liegen bei Supabase, gehostet in der EU."
+      },
+      "hub": {
+        "label": "Hub",
+        "title": "Hub",
+        "text": "Eine private Startseite mit jedem Link und einer Live-Statusprüfung für jede Website und jedes Werkzeug."
+      },
+      "monitoring": {
+        "label": "Monitoring",
+        "title": "Monitoring (Grafana, Prometheus, Loki)",
+        "text": "Dashboards für die Server, die Websites, die Aufgabenläufe und die KI-Warteschlange, mit Warnungen, wenn etwas ausfällt."
+      },
+      "collectors": {
+        "label": "Sammler",
+        "title": "Sammler",
+        "text": "Geplante Jobs, die öffentliche Daten für die Werkzeuge sammeln: Nachrichten-Feeds, Ligatabellen, öffentliche Ausschreibungen und Marktdaten."
+      },
+      "gateway": {
+        "label": "KI-Gateway",
+        "title": "KI-Gateway und Warteschlange",
+        "text": "Der einzige Dienst, der aus dem Internet erreichbar ist. Apps schicken ihre KI-Anfragen hierher; sie warten in einer Warteschlange, bis der GPU-PC an ist."
+      },
+      "pc": {
+        "label": "GPU-Desktop-PC",
+        "title": "GPU-Desktop-PC",
+        "text": "Führt die lokalen KI-Modelle aus. Der Heimserver weckt ihn per Wake-on-LAN, wenn genug Aufträge warten, ein Auftrag einen Tag gewartet hat oder jemand auf einen KI-Knopf tippt. Automatisch geweckt wird er nie nachts."
+      },
+      "tailnet": {
+        "label": "Privates Netz",
+        "title": "Privates Tailscale-Netz",
+        "text": "Verbindet Heimserver, GPU-PC und mein Handy in einem privaten Netz. Die privaten Werkzeuge sind nur darin erreichbar."
+      }
+    },
+    "howTitle": "So funktioniert es",
+    "steps": {
+      "describe": {
+        "title": "Beschreiben",
+        "text": "Ich schreibe die Aufgabe: was gebaut wird, welcher Spezifikation es folgt und welche Regeln gelten (Design, Datenschutz, nur kostenlose Tarife)."
+      },
+      "build": {
+        "title": "Bauen",
+        "text": "Der Watcher startet eine Claude-Code-Sitzung auf dem Heimserver. Der Agent schreibt den Code und die Tests."
+      },
+      "check": {
+        "title": "Prüfen",
+        "text": "Tests, ein Produktions-Build und Browser-Prüfungen laufen, bevor etwas live geht. Ich prüfe das Ergebnis und korrigiere den Kurs mit der nächsten Aufgabe."
+      },
+      "release": {
+        "title": "Veröffentlichen und betreiben",
+        "text": "Der Agent führt den Merge in main durch, Vercel veröffentlicht. Danach überwacht das Monitoring jede Website und jeden Dienst, und der Hub zeigt den Status auf einen Blick."
+      }
+    },
+    "sitesTitle": "Live und kostenlos.",
+    "sitesLead": "Jede Karte öffnet die Live-Website.",
+    "privateTitle": "Private Werkzeuge",
+    "privateLead": "Diese nutze ich nur selbst; sie sind nicht öffentlich und haben deshalb keinen Link."
   }
 }

@@ -33,6 +33,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import React from "react";
 import { Document, Font, Image, Link, Page, StyleSheet, Text, View, renderToFile } from "@react-pdf/renderer";
+import { featuredSites } from "./lib/ai-projects.mjs";
 import { localize, mergeMessages } from "./lib/i18n.mjs";
 import { NO_LIGATURES, assertPlainText } from "./lib/pdf-text.mjs";
 import { hasRtl, rtlWords } from "./lib/rtl.mjs";
@@ -44,6 +45,8 @@ const readJson = (path) => JSON.parse(readFileSync(join(ROOT, path), "utf8"));
 
 const config = readJson("src/i18n/languages.json");
 const rawProfile = readJson("src/data/profile.json");
+// My AI-built live sites; the "featured" ones are linked in the CV header.
+const rawAiProjects = readJson("src/data/ai-projects.json");
 const english = readJson("messages/en.json");
 const codes = new Set(Object.keys(config.catalog));
 const OUT_DIR = join(ROOT, "public", "files");
@@ -286,7 +289,7 @@ function buildCv(code) {
   ].filter(Boolean);
   const contact = contactParts.flatMap((part, i) => (i === 0 ? [part] : [h(Text, { key: `sep-${i}`, style: s.separator }, "|"), part]));
 
-  const liveApps = rtl ? [] : (profile.liveWork ?? []).filter((w) => w.url);
+  const liveApps = rtl ? [] : featuredSites(localize(rawAiProjects, code, codes));
   const photoFile = profile.cvShowPhoto && profile.cvPhoto ? join(ROOT, "public", profile.cvPhoto) : null;
   const header = h(
     View,
@@ -302,7 +305,7 @@ function buildCv(code) {
         // "Software Engineer · Open to work from 6 Jan 2027, anywhere in the EU" (one line).
         T(s.tagline, [profile.title, profile.availability].filter(Boolean).join("  ·  ")),
         h(View, { style: s.contact }, ...contact),
-        // My own live apps (profile.json "liveWork"): one line of linked
+        // My AI-built live sites (ai-projects.json, "featured"): one line of linked
         // names, no heading, so the CV stays on one page. Private tools are left out.
         liveApps.length > 0 &&
           h(

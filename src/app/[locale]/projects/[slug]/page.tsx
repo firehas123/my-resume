@@ -7,6 +7,7 @@ import { ViewTransition } from "react";
 import { ArrowLeftIcon, ExternalIcon } from "@/components/ui/icons";
 import { PillLink } from "@/components/ui/PillLink";
 import { ProjectTile } from "@/components/ui/ProjectTile";
+import { ProjectDiagram } from "@/components/projects/ProjectDiagram";
 import { PlatformMarks } from "@/components/ui/PlatformMarks";
 import { languageInfo } from "@/i18n/config";
 import { Link } from "@/i18n/navigation";
@@ -132,15 +133,31 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
             </div>
           </header>
 
+          {/* Screenshot when there is one, else the flow diagram (else the dot tile). */}
           <ViewTransition name={`project-media-${project.slug}`} share="morph" default="none">
-            <div className={styles.media}>
-              {project.image ? (
-                <Image src={project.image} alt={t("screenshotAlt", { title: project.title })} fill sizes="(max-width: 1120px) 100vw, 1072px" className={styles.mediaImage} />
-              ) : (
-                <ProjectTile name={project.slug} />
-              )}
-            </div>
+            {project.image || !project.diagram ? (
+              <div className={styles.media}>
+                {project.image ? (
+                  <Image src={project.image} alt={t("screenshotAlt", { title: project.title })} fill sizes="(max-width: 1120px) 100vw, 1072px" className={styles.mediaImage} />
+                ) : (
+                  <ProjectTile name={project.slug} />
+                )}
+              </div>
+            ) : (
+              <figure className={styles.diagram}>
+                <figcaption className={styles.diagramTitle}>{t("howBuilt")}</figcaption>
+                <ProjectDiagram diagram={project.diagram} name={project.title} />
+              </figure>
+            )}
           </ViewTransition>
+
+          {/* With a screenshot above, the diagram follows as its own block. */}
+          {project.image && project.diagram && (
+            <figure className={styles.diagram}>
+              <figcaption className={styles.diagramTitle}>{t("howBuilt")}</figcaption>
+              <ProjectDiagram diagram={project.diagram} name={project.title} />
+            </figure>
+          )}
 
           {writeup ? (
             <>

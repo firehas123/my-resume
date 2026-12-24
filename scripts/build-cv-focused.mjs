@@ -22,6 +22,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import React from "react";
 import { Document, Font, Link, Page, StyleSheet, Text, View, renderToFile } from "@react-pdf/renderer";
+import { featuredSites } from "./lib/ai-projects.mjs";
 import { localize } from "./lib/i18n.mjs";
 import { NO_LIGATURES, assertPlainText } from "./lib/pdf-text.mjs";
 import { colorOf, highlightPlan, markTerms } from "./lib/stack.mjs";
@@ -32,6 +33,8 @@ const readJson = (path) => JSON.parse(readFileSync(join(ROOT, path), "utf8"));
 
 const config = readJson("src/i18n/languages.json");
 const profile = localize(readJson("src/data/profile.json"), "en", new Set(Object.keys(config.catalog)));
+// My AI-built live sites (English); the "featured" ones go into the CV.
+const liveSites = featuredSites(localize(readJson("src/data/ai-projects.json"), "en", new Set(Object.keys(config.catalog))));
 const overrides = localize(readJson("src/data/overrides.json"), "en", new Set(Object.keys(config.catalog)));
 const projects = readJson("src/data/projects.json");
 const focused = readJson("src/data/cv-focused.json");
@@ -214,12 +217,14 @@ function buildCv(kind) {
         }),
       ),
 
-    // My own live apps (profile.json "liveWork"), with link, one line and stack.
+    // My AI-built live sites (ai-projects.json, "featured"), with link and one line.
+    // The title says honestly how they are made: designed, specified and run by
+    // me, code written with AI coding agents.
     liveWork: () =>
       Section(
-        "Live projects (MHC Labs, my own apps)",
+        "Live projects (MHC Labs, built with AI coding agents)",
         // One compact paragraph per app: name, link, one line. Private tools are left out.
-        ...profile.liveWork.filter((w) => w.url).map((w, i) =>
+        ...liveSites.map((w, i) =>
           h(
             Text,
             { key: i, style: { marginBottom: 2 } },

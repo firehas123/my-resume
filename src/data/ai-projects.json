@@ -1,0 +1,571 @@
+{
+  "_help": "AI-built projects (the /ai-projects page, the home page's 'AI-built projects' section and the CVs). sites: public live sites, each with a screenshot in public/work/ (960x600 webp, made from the Design Review captures) and a live link; featured: true = also on the home page and in the CVs (keep it at six so the CV stays one page). privateTools: described only, NEVER linked, no hostnames. numbers: true, checkable counts with the date they were counted (see 'source'); update them by hand. Every text is written in all 8 languages.",
+  "numbers": {
+    "countedOn": "2026-12-24",
+    "tasksSince": "2026-10-30",
+    "tasks": 349,
+    "tests": 212,
+    "_source": "tasks: files in ~/mhc-inbox/done (first task 30 Oct 2026). tests: files named *.test.* / *.spec.* / test_*.py tracked in git in the public sites' repositories (mhc-suite: the 8 public apps and packages/). Public sites: every entry in 'sites' answered HTTP 200 on countedOn."
+  },
+  "sites": [
+    {
+      "id": "website",
+      "name": "MHC website",
+      "url": "https://mhc-website-kappa.vercel.app",
+      "image": "/work/website.webp",
+      "stack": [
+        "Next.js",
+        "next-intl",
+        "Motion",
+        "Playwright"
+      ],
+      "summary": {
+        "en": "The studio site of MHC Labs in English and German: all the apps in one place, free tools and a free website check.",
+        "de": "Die Website von MHC Labs auf Englisch und Deutsch: alle Apps an einem Ort, kostenlose Werkzeuge und ein kostenloser Website-Check.",
+        "fr": "Le site du studio MHC Labs en anglais et en allemand : toutes les applications au même endroit, des outils gratuits et un contrôle de site web gratuit.",
+        "es": "La web del estudio MHC Labs en inglés y alemán: todas las aplicaciones en un solo lugar, herramientas gratuitas y una revisión web gratuita.",
+        "it": "Il sito dello studio MHC Labs in inglese e tedesco: tutte le app in un unico posto, strumenti gratuiti e un controllo gratuito del sito web.",
+        "nl": "De website van MHC Labs in het Engels en Duits: alle apps op één plek, gratis tools en een gratis websitecheck.",
+        "tr": "MHC Labs stüdyosunun İngilizce ve Almanca sitesi: tüm uygulamalar tek yerde, ücretsiz araçlar ve ücretsiz bir web sitesi kontrolü.",
+        "ar": "موقع استوديو MHC Labs بالإنجليزية والألمانية: كل التطبيقات في مكان واحد، وأدوات مجانية، وفحص مجاني للمواقع."
+      },
+      "featured": false
+    },
+    {
+      "id": "horizon",
+      "name": "Horizon",
+      "url": "https://horizon-five-xi.vercel.app",
+      "image": "/work/horizon.webp",
+      "featured": true,
+      "stack": [
+        "Next.js",
+        "Supabase",
+        "next-intl",
+        "chrono-node",
+        "MCP"
+      ],
+      "summary": {
+        "en": "A student planner: type or say a plan in plain words, it becomes dated tasks; it also works as an MCP server for AI assistants.",
+        "de": "Ein Planer für Studierende: Pläne in eigenen Worten tippen oder sprechen, daraus werden Aufgaben mit Datum; auch als MCP-Server für KI-Assistenten.",
+        "fr": "Un agenda pour étudiants : tapez ou dites votre plan avec vos mots, il devient des tâches datées ; il sert aussi de serveur MCP pour les assistants IA.",
+        "es": "Un planificador para estudiantes: escribe o di tu plan con tus palabras y se convierte en tareas con fecha; también funciona como servidor MCP para asistentes de IA.",
+        "it": "Un planner per studenti: scrivi o detta un piano con parole tue e diventa una lista di attività con date; funziona anche come server MCP per assistenti IA.",
+        "nl": "Een planner voor studenten: typ of zeg je plan in gewone woorden en het wordt taken met een datum; werkt ook als MCP-server voor AI-assistenten.",
+        "tr": "Öğrenciler için bir planlayıcı: planını kendi sözlerinle yaz ya da söyle, tarihli görevlere dönüşsün; yapay zekâ asistanları için MCP sunucusu olarak da çalışır.",
+        "ar": "مخطِّط للطلاب: اكتب خطتك أو قلها بكلماتك فتتحول إلى مهام بتواريخ؛ ويعمل أيضًا خادمَ MCP لمساعدي الذكاء الاصطناعي."
+      }
+    },
+    {
+      "id": "klartext",
+      "name": "Klartext",
+      "url": "https://mhc-klartext.vercel.app",
+      "image": "/work/klartext.webp",
+      "stack": [
+        "Next.js",
+        "Supabase",
+        "pdf.js",
+        "Local LLM"
+      ],
+      "summary": {
+        "en": "Photograph or upload a German official letter and get it explained in plain language: what it says, what you must do and by when.",
+        "de": "Einen deutschen Behördenbrief fotografieren oder hochladen und in einfacher Sprache erklärt bekommen: was drinsteht, was zu tun ist und bis wann.",
+        "fr": "Photographiez ou importez une lettre administrative allemande et obtenez une explication simple : ce qu’elle dit, ce que vous devez faire et avant quand.",
+        "es": "Fotografía o sube una carta oficial alemana y recibe una explicación sencilla: qué dice, qué tienes que hacer y hasta cuándo.",
+        "it": "Fotografa o carica una lettera ufficiale tedesca e ricevi una spiegazione semplice: cosa dice, cosa devi fare ed entro quando.",
+        "nl": "Fotografeer of upload een Duitse officiële brief en krijg hem in eenvoudige taal uitgelegd: wat erin staat, wat je moet doen en vóór wanneer.",
+        "tr": "Resmî bir Alman mektubunun fotoğrafını çek ya da yükle, sade bir dille açıklansın: ne diyor, ne yapman gerekiyor ve son tarih ne.",
+        "ar": "صوِّر رسالة رسمية ألمانية أو ارفعها لتحصل على شرح بلغة بسيطة: ماذا تقول، وما المطلوب منك، وما آخر موعد."
+      },
+      "featured": false
+    },
+    {
+      "id": "feder",
+      "name": "Feder",
+      "url": "https://mhc-feder.vercel.app",
+      "image": "/work/feder.webp",
+      "stack": [
+        "Next.js",
+        "Supabase",
+        "pdf-lib",
+        "Local LLM"
+      ],
+      "summary": {
+        "en": "Say what you need in English and get a correct, formal German letter or email, ready to send.",
+        "de": "Auf Englisch sagen, worum es geht, und einen korrekten, förmlichen deutschen Brief oder eine E-Mail erhalten, fertig zum Abschicken.",
+        "fr": "Dites ce dont vous avez besoin en anglais et obtenez une lettre ou un e-mail en allemand correct et formel, prêt à envoyer.",
+        "es": "Di en inglés lo que necesitas y obtén una carta o un correo en alemán correcto y formal, listo para enviar.",
+        "it": "Spiega in inglese ciò che ti serve e ottieni una lettera o un’e-mail in tedesco corretta e formale, pronta da inviare.",
+        "nl": "Zeg in het Engels wat je nodig hebt en krijg een correcte, formele Duitse brief of e-mail, klaar om te versturen.",
+        "tr": "Ne istediğini İngilizce söyle; doğru ve resmî Almanca bir mektup ya da e-posta, gönderilmeye hazır gelsin.",
+        "ar": "قل ما تحتاجه بالإنجليزية واحصل على رسالة أو بريد إلكتروني رسمي بألمانية صحيحة، جاهز للإرسال."
+      },
+      "featured": false
+    },
+    {
+      "id": "fristly",
+      "name": "Fristly",
+      "url": "https://mhc-fristly.vercel.app",
+      "image": "/work/fristly.webp",
+      "stack": [
+        "Next.js",
+        "Supabase",
+        "Local LLM"
+      ],
+      "summary": {
+        "en": "Keeps your contracts and their notice periods in one place and reminds you before a contract renews by itself.",
+        "de": "Hält Verträge und ihre Kündigungsfristen an einem Ort und erinnert rechtzeitig, bevor sich ein Vertrag von selbst verlängert.",
+        "fr": "Rassemble vos contrats et leurs délais de résiliation et vous prévient avant qu’un contrat ne se renouvelle tout seul.",
+        "es": "Reúne tus contratos y sus plazos de cancelación y te avisa antes de que un contrato se renueve solo.",
+        "it": "Raccoglie i tuoi contratti e i termini di disdetta e ti avvisa prima che un contratto si rinnovi da solo.",
+        "nl": "Houdt je contracten en opzegtermijnen bij elkaar en waarschuwt je voordat een contract zich vanzelf verlengt.",
+        "tr": "Sözleşmelerini ve fesih sürelerini tek yerde tutar, bir sözleşme kendiliğinden yenilenmeden önce seni uyarır.",
+        "ar": "يجمع عقودك ومُهَل إلغائها في مكان واحد، وينبّهك قبل أن يتجدد العقد تلقائيًا."
+      },
+      "featured": false
+    },
+    {
+      "id": "renew",
+      "name": "Renew",
+      "url": "https://mhc-renew.vercel.app",
+      "image": "/work/renew.webp",
+      "stack": [
+        "Next.js",
+        "Supabase"
+      ],
+      "summary": {
+        "en": "Tracks when passports, residence permits and other documents expire and reminds you early enough to renew them.",
+        "de": "Behält im Blick, wann Pass, Aufenthaltstitel und andere Dokumente ablaufen, und erinnert früh genug an die Verlängerung.",
+        "fr": "Surveille l’expiration des passeports, titres de séjour et autres documents et vous rappelle de les renouveler à temps.",
+        "es": "Controla cuándo caducan pasaportes, permisos de residencia y otros documentos y te avisa con tiempo para renovarlos.",
+        "it": "Tiene d’occhio la scadenza di passaporti, permessi di soggiorno e altri documenti e ti ricorda di rinnovarli per tempo.",
+        "nl": "Houdt bij wanneer paspoorten, verblijfsvergunningen en andere documenten verlopen en herinnert je op tijd aan verlengen.",
+        "tr": "Pasaport, oturma izni ve diğer belgelerin ne zaman dolacağını izler ve yenilemen için seni zamanında uyarır.",
+        "ar": "يتابع مواعيد انتهاء جوازات السفر وتصاريح الإقامة وغيرها من الوثائق، ويذكّرك بتجديدها في الوقت المناسب."
+      },
+      "featured": false
+    },
+    {
+      "id": "alltag",
+      "name": "Alltag",
+      "url": "https://mhc-alltag.vercel.app",
+      "image": "/work/alltag.webp",
+      "stack": [
+        "Next.js",
+        "Supabase",
+        "Local LLM"
+      ],
+      "summary": {
+        "en": "German for real everyday situations (the doctor, the landlord, the Bürgeramt), from A1 to C1, a few minutes a day.",
+        "de": "Deutsch für echte Alltagssituationen (Arzt, Vermieter, Bürgeramt), von A1 bis C1, ein paar Minuten am Tag.",
+        "fr": "L’allemand des vraies situations du quotidien (médecin, propriétaire, Bürgeramt), du niveau A1 au C1, quelques minutes par jour.",
+        "es": "Alemán para situaciones reales del día a día (el médico, el casero, el Bürgeramt), de A1 a C1, unos minutos al día.",
+        "it": "Il tedesco delle vere situazioni quotidiane (il medico, il padrone di casa, il Bürgeramt), dall’A1 al C1, pochi minuti al giorno.",
+        "nl": "Duits voor echte alledaagse situaties (de huisarts, de verhuurder, het Bürgeramt), van A1 tot C1, een paar minuten per dag.",
+        "tr": "Gerçek gündelik durumlar için Almanca (doktor, ev sahibi, Bürgeramt), A1’den C1’e, günde birkaç dakika.",
+        "ar": "ألمانية لمواقف الحياة اليومية الحقيقية (الطبيب، المالك، مكتب المواطنين)، من A1 إلى C1، دقائق قليلة يوميًا."
+      },
+      "featured": false
+    },
+    {
+      "id": "steuerklar",
+      "name": "Steuerklar",
+      "url": "https://mhc-steuerklar.vercel.app",
+      "image": "/work/steuerklar.webp",
+      "featured": true,
+      "stack": [
+        "Next.js",
+        "Supabase",
+        "TypeScript"
+      ],
+      "summary": {
+        "en": "German tax return help in plain language, part of a suite of apps for everyday life in Germany.",
+        "de": "Hilfe bei der Steuererklärung in einfacher Sprache, Teil einer Reihe von Apps für den Alltag in Deutschland.",
+        "fr": "De l’aide pour la déclaration d’impôts allemande en langage simple, au sein d’une série d’applications pour la vie quotidienne en Allemagne.",
+        "es": "Ayuda con la declaración de la renta alemana en lenguaje sencillo, parte de una serie de aplicaciones para la vida diaria en Alemania.",
+        "it": "Aiuto per la dichiarazione dei redditi tedesca in parole semplici, parte di una serie di app per la vita quotidiana in Germania.",
+        "nl": "Hulp bij de Duitse belastingaangifte in eenvoudige taal, onderdeel van een reeks apps voor het dagelijks leven in Duitsland.",
+        "tr": "Alman vergi beyannamesi için sade dilde yardım; Almanya’da günlük yaşam için bir uygulama serisinin parçası.",
+        "ar": "مساعدة في الإقرار الضريبي الألماني بلغة بسيطة، ضمن مجموعة تطبيقات للحياة اليومية في ألمانيا."
+      }
+    },
+    {
+      "id": "zusteht",
+      "name": "Zusteht",
+      "url": "https://mhc-zusteht.vercel.app",
+      "image": "/work/zusteht.webp",
+      "featured": true,
+      "stack": [
+        "Next.js",
+        "Supabase",
+        "TypeScript"
+      ],
+      "summary": {
+        "en": "Shows newcomers in Germany which benefits, bonuses and free courses may apply to them, each with its official source.",
+        "de": "Zeigt Neuen in Deutschland, welche Leistungen, Boni und kostenlosen Kurse für sie in Frage kommen, jeweils mit offizieller Quelle.",
+        "fr": "Montre aux nouveaux arrivants en Allemagne les aides, primes et cours gratuits auxquels ils peuvent avoir droit, chacun avec sa source officielle.",
+        "es": "Muestra a quienes acaban de llegar a Alemania qué ayudas, bonificaciones y cursos gratuitos pueden corresponderles, cada uno con su fuente oficial.",
+        "it": "Mostra a chi è appena arrivato in Germania quali sussidi, bonus e corsi gratuiti potrebbero spettargli, ciascuno con la sua fonte ufficiale.",
+        "nl": "Laat nieuwkomers in Duitsland zien op welke uitkeringen, bonussen en gratis cursussen ze recht kunnen hebben, elk met de officiële bron.",
+        "tr": "Almanya’ya yeni gelenlere hangi yardımlardan, primlerden ve ücretsiz kurslardan yararlanabileceklerini, her birinin resmî kaynağıyla gösterir.",
+        "ar": "يُظهر للقادمين الجدد إلى ألمانيا الإعانات والمكافآت والدورات المجانية التي قد يستحقونها، مع المصدر الرسمي لكل منها."
+      }
+    },
+    {
+      "id": "startklar",
+      "name": "Startklar",
+      "url": "https://mhc-startklar.vercel.app",
+      "image": "/work/startklar.webp",
+      "stack": [
+        "Next.js",
+        "pdf-lib",
+        "TypeScript"
+      ],
+      "summary": {
+        "en": "Starting a business in Germany: answer a few questions and get your own steps, the local offices, costs and drafts.",
+        "de": "Ein Unternehmen in Deutschland gründen: ein paar Fragen beantworten und eigene Schritte, die zuständigen Ämter, Kosten und Entwürfe bekommen.",
+        "fr": "Créer une entreprise en Allemagne : répondez à quelques questions et obtenez vos étapes, les bureaux compétents, les coûts et des brouillons.",
+        "es": "Montar un negocio en Alemania: responde unas preguntas y obtén tus pasos, las oficinas de tu zona, los costes y borradores.",
+        "it": "Avviare un’attività in Germania: rispondi a poche domande e ottieni i tuoi passi, gli uffici competenti, i costi e le bozze.",
+        "nl": "Een bedrijf starten in Duitsland: beantwoord een paar vragen en krijg je eigen stappen, de lokale loketten, kosten en concepten.",
+        "tr": "Almanya’da iş kurmak: birkaç soruyu yanıtla; sana özel adımları, yerel daireleri, maliyetleri ve taslakları al.",
+        "ar": "تأسيس مشروع في ألمانيا: أجب عن بضعة أسئلة لتحصل على خطواتك والمكاتب المحلية والتكاليف ومسودات جاهزة."
+      },
+      "featured": false
+    },
+    {
+      "id": "homes",
+      "name": "MHC Homes",
+      "url": "https://mhc-homes.vercel.app",
+      "image": "/work/homes.webp",
+      "stack": [
+        "Next.js",
+        "Supabase",
+        "Leaflet",
+        "pdf-lib"
+      ],
+      "summary": {
+        "en": "Pick an area on a live map of Nuremberg and get sent to flat listings on the original portals, plus a German application pack.",
+        "de": "Einen Bereich auf einer Live-Karte von Nürnberg wählen und zu Wohnungsanzeigen auf den Originalportalen springen, dazu eine Bewerbungsmappe auf Deutsch.",
+        "fr": "Choisissez un quartier sur une carte en direct de Nuremberg pour accéder aux annonces de logements sur les sites d’origine, avec un dossier de candidature en allemand.",
+        "es": "Elige una zona en un mapa en directo de Núremberg y ve a los anuncios de pisos en los portales originales, con un dossier de solicitud en alemán.",
+        "it": "Scegli una zona su una mappa dal vivo di Norimberga e arrivi agli annunci di case sui portali originali, con un dossier di candidatura in tedesco.",
+        "nl": "Kies een gebied op een live kaart van Neurenberg en ga naar woningadvertenties op de oorspronkelijke sites, plus een Duits sollicitatiedossier.",
+        "tr": "Nürnberg’in canlı haritasında bir bölge seç, orijinal portallardaki ev ilanlarına git; Almanca bir başvuru dosyası da hazır.",
+        "ar": "اختر منطقة على خريطة حية لمدينة نورنبرغ لتنتقل إلى إعلانات الشقق في مواقعها الأصلية، مع ملف طلب جاهز بالألمانية."
+      },
+      "featured": false
+    },
+    {
+      "id": "tools",
+      "name": "MHC Tools",
+      "url": "https://mhc-tools.vercel.app",
+      "image": "/work/tools.webp",
+      "featured": true,
+      "stack": [
+        "WebAssembly",
+        "ffmpeg.wasm",
+        "pdf.js",
+        "tesseract.js",
+        "WebRTC"
+      ],
+      "summary": {
+        "en": "PDF, image, video and text tools that run fully in the browser with WebAssembly, so files never leave the device. MHC Send moves large files browser to browser, end-to-end encrypted.",
+        "de": "PDF-, Bild-, Video- und Text-Werkzeuge, die mit WebAssembly ganz im Browser laufen; Dateien verlassen das Gerät nie. MHC Send schickt große Dateien direkt von Browser zu Browser, Ende-zu-Ende-verschlüsselt.",
+        "fr": "Des outils PDF, image, vidéo et texte qui tournent entièrement dans le navigateur grâce à WebAssembly : les fichiers ne quittent jamais l’appareil. MHC Send envoie de gros fichiers de navigateur à navigateur, chiffrés de bout en bout.",
+        "es": "Herramientas de PDF, imagen, vídeo y texto que funcionan por completo en el navegador con WebAssembly, así que los archivos nunca salen del dispositivo. MHC Send envía archivos grandes de navegador a navegador, con cifrado de extremo a extremo.",
+        "it": "Strumenti per PDF, immagini, video e testo che funzionano interamente nel browser con WebAssembly, così i file non lasciano mai il dispositivo. MHC Send trasferisce file grandi da browser a browser, con crittografia end-to-end.",
+        "nl": "PDF-, beeld-, video- en teksttools die volledig in de browser draaien met WebAssembly, zodat bestanden het apparaat nooit verlaten. MHC Send stuurt grote bestanden van browser naar browser, end-to-end versleuteld.",
+        "tr": "Tamamen tarayıcıda WebAssembly ile çalışan PDF, görsel, video ve metin araçları; dosyalar cihazdan hiç çıkmaz. MHC Send büyük dosyaları tarayıcıdan tarayıcıya, uçtan uca şifreli gönderir.",
+        "ar": "أدوات لملفات PDF والصور والفيديو والنصوص تعمل كليًا داخل المتصفح بتقنية WebAssembly، فلا تغادر الملفات جهازك. ويرسل MHC Send الملفات الكبيرة من متصفح إلى آخر بتشفير تام بين الطرفين."
+      }
+    },
+    {
+      "id": "waymark",
+      "name": "Waymark",
+      "url": "https://mhc-roadmaps.vercel.app",
+      "image": "/work/waymark.webp",
+      "stack": [
+        "Next.js",
+        "TypeScript"
+      ],
+      "summary": {
+        "en": "Free learning roadmaps: hand-checked, step-by-step paths with free resources, a project per stage and quizzes.",
+        "de": "Kostenlose Lern-Roadmaps: geprüfte Schritt-für-Schritt-Pfade mit freien Ressourcen, einem Projekt pro Etappe und Quizfragen.",
+        "fr": "Des parcours d’apprentissage gratuits : des étapes vérifiées une à une, avec des ressources gratuites, un projet par étape et des quiz.",
+        "es": "Rutas de aprendizaje gratuitas: caminos paso a paso revisados a mano, con recursos gratuitos, un proyecto por etapa y cuestionarios.",
+        "it": "Percorsi di apprendimento gratuiti: passi verificati uno a uno, con risorse gratuite, un progetto per tappa e quiz.",
+        "nl": "Gratis leerroutes: handmatig gecontroleerde stap-voor-stappaden met gratis bronnen, een project per fase en quizzen.",
+        "tr": "Ücretsiz öğrenme yol haritaları: elle kontrol edilmiş adım adım yollar, ücretsiz kaynaklar, her aşamada bir proje ve testler.",
+        "ar": "خرائط تعلّم مجانية: مسارات خطوة بخطوة مُراجَعة يدويًا، مع مصادر مجانية ومشروع لكل مرحلة واختبارات قصيرة."
+      },
+      "featured": false
+    },
+    {
+      "id": "stars",
+      "name": "Stars Tonight",
+      "url": "https://mhc-stars.vercel.app",
+      "image": "/work/stars.webp",
+      "featured": true,
+      "stack": [
+        "Leaflet",
+        "astronomy-engine",
+        "satellite.js"
+      ],
+      "summary": {
+        "en": "Tap any place on a map and see its sky tonight, dimmed by the real light pollution, Moon and clouds there.",
+        "de": "Einen Ort auf der Karte antippen und seinen Himmel heute Nacht sehen, gedimmt durch die echte Lichtverschmutzung, den Mond und die Wolken dort.",
+        "fr": "Touchez n’importe quel lieu sur la carte et voyez son ciel de ce soir, atténué par la vraie pollution lumineuse, la Lune et les nuages sur place.",
+        "es": "Toca cualquier lugar del mapa y mira su cielo esta noche, atenuado por la contaminación lumínica real, la Luna y las nubes de allí.",
+        "it": "Tocca un luogo sulla mappa e guarda il suo cielo di stanotte, attenuato dal vero inquinamento luminoso, dalla Luna e dalle nuvole del posto.",
+        "nl": "Tik op een plek op de kaart en zie de sterrenhemel van vannacht, gedimd door de echte lichtvervuiling, de maan en de wolken daar.",
+        "tr": "Haritada herhangi bir yere dokun ve o yerin bu geceki gökyüzünü, oradaki gerçek ışık kirliliği, Ay ve bulutlarla birlikte gör.",
+        "ar": "المس أي مكان على الخريطة لترى سماءه الليلة، كما تخفّتها هناك فعلًا الإضاءة الصناعية والقمر والغيوم."
+      }
+    },
+    {
+      "id": "zoom",
+      "name": "Universe Zoom",
+      "url": "https://mhc-zoom.vercel.app",
+      "image": "/work/zoom.webp",
+      "featured": true,
+      "stack": [
+        "three.js",
+        "astronomy-engine",
+        "TypeScript"
+      ],
+      "summary": {
+        "en": "One continuous 3D zoom from the cosmic web down to a proton, with real star and planet positions.",
+        "de": "Ein durchgehender 3D-Zoom vom kosmischen Netz bis zum Proton, mit echten Stern- und Planetenpositionen.",
+        "fr": "Un zoom 3D continu de la toile cosmique jusqu’au proton, avec les vraies positions des étoiles et des planètes.",
+        "es": "Un zoom 3D continuo desde la red cósmica hasta un protón, con las posiciones reales de estrellas y planetas.",
+        "it": "Un unico zoom 3D continuo dalla ragnatela cosmica fino a un protone, con le vere posizioni di stelle e pianeti.",
+        "nl": "Eén doorlopende 3D-zoom van het kosmische web tot een proton, met de echte posities van sterren en planeten.",
+        "tr": "Kozmik ağdan bir protona kadar kesintisiz bir 3D yakınlaştırma; yıldızlar ve gezegenler gerçek konumlarında.",
+        "ar": "تكبير ثلاثي الأبعاد متصل من الشبكة الكونية حتى البروتون، مع المواقع الحقيقية للنجوم والكواكب."
+      }
+    },
+    {
+      "id": "cutaway",
+      "name": "Cutaway",
+      "url": "https://mhc-cutaway.vercel.app",
+      "image": "/work/cutaway.webp",
+      "stack": [
+        "Next.js",
+        "SVG",
+        "TypeScript"
+      ],
+      "summary": {
+        "en": "How everyday things work: interactive cut-away drawings of things like a fridge, a smoke alarm or a jet engine, with a quiz for each.",
+        "de": "Wie Alltagsdinge funktionieren: interaktive Schnittzeichnungen etwa von Kühlschrank, Rauchmelder oder Düsentriebwerk, jeweils mit Quiz.",
+        "fr": "Comment fonctionnent les objets du quotidien : des vues en coupe interactives d’un réfrigérateur, d’un détecteur de fumée ou d’un réacteur, avec un quiz pour chacun.",
+        "es": "Cómo funcionan las cosas cotidianas: cortes interactivos de una nevera, un detector de humo o un motor a reacción, con un cuestionario para cada uno.",
+        "it": "Come funzionano gli oggetti di tutti i giorni: spaccati interattivi di un frigorifero, un rilevatore di fumo o un motore a reazione, con un quiz per ciascuno.",
+        "nl": "Hoe alledaagse dingen werken: interactieve doorsneden van bijvoorbeeld een koelkast, een rookmelder of een straalmotor, elk met een quiz.",
+        "tr": "Gündelik şeyler nasıl çalışır: buzdolabı, duman dedektörü ya da jet motoru gibi şeylerin etkileşimli kesit çizimleri, her biri için bir test.",
+        "ar": "كيف تعمل الأشياء اليومية: رسوم مقطعية تفاعلية لأشياء مثل الثلاجة وكاشف الدخان والمحرك النفاث، مع اختبار قصير لكل منها."
+      },
+      "featured": false
+    },
+    {
+      "id": "think",
+      "name": "Think Lab",
+      "url": "https://mhc-think.vercel.app",
+      "image": "/work/think.webp",
+      "stack": [
+        "Next.js",
+        "TypeScript"
+      ],
+      "summary": {
+        "en": "Thinking games for ages 8 and up: logic, physics, pattern and estimation puzzles. No login, no ads, no AI.",
+        "de": "Denkspiele ab 8 Jahren: Rätsel zu Logik, Physik, Mustern und Schätzen. Ohne Anmeldung, ohne Werbung, ohne KI.",
+        "fr": "Des jeux de réflexion dès 8 ans : énigmes de logique, de physique, de motifs et d’estimation. Sans compte, sans pub, sans IA.",
+        "es": "Juegos para pensar a partir de 8 años: acertijos de lógica, física, patrones y estimación. Sin registro, sin anuncios, sin IA.",
+        "it": "Giochi di ragionamento dagli 8 anni in su: rompicapi di logica, fisica, schemi e stima. Niente login, niente pubblicità, niente IA.",
+        "nl": "Denkspellen vanaf 8 jaar: puzzels over logica, natuurkunde, patronen en schatten. Geen login, geen advertenties, geen AI.",
+        "tr": "8 yaş ve üstü için düşünme oyunları: mantık, fizik, örüntü ve tahmin bulmacaları. Giriş yok, reklam yok, yapay zekâ yok.",
+        "ar": "ألعاب تفكير من سن 8 سنوات فما فوق: ألغاز في المنطق والفيزياء والأنماط والتقدير. بلا تسجيل دخول ولا إعلانات ولا ذكاء اصطناعي."
+      },
+      "featured": false
+    },
+    {
+      "id": "mehfil",
+      "name": "Mehfil",
+      "url": "https://mhc-venues.vercel.app",
+      "image": "/work/mehfil.webp",
+      "stack": [
+        "Next.js",
+        "Supabase",
+        "next-intl"
+      ],
+      "summary": {
+        "en": "Find a wedding hall in Lahore that is free on your date and plan events, guests and budget with both families, in English and Urdu.",
+        "de": "Einen Hochzeitssaal in Lahore finden, der an deinem Datum frei ist, und Feiern, Gäste und Budget mit beiden Familien planen, auf Englisch und Urdu.",
+        "fr": "Trouvez à Lahore une salle de mariage libre à votre date et planifiez fêtes, invités et budget avec les deux familles, en anglais et en ourdou.",
+        "es": "Encuentra en Lahore un salón de bodas libre en tu fecha y planifica eventos, invitados y presupuesto con ambas familias, en inglés y urdu.",
+        "it": "Trova a Lahore una sala per matrimoni libera nella tua data e organizza eventi, ospiti e budget con entrambe le famiglie, in inglese e urdu.",
+        "nl": "Vind in Lahore een trouwzaal die op jouw datum vrij is en plan feesten, gasten en budget met beide families, in het Engels en Urdu.",
+        "tr": "Lahor’da düğün tarihinde boş bir salon bul; etkinlikleri, misafirleri ve bütçeyi iki aileyle birlikte planla. İngilizce ve Urduca.",
+        "ar": "ابحث في لاهور عن قاعة أفراح متاحة في موعدك، وخطّط للمناسبات والضيوف والميزانية مع العائلتين، بالإنجليزية والأردية."
+      },
+      "featured": false
+    },
+    {
+      "id": "bcn",
+      "name": "BCN league",
+      "url": "https://bcn-league.vercel.app",
+      "image": "/work/bcn.webp",
+      "stack": [
+        "Python",
+        "HTML",
+        "JavaScript"
+      ],
+      "summary": {
+        "en": "Tables, fixtures and teams for the adult teams of a Nuremberg badminton club, updated automatically from the official league data.",
+        "de": "Tabellen, Spielpläne und Mannschaften der Erwachsenenteams eines Nürnberger Badmintonvereins, automatisch aus den offiziellen Ligadaten aktualisiert.",
+        "fr": "Classements, calendriers et effectifs des équipes adultes d’un club de badminton de Nuremberg, mis à jour automatiquement à partir des données officielles de la ligue.",
+        "es": "Clasificaciones, calendarios y plantillas de los equipos adultos de un club de bádminton de Núremberg, actualizados automáticamente con los datos oficiales de la liga.",
+        "it": "Classifiche, calendari e rose delle squadre adulte di un club di badminton di Norimberga, aggiornati in automatico dai dati ufficiali del campionato.",
+        "nl": "Standen, programma’s en spelers van de volwassenenteams van een badmintonclub in Neurenberg, automatisch bijgewerkt uit de officiële competitiegegevens.",
+        "tr": "Nürnberg’deki bir badminton kulübünün yetişkin takımları için puan tabloları, fikstürler ve kadrolar; resmî lig verilerinden otomatik güncellenir.",
+        "ar": "جداول الترتيب والمباريات وتشكيلات الفرق البالغة لنادٍ للريشة الطائرة في نورنبرغ، تُحدَّث تلقائيًا من بيانات الدوري الرسمية."
+      },
+      "featured": false
+    }
+  ],
+  "privateTools": [
+    {
+      "id": "newsmap",
+      "name": "World news map",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "feedparser",
+        "MapLibre"
+      ],
+      "summary": {
+        "en": "What is happening in the world: a map next to a live feed from public news sources, with the full history kept.",
+        "de": "Was in der Welt passiert: eine Karte neben einem Live-Feed aus öffentlichen Nachrichtenquellen, mit vollständigem Verlauf.",
+        "fr": "Ce qui se passe dans le monde : une carte à côté d’un fil en direct alimenté par des sources d’information publiques, avec tout l’historique conservé.",
+        "es": "Lo que pasa en el mundo: un mapa junto a un feed en directo de fuentes de noticias públicas, con todo el historial guardado.",
+        "it": "Cosa succede nel mondo: una mappa accanto a un feed in diretta da fonti di notizie pubbliche, con tutta la cronologia conservata.",
+        "nl": "Wat er in de wereld gebeurt: een kaart naast een live feed uit openbare nieuwsbronnen, met de volledige geschiedenis bewaard.",
+        "tr": "Dünyada neler oluyor: herkese açık haber kaynaklarından canlı bir akışın yanında bir harita; tüm geçmiş saklanır.",
+        "ar": "ماذا يحدث في العالم: خريطة بجانب موجز مباشر من مصادر أخبار عامة، مع الاحتفاظ بالسجل الكامل."
+      }
+    },
+    {
+      "id": "markets-lab",
+      "name": "Markets Lab",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "TimescaleDB",
+        "LightGBM"
+      ],
+      "summary": {
+        "en": "A paper-trading lab that tests classic machine-learning models on market data with fake money, no LLMs.",
+        "de": "Ein Übungslabor, das klassische Machine-Learning-Modelle mit Spielgeld an Marktdaten testet, ohne LLMs.",
+        "fr": "Un labo de trading fictif qui teste des modèles classiques d’apprentissage automatique sur des données de marché avec de l’argent virtuel, sans LLM.",
+        "es": "Un laboratorio de trading simulado que prueba modelos clásicos de aprendizaje automático con datos de mercado y dinero ficticio, sin LLM.",
+        "it": "Un laboratorio di trading simulato che mette alla prova modelli classici di machine learning sui dati di mercato con denaro finto, senza LLM.",
+        "nl": "Een lab voor papierhandel dat klassieke machine-learningmodellen op marktgegevens test met nepgeld, zonder LLM’s.",
+        "tr": "Klasik makine öğrenimi modellerini sahte parayla piyasa verileri üzerinde deneyen bir sanal alım-satım laboratuvarı; LLM yok.",
+        "ar": "مختبر تداول وهمي يختبر نماذج تعلّم آلي تقليدية على بيانات السوق بأموال افتراضية، من دون نماذج لغوية كبيرة."
+      }
+    },
+    {
+      "id": "problem-radar",
+      "name": "Problem Radar",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "SQLite"
+      ],
+      "summary": {
+        "en": "Reads public tenders, job ads and SEC filings and groups them into recurring business problems worth solving.",
+        "de": "Liest öffentliche Ausschreibungen, Stellenanzeigen und SEC-Meldungen und fasst sie zu wiederkehrenden Geschäftsproblemen zusammen.",
+        "fr": "Lit les appels d’offres publics, les offres d’emploi et les documents déposés à la SEC et les regroupe en problèmes d’entreprise récurrents qui valent la peine d’être résolus.",
+        "es": "Lee licitaciones públicas, ofertas de empleo y documentos presentados ante la SEC y los agrupa en problemas empresariales recurrentes que vale la pena resolver.",
+        "it": "Legge bandi pubblici, annunci di lavoro e documenti depositati presso la SEC e li raggruppa in problemi aziendali ricorrenti che vale la pena risolvere.",
+        "nl": "Leest openbare aanbestedingen, vacatures en SEC-documenten en groepeert ze tot terugkerende bedrijfsproblemen die het oplossen waard zijn.",
+        "tr": "Kamu ihalelerini, iş ilanlarını ve SEC başvurularını okur; bunları çözmeye değer, tekrar eden iş sorunları olarak gruplar.",
+        "ar": "يقرأ المناقصات العامة وإعلانات الوظائف وإفصاحات هيئة SEC، ويجمعها في مشكلات أعمال متكررة تستحق الحل."
+      }
+    },
+    {
+      "id": "studio",
+      "name": "MHC Studio",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "Local LLM"
+      ],
+      "summary": {
+        "en": "A video studio: it ranks daily video ideas, writes scripts with the local AI, checks the facts and makes draft videos for my review.",
+        "de": "Ein Videostudio: bewertet täglich Videoideen, schreibt Skripte mit der lokalen KI, prüft die Fakten und erstellt Videoentwürfe, die ich freigebe.",
+        "fr": "Un studio vidéo : il classe chaque jour des idées de vidéos, écrit les scripts avec l’IA locale, vérifie les faits et prépare des brouillons de vidéos que je relis.",
+        "es": "Un estudio de vídeo: ordena ideas de vídeos cada día, escribe guiones con la IA local, comprueba los datos y prepara borradores de vídeo para que yo los revise.",
+        "it": "Uno studio video: ogni giorno classifica idee per video, scrive i copioni con l’IA locale, verifica i fatti e prepara bozze di video che rivedo io.",
+        "nl": "Een videostudio: rangschikt dagelijks video-ideeën, schrijft scripts met de lokale AI, controleert de feiten en maakt conceptvideo’s die ik beoordeel.",
+        "tr": "Bir video stüdyosu: her gün video fikirlerini sıralar, yerel yapay zekâyla senaryo yazar, bilgileri doğrular ve benim onayım için taslak videolar hazırlar.",
+        "ar": "استوديو فيديو: يرتّب أفكار الفيديو يوميًا، ويكتب النصوص بالذكاء الاصطناعي المحلي، ويتحقق من المعلومات، ويُعدّ مسودات فيديو لأراجعها."
+      }
+    },
+    {
+      "id": "hub",
+      "name": "MHC Hub",
+      "stack": [
+        "Python",
+        "HTML"
+      ],
+      "summary": {
+        "en": "One private start page with a link and a live status check for every site, tool and dashboard.",
+        "de": "Eine private Startseite mit Link und Live-Statusprüfung für jede Website, jedes Werkzeug und jedes Dashboard.",
+        "fr": "Une page d’accueil privée avec un lien et une vérification d’état en direct pour chaque site, outil et tableau de bord.",
+        "es": "Una página de inicio privada con un enlace y una comprobación de estado en directo para cada sitio, herramienta y panel.",
+        "it": "Una pagina iniziale privata con un link e un controllo di stato in tempo reale per ogni sito, strumento e dashboard.",
+        "nl": "Eén privé startpagina met een link en een live statuscheck voor elke site, tool en elk dashboard.",
+        "tr": "Her site, araç ve pano için bir bağlantı ve canlı durum kontrolü içeren özel bir başlangıç sayfası.",
+        "ar": "صفحة بداية خاصة فيها رابط وفحص حالة مباشر لكل موقع وأداة ولوحة متابعة."
+      }
+    },
+    {
+      "id": "monitoring",
+      "name": "Grafana monitoring",
+      "stack": [
+        "Grafana",
+        "Prometheus",
+        "Loki"
+      ],
+      "summary": {
+        "en": "Dashboards and alerts for the home server, the GPU PC, every website, the AI queue and the task runs.",
+        "de": "Dashboards und Warnungen für den Heimserver, den GPU-PC, jede Website, die KI-Warteschlange und die Aufgabenläufe.",
+        "fr": "Des tableaux de bord et des alertes pour le serveur maison, le PC à GPU, chaque site web, la file d’attente IA et l’exécution des tâches.",
+        "es": "Paneles y alertas para el servidor de casa, el PC con GPU, cada sitio web, la cola de IA y la ejecución de tareas.",
+        "it": "Dashboard e avvisi per il server di casa, il PC con GPU, ogni sito web, la coda IA e l’esecuzione delle attività.",
+        "nl": "Dashboards en meldingen voor de thuisserver, de GPU-pc, elke website, de AI-wachtrij en de taakruns.",
+        "tr": "Ev sunucusu, GPU’lu bilgisayar, her web sitesi, yapay zekâ kuyruğu ve görev çalıştırmaları için panolar ve uyarılar.",
+        "ar": "لوحات متابعة وتنبيهات للخادم المنزلي وحاسوب GPU وكل موقع وطابور الذكاء الاصطناعي وتشغيل المهام."
+      }
+    },
+    {
+      "id": "job-hunter",
+      "name": "Job hunter",
+      "stack": [
+        "Next.js",
+        "Supabase",
+        "pdf-lib"
+      ],
+      "summary": {
+        "en": "Collects jobs from 14 countries twice a day and scores how well each one fits my CV.",
+        "de": "Sammelt zweimal am Tag Stellen aus 14 Ländern und bewertet, wie gut jede zu meinem Lebenslauf passt.",
+        "fr": "Collecte deux fois par jour des offres d’emploi dans 14 pays et évalue dans quelle mesure chacune correspond à mon CV.",
+        "es": "Recoge ofertas de empleo de 14 países dos veces al día y puntúa cuánto encaja cada una con mi CV.",
+        "it": "Raccoglie due volte al giorno offerte di lavoro da 14 paesi e valuta quanto ciascuna si adatta al mio CV.",
+        "nl": "Verzamelt twee keer per dag vacatures uit 14 landen en scoort hoe goed elke vacature bij mijn cv past.",
+        "tr": "Günde iki kez 14 ülkeden iş ilanı toplar ve her birinin özgeçmişime ne kadar uyduğunu puanlar.",
+        "ar": "يجمع الوظائف من 14 دولة مرتين يوميًا ويقيّم مدى ملاءمة كل وظيفة لسيرتي الذاتية."
+      }
+    }
+  ]
+}

@@ -21,6 +21,7 @@ export async function Projects() {
     codeUrl: p.codeUrl,
     demoUrl: p.demoUrl,
     image: p.image,
+    diagram: p.diagram,
     studio: p.studio,
     platforms: p.platforms,
     stores: p.stores.map((s) => ({ id: s.id, name: STORES[s.id], url: s.url })),
