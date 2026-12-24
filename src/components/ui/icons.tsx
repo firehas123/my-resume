@@ -75,6 +75,16 @@ export function ArrowLeftIcon(props: IconProps) {
   );
 }
 
+/** Forward, toward the end of the line; turned around in right-to-left languages. */
+export function ArrowRightIcon(props: IconProps) {
+  return (
+    <Svg {...props} className="flip-rtl">
+      <path d="M5 12h14" />
+      <path d="M13 6l6 6-6 6" />
+    </Svg>
+  );
+}
+
 /** Out of the page, toward the end of the line; turned around in right-to-left languages. */
 export function ExternalIcon(props: IconProps) {
   return (

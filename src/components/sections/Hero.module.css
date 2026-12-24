@@ -4,12 +4,14 @@
   background: var(--bg);
 }
 
-/* The dot field fills the hero behind the text. */
+/* The dot field fills the hero behind the text: one even, faint grid that
+   fades out softly at the top and bottom edges (the same on every screen). */
 .dots {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 72%, transparent);
 }
 
 .inner {
@@ -123,20 +125,17 @@
   display: block;
 }
 
-/* "Currently: open to work from ..." under the pitch. */
-/* "Currently": a small raised card. */
+/* "Currently: open to work from ..." under the pitch: one plain line with
+   a small accent label (no card, so it does not compete with the buttons). */
 .currently {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   align-self: flex-start;
   gap: 4px 12px;
-  max-width: 34rem;
-  padding: var(--s4) var(--s5);
-  border-radius: 16px;
-  background: var(--card);
-  box-shadow: var(--card-shadow);
+  max-width: 36rem;
   font-weight: 500;
+  color: var(--text-2);
 }
 
 .currentlyLabel {
@@ -161,7 +160,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 16px;
+  gap: 12px 24px;
   padding-top: 8px;
 }
 
@@ -174,6 +173,11 @@
     text-align: center;
     padding-block: 10px;
     padding-inline: 24px;
+  }
+
+  /* The quieter text link lines up with the text, not with the pill's label. */
+  .buttons .secondary {
+    padding-inline: 0;
   }
 }
 

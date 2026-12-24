@@ -2,18 +2,19 @@
 
 import { useEffect, useRef } from "react";
 
-// The hero background: a field of fine dots on a regular grid, brighter
-// toward the side away from the text (the right; the left in right-to-left
-// languages), with a few in the accent colour. The dots move away from
-// the cursor like something pushed through water and float back with a soft,
-// slightly springy settle (the same feel as the skills cloud); a tap sends a
-// ripple outward. Drawn on a <canvas> with requestAnimationFrame.
+// The hero background: a field of fine dots on a regular grid, all the same
+// size and the same faint brightness (even on phone and desktop; the edges
+// fade out softly through a CSS mask in Hero.module.css). The dots move away
+// from the cursor like something pushed through water and float back with a
+// soft, slightly springy settle (the same feel as the skills cloud); a tap
+// sends a ripple outward. Drawn on a <canvas> with requestAnimationFrame.
 //
 // Performance: the loop sleeps whenever nothing moves, pauses while the hero
 // is off screen, and the canvas is capped at 2x pixel density.
 // Reduced motion: drawn once, nothing moves. Phones: no cursor, taps only.
-
 const GAP = 28; // px between dots
+const DOT_ALPHA = 0.16; // one brightness for every dot
+const DOT_RADIUS = 1.1;
 const RADIUS = 150; // cursor influence (px)
 const STRENGTH = 18; // max push (px)
 const STIFFNESS = 90; // same spring as the skills cloud
@@ -23,14 +24,8 @@ const RIPPLE_LIFE = 1.1; // seconds
 const RIPPLE_KICK = 160; // px per second
 const REST = 0.05;
 
-type Dot = { hx: number; hy: number; x: number; y: number; vx: number; vy: number; alpha: number; accent: boolean };
+type Dot = { hx: number; hy: number; x: number; y: number; vx: number; vy: number };
 type Ripple = { x: number; y: number; start: number; hit: Set<Dot> };
-
-/** Deterministic "random" for a grid position, so the accent dots never jump. */
-function noise(col: number, row: number): number {
-  const h = Math.imul(col * 73856093 ^ row * 19349663, 2654435761) >>> 0;
-  return (h % 1000) / 1000;
-}
 
 export function HeroDotField({ className }: { className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -48,7 +43,7 @@ export function HeroDotField({ className }: { className?: string }) {
     let dots: Dot[] = [];
     let width = 0;
     let height = 0;
-    let colors = { text: "#f4f4f5", accent: "#5be3a8" };
+    let colors = { text: "#f4f4f5" };
     const pointer = { x: 0, y: 0, active: false };
     const ripples: Ripple[] = [];
     let frame = 0;
@@ -57,14 +52,10 @@ export function HeroDotField({ className }: { className?: string }) {
 
     function readColors() {
       const css = getComputedStyle(host);
-      colors = {
-        text: css.getPropertyValue("--text").trim() || colors.text,
-        accent: css.getPropertyValue("--accent").trim() || colors.accent,
-      };
+      colors = { text: css.getPropertyValue("--text").trim() || colors.text };
     }
 
     function layout() {
-      const rtl = document.documentElement.dir === "rtl";
       const rect = host.getBoundingClientRect();
       width = rect.width;
       height = rect.height;
@@ -73,52 +64,27 @@ export function HeroDotField({ className }: { className?: string }) {
       host.height = Math.round(height * dpr);
       draw2d.setTransform(dpr, 0, 0, dpr, 0, 0);
       dots = [];
-      const cols = Math.ceil(width / GAP);
-      const rows = Math.ceil(height / GAP);
+      // Centre the grid, so the margin is the same on both sides.
+      const cols = Math.floor(width / GAP);
+      const rows = Math.floor(height / GAP);
+      const offsetX = (width - (cols - 1) * GAP) / 2;
+      const offsetY = (height - (rows - 1) * GAP) / 2;
       for (let row = 0; row < rows; row++) {
         for (let col = 0; col < cols; col++) {
-          const hx = col * GAP + GAP / 2;
-          const hy = row * GAP + GAP / 2;
-          // 0 at the start of the line (where the text is), 1 at the far end:
-          // left to right, or right to left in right-to-left languages.
-          // The last column can sit just past the edge; clamp so the
-          // brightness never goes out of range (1 - x/width < 0 would be NaN below).
-          const t = Math.min(1, Math.max(0, rtl ? 1 - hx / width : hx / width));
-          const accent = t > 0.5 && noise(col, row) < 0.035;
-          // Faint behind the text, brighter toward the far side.
-          const alpha = accent ? 0.9 : 0.05 + Math.pow(t, 1.6) * 0.42;
-          dots.push({ hx, hy, x: 0, y: 0, vx: 0, vy: 0, alpha, accent });
+          dots.push({ hx: offsetX + col * GAP, hy: offsetY + row * GAP, x: 0, y: 0, vx: 0, vy: 0 });
         }
       }
     }
 
     function draw() {
       draw2d.clearRect(0, 0, width, height);
-      // Group dots into a few brightness steps, one path each (fast).
-      const STEPS = 8;
-      const buckets: Dot[][] = Array.from({ length: STEPS }, () => []);
-      const accents: Dot[] = [];
-      for (const d of dots) {
-        if (d.accent) accents.push(d);
-        else buckets[Math.min(STEPS - 1, Math.floor((d.alpha / 0.5) * STEPS))].push(d);
-      }
+      // Every dot in one path, one colour, one brightness (fast and even).
+      draw2d.globalAlpha = DOT_ALPHA;
       draw2d.fillStyle = colors.text;
-      buckets.forEach((bucket, i) => {
-        if (!bucket.length) return;
-        draw2d.globalAlpha = ((i + 0.5) / STEPS) * 0.5;
-        draw2d.beginPath();
-        for (const d of bucket) {
-          draw2d.moveTo(d.hx + d.x + 1.1, d.hy + d.y);
-          draw2d.arc(d.hx + d.x, d.hy + d.y, 1.1, 0, Math.PI * 2);
-        }
-        draw2d.fill();
-      });
-      draw2d.globalAlpha = 0.9;
-      draw2d.fillStyle = colors.accent;
       draw2d.beginPath();
-      for (const d of accents) {
-        draw2d.moveTo(d.hx + d.x + 1.8, d.hy + d.y);
-        draw2d.arc(d.hx + d.x, d.hy + d.y, 1.8, 0, Math.PI * 2);
+      for (const d of dots) {
+        draw2d.moveTo(d.hx + d.x + DOT_RADIUS, d.hy + d.y);
+        draw2d.arc(d.hx + d.x, d.hy + d.y, DOT_RADIUS, 0, Math.PI * 2);
       }
       draw2d.fill();
       draw2d.globalAlpha = 1;

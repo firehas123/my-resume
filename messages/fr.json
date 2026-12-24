@@ -47,6 +47,7 @@
   },
   "hero": {
     "statusJob": "{role} chez {company}",
+    "openToWork": "disponible",
     "seeProjects": "Voir les projets",
     "currently": "En ce moment",
     "availabilityLabel": "Disponibilité"
@@ -366,13 +367,14 @@
     "numbers": {
       "sites": "sites publics en ligne",
       "tasks": "tâches menées par les agents depuis le {date}",
-      "tests": "fichiers de tests automatisés dans les sites publics",
-      "private": "outils privés"
+      "tests": "fichiers de tests automatisés dans les sites publics"
     },
     "countedOn": "Compté le {date} ; chaque site listé a répondu ce jour-là.",
     "archEyebrow": "Architecture",
     "archTitle": "Comment tout est relié.",
-    "archLead": "D’une tâche sur mon téléphone jusqu’au site en ligne. Touchez une case pour voir son rôle.",
+    "archLead": "D’une tâche sur mon téléphone jusqu’au site en ligne. Parcourez les étapes ou touchez une case.",
+    "prevStep": "Étape précédente",
+    "nextStep": "Étape suivante",
     "diagramLabel": "Schéma d’architecture. Choisissez une case pour lire son rôle.",
     "open": "Ouvrir {name}",
     "stack": "Réalisé avec",
@@ -387,17 +389,17 @@
       "phone": {
         "label": "Mon téléphone",
         "title": "Mon téléphone",
-        "text": "Je décris une tâche dans un chat sur mon téléphone : quoi construire ou corriger et les règles à respecter. Elle est enregistrée dans un court fichier Markdown. Les résultats, les liens et l’état reviennent sur le téléphone."
+        "text": "Je décris une tâche dans un chat sur mon téléphone : quoi construire ou corriger et les règles à respecter. Les résultats, les liens et l’état reviennent sur le téléphone."
       },
       "inbox": {
         "label": "Boîte de tâches",
-        "title": "Boîte de tâches (GitHub)",
-        "text": "Un dépôt GitHub privé de fichiers de tâches. Il sert de file d’attente : les tâches y attendent que le serveur maison les récupère, et chaque résultat y est réécrit."
+        "title": "Boîte de tâches",
+        "text": "Une file privée de fichiers de tâches. Les tâches y attendent que le serveur maison les récupère, et chaque résultat y est réécrit."
       },
       "server": {
         "label": "Serveur maison",
         "title": "Serveur maison",
-        "text": "Un petit mini-PC sous Ubuntu allumé jour et nuit. Il fait tourner le watcher, les agents de programmation, les outils privés et la supervision."
+        "text": "Un petit mini-PC allumé jour et nuit. Il fait tourner le watcher, les agents de programmation, les outils privés et la supervision."
       },
       "watcher": {
         "label": "Watcher",
@@ -406,13 +408,13 @@
       },
       "claude": {
         "label": "Agent de code",
-        "title": "Sessions Claude Code",
-        "text": "Chaque tâche tourne dans sa propre session Claude Code. L’agent lit la spécification, écrit le code et les tests, lance les vérifications et publie le travail en poussant sur GitHub."
+        "title": "Agent de programmation",
+        "text": "Chaque tâche tourne dans sa propre session d’agent de programmation IA. L’agent lit la spécification, écrit le code et les tests, lance les vérifications et publie le travail."
       },
       "apps": {
         "label": "Applis en ligne",
-        "title": "Applis en ligne (Vercel + Supabase)",
-        "text": "Vercel construit chaque site depuis sa branche main avec l’offre gratuite. Les données et les comptes sont chez Supabase, hébergés dans l’UE."
+        "title": "Applis en ligne",
+        "text": "Le travail publié est mis en ligne automatiquement, avec des offres d’hébergement gratuites. Les données et les comptes sont hébergés dans l’UE."
       },
       "hub": {
         "label": "Hub",
@@ -421,52 +423,31 @@
       },
       "monitoring": {
         "label": "Supervision",
-        "title": "Supervision (Grafana, Prometheus, Loki)",
+        "title": "Supervision",
         "text": "Des tableaux de bord pour les serveurs, les sites, l’exécution des tâches et la file IA, avec des alertes quand quelque chose tombe en panne."
       },
       "collectors": {
         "label": "Collecteurs",
         "title": "Collecteurs",
-        "text": "Des tâches planifiées qui récupèrent des données publiques pour les outils : fils d’actualité, classements sportifs, appels d’offres publics et données de marché."
+        "text": "Des tâches planifiées qui récupèrent des données publiques pour les outils privés."
       },
       "gateway": {
         "label": "Passerelle IA",
         "title": "Passerelle et file d’attente IA",
-        "text": "Le seul service accessible depuis Internet. Les applis y envoient leurs demandes d’IA, qui attendent dans une file unique jusqu’à ce que le PC à GPU soit allumé."
+        "text": "Les applis y envoient leurs demandes d’IA. Elles attendent dans une file unique jusqu’à ce que le PC à GPU soit allumé."
       },
       "pc": {
         "label": "PC à GPU",
         "title": "PC de bureau à GPU",
-        "text": "Il fait tourner les modèles d’IA locaux. Le serveur maison le réveille par Wake-on-LAN quand assez de tâches attendent, quand une tâche attend depuis un jour ou quand quelqu’un touche un bouton IA. Jamais de réveil automatique la nuit."
+        "text": "Il fait tourner les modèles d’IA locaux. Le serveur maison l’allume quand assez de tâches attendent, quand une tâche attend depuis un jour ou quand quelqu’un touche un bouton IA. Jamais automatiquement la nuit."
       },
       "tailnet": {
         "label": "Réseau privé",
-        "title": "Réseau privé Tailscale",
+        "title": "Réseau privé",
         "text": "Relie le serveur maison, le PC à GPU et mon téléphone dans un seul réseau privé. Les outils privés ne sont accessibles qu’à l’intérieur."
       }
     },
-    "howTitle": "Comment ça marche",
-    "steps": {
-      "describe": {
-        "title": "Décrire",
-        "text": "J’écris la tâche : quoi construire, la spécification à suivre et les règles à respecter (design, vie privée, offres gratuites uniquement)."
-      },
-      "build": {
-        "title": "Construire",
-        "text": "Le watcher lance une session Claude Code sur le serveur maison. L’agent écrit le code et les tests."
-      },
-      "check": {
-        "title": "Vérifier",
-        "text": "Tests, build de production et vérifications dans le navigateur passent avant toute mise en ligne. Je vérifie le résultat et corrige le cap avec la tâche suivante."
-      },
-      "release": {
-        "title": "Publier et exploiter",
-        "text": "L’agent fusionne dans main et Vercel déploie. La supervision surveille ensuite chaque site et service, et le Hub montre l’état d’un coup d’œil."
-      }
-    },
     "sitesTitle": "En ligne et gratuits.",
-    "sitesLead": "Chaque carte ouvre le site en ligne.",
-    "privateTitle": "Outils privés",
-    "privateLead": "Ils sont pour mon usage personnel et ne sont pas publics, donc sans lien."
+    "sitesLead": "Chaque carte ouvre le site en ligne."
   }
 }

@@ -89,11 +89,13 @@ export function LanguageSwitcher({ languages }: { languages: Language[] }) {
         className={styles.languageButton}
         aria-expanded={open}
         aria-controls={menuId}
-        aria-label={t("button", { name: current.name })}
+        // The name starts with the visible code (e.g. "en") so the spoken label
+        // matches what sighted voice-control users see on the button.
+        aria-label={`${current.code} – ${t("button", { name: current.name })}`}
         onClick={() => (open ? setOpen(false) : show())}
       >
         <GlobeIcon size={18} />
-        <span className={styles.languageCode} aria-hidden="true">
+        <span className={styles.languageCode}>
           {current.code}
         </span>
       </button>

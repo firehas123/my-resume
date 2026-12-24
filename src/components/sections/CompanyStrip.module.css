@@ -1,143 +1,73 @@
 .strip {
   /* Height of the logos' letters. Each logo's box is this divided by its
      letterRatio (from profile.json), so all wordmarks look the same height. */
-  --letter-height: 19px;
+  --letter-height: 15px;
   background: var(--bg);
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  padding-block: 40px 48px;
+  padding-block: var(--s6) var(--s7);
 }
 
 .label {
-  margin-bottom: 24px;
-  font-size: 14px;
-  font-weight: 600;
+  margin-bottom: var(--s4);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   color: var(--muted);
 }
 
-.viewport {
-  overflow: hidden;
-  /* Soft fade at both edges so logos slide in and out instead of being cut. */
-  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-}
-
-.track {
-  display: flex;
-  width: max-content;
-}
-
+/* One still row on wide screens, two per row on phones. */
 .list {
-  display: flex;
-  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--s3);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-/* Fixed padding (no min-width), so every copy of the list has exactly the
-   same width and the loop joins without a jump. */
-.slot {
+@media (max-width: 720px) {
+  .list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* A small light chip: the logos are made for light backgrounds, so the chip
+   stays light in both themes (slightly softer than white in the dark one). */
+.chip {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 88px;
-  padding-inline: 40px;
+  gap: 10px;
+  height: 64px;
+  padding-inline: var(--s4);
+  border-radius: 16px;
+  background: var(--logo-chip);
+  box-shadow: var(--card-shadow);
 }
 
-/* The company name under its logo (design v3). */
-.caption {
-  display: block;
-  margin-top: 10px;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 12px;
-  line-height: 1;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  text-align: center;
-  white-space: nowrap;
-  color: var(--muted);
-}
-
-/* The part the cursor pushes; a separate transform from the rolling track. */
-.item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  will-change: transform;
-}
-
-/* All logos at the same visual height, in one colour that suits the theme:
-   white on dark, black on light. The filter only flattens the logo's own
-   colours to a single tone; its shape and proportions are untouched. */
+/* The logo in its own colours and proportions (width follows the height). */
 .logo {
   display: block;
   height: calc(var(--letter-height) / var(--letter-ratio, 0.75));
   width: auto;
-  opacity: 0.75;
-  filter: brightness(0) invert(1);
+  max-width: 100%;
 }
 
-:global(:root[data-theme="light"]) .logo {
-  filter: brightness(0);
-}
-
-.wordmark {
-  font-size: 24px;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  color: var(--muted);
+/* Only for a logo without the name in it (i2c). Dark text: the chip is light. */
+.name {
+  font-size: 15px;
+  font-weight: 600;
   white-space: nowrap;
+  color: var(--logo-chip-text);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 480px) {
   .strip {
-    --letter-height: 15px;
+    --letter-height: 13px;
   }
 
-  .slot {
-    padding-inline: 28px;
-  }
-
-  .wordmark {
-    font-size: 20px;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .track {
-    /* One steady speed, endless, and nothing the visitor does pauses it.
-       Moves by one copy (100% / 4 copies), then repeats. */
-    animation: slide 45s linear infinite;
-  }
-}
-
-/* Rolls toward the start of the line: to the left, or to the right in
-   right-to-left languages (--dir is -1 there), where the logos also run
-   from right to left. */
-@keyframes slide {
-  to {
-    transform: translateX(calc(-25% * var(--dir)));
-  }
-}
-
-/* Reduced motion: the strip stands still, as one centred, wrapping row. */
-@media (prefers-reduced-motion: reduce) {
-  .viewport {
-    mask-image: none;
-  }
-
-  .track {
-    width: auto;
-    justify-content: center;
-  }
-
-  .list {
-    flex-wrap: wrap;
-    justify-content: center;
-    flex-shrink: 1;
-  }
-
-  .list + .list {
-    display: none;
+  .chip {
+    height: 56px;
   }
 }

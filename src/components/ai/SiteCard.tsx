@@ -1,5 +1,5 @@
 import { Reveal } from "@/components/ui/Reveal";
-import type { AiSite, PrivateTool } from "@/lib/ai-projects";
+import type { AiSite } from "@/lib/ai-projects";
 import { hostOf } from "../../../scripts/lib/ai-projects.mjs";
 import styles from "./SiteCard.module.css";
 
@@ -26,19 +26,5 @@ export function SiteCard({ site, index, openLabel, stackLabel }: { site: AiSite;
       </p>
       <p className={styles.url}>{hostOf(site.url)}</p>
     </Reveal>
-  );
-}
-
-/** A private tool: described only, never linked. */
-export function PrivateCard({ tool, stackLabel }: { tool: PrivateTool; stackLabel: string }) {
-  return (
-    <div className={styles.privateCard}>
-      <h3 className={styles.privateName}>{tool.name}</h3>
-      <p className={styles.summary}>{tool.summary}</p>
-      <p className={styles.stack}>
-        <span className="visually-hidden">{stackLabel}: </span>
-        {tool.stack.join(" · ")}
-      </p>
-    </div>
   );
 }

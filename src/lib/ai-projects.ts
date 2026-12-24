@@ -1,5 +1,5 @@
-// Typed access to src/data/ai-projects.json: my AI-built sites and private
-// tools, already in the language of the page (like profile.ts does for the
+// Typed access to src/data/ai-projects.json: my AI-built public sites,
+// already in the language of the page (like profile.ts does for the
 // profile). The checks on the data live in scripts/ai-projects.test.mjs.
 
 import { getLocale } from "next-intl/server";
@@ -21,13 +21,9 @@ export type AiSite = {
   featured: boolean;
 };
 
-/** A private tool: described only, never linked. */
-export type PrivateTool = { id: string; name: string; stack: string[]; summary: string };
-
 export type AiProjects = {
   numbers: { countedOn: string; tasksSince: string; tasks: number; tests: number };
   sites: AiSite[];
-  privateTools: PrivateTool[];
 };
 
 const cache = new Map<Locale, AiProjects>();

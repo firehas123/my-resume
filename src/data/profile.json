@@ -135,8 +135,8 @@
   "companies": [
     { "name": "Zertificon", "logo": "zertificon", "letterRatio": 0.395 },
     { "name": "Careem", "logo": "careem", "letterRatio": 0.745 },
-    { "name": "i2c Inc", "logo": "i2c", "letterRatio": 0.7 },
-    { "name": "InfoTech", "logo": "infotech", "letterRatio": 0.97 }
+    { "name": "i2c Inc", "logo": "i2c", "letterRatio": 0.7, "showName": true },
+    { "name": "InfoTech", "logo": "infotech-on-light", "letterRatio": 0.97 }
   ],
 
   "experience": [
@@ -156,6 +156,7 @@
       "country": { "en": "Germany", "de": "Deutschland", "fr": "Allemagne", "es": "Alemania", "it": "Germania", "nl": "Duitsland", "tr": "Almanya", "ar": "ألمانيا" },
       "start": "2024-12",
       "end": "2027-01",
+      "lastDay": "2027-01-05",
       "stack": ["Java", "Spring MVC", "JPA/Hibernate", "PostgreSQL", "Liquibase", "JUnit", "Cucumber", "Docker"],
       "summary": {
         "en": "Java and Spring developer on the Z1 SecureMail Gateway, an enterprise S/MIME and PGP email encryption product.",

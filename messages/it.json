@@ -47,6 +47,7 @@
   },
   "hero": {
     "statusJob": "{role} presso {company}",
+    "openToWork": "disponibile",
     "seeProjects": "Vedi i progetti",
     "currently": "Al momento",
     "availabilityLabel": "Disponibilità"
@@ -366,13 +367,14 @@
     "numbers": {
       "sites": "siti pubblici online",
       "tasks": "attività svolte dagli agenti dal {date}",
-      "tests": "file di test automatici nei siti pubblici",
-      "private": "strumenti privati"
+      "tests": "file di test automatici nei siti pubblici"
     },
     "countedOn": "Contati il {date}; ogni sito elencato ha risposto quel giorno.",
     "archEyebrow": "Architettura",
     "archTitle": "Come è collegato.",
-    "archLead": "Da un’attività sul mio telefono a un sito online. Tocca un riquadro per vedere cosa fa.",
+    "archLead": "Da un’attività sul mio telefono a un sito online. Scorri i passaggi o tocca un riquadro.",
+    "prevStep": "Passaggio precedente",
+    "nextStep": "Passaggio successivo",
     "diagramLabel": "Schema dell’architettura. Scegli un riquadro per leggere cosa fa.",
     "open": "Apri {name}",
     "stack": "Realizzato con",
@@ -387,17 +389,17 @@
       "phone": {
         "label": "Il mio telefono",
         "title": "Il mio telefono",
-        "text": "Descrivo un’attività in una chat sul telefono: cosa costruire o correggere e quali regole seguire. Viene salvata come breve file Markdown. Risultati, link e stato tornano sul telefono."
+        "text": "Descrivo un’attività in una chat sul telefono: cosa costruire o correggere e quali regole seguire. Risultati, link e stato tornano sul telefono."
       },
       "inbox": {
         "label": "Casella attività",
-        "title": "Casella delle attività (GitHub)",
-        "text": "Un repository GitHub privato di file di attività. Fa da coda: le attività aspettano lì finché il server di casa non le preleva, e ogni risultato viene riscritto lì."
+        "title": "Casella attività",
+        "text": "Una coda privata di file di attività. Le attività aspettano lì finché il server di casa non le prende, e ogni risultato viene riscritto lì."
       },
       "server": {
         "label": "Server di casa",
         "title": "Server di casa",
-        "text": "Un piccolo mini PC con Ubuntu acceso giorno e notte. Fa girare il watcher, gli agenti di programmazione, gli strumenti privati e il monitoraggio."
+        "text": "Un piccolo mini PC acceso giorno e notte. Fa girare il watcher, gli agenti di programmazione, gli strumenti privati e il monitoraggio."
       },
       "watcher": {
         "label": "Watcher",
@@ -406,13 +408,13 @@
       },
       "claude": {
         "label": "Agente di codice",
-        "title": "Sessioni Claude Code",
-        "text": "Ogni attività gira in una propria sessione Claude Code. L’agente legge la specifica, scrive codice e test, esegue i controlli e rilascia il lavoro con un push su GitHub."
+        "title": "Agente di codice",
+        "text": "Ogni attività gira in una propria sessione di un agente di programmazione IA. L’agente legge la specifica, scrive il codice e i test, esegue i controlli e pubblica il lavoro."
       },
       "apps": {
         "label": "App online",
-        "title": "App online (Vercel + Supabase)",
-        "text": "Vercel costruisce ogni sito dal suo branch main con il piano gratuito. Dati e accessi stanno su Supabase, ospitato nell’UE."
+        "title": "App online",
+        "text": "Il lavoro pubblicato va online automaticamente, con piani di hosting gratuiti. Dati e account sono conservati nell’UE."
       },
       "hub": {
         "label": "Hub",
@@ -421,52 +423,31 @@
       },
       "monitoring": {
         "label": "Monitoraggio",
-        "title": "Monitoraggio (Grafana, Prometheus, Loki)",
+        "title": "Monitoraggio",
         "text": "Dashboard per i server, i siti, l’esecuzione delle attività e la coda IA, con avvisi quando qualcosa si guasta."
       },
       "collectors": {
         "label": "Raccoglitori",
         "title": "Raccoglitori",
-        "text": "Lavori pianificati che raccolgono dati pubblici per gli strumenti: notizie, classifiche di campionato, bandi pubblici e dati di mercato."
+        "text": "Job pianificati che raccolgono dati pubblici per gli strumenti privati."
       },
       "gateway": {
         "label": "Gateway IA",
         "title": "Gateway e coda IA",
-        "text": "L’unico servizio raggiungibile da internet. Le app mandano qui le richieste di IA, che aspettano in un’unica coda finché il PC con GPU è acceso."
+        "text": "Le app inviano qui le loro richieste di IA. Aspettano in un’unica coda finché il PC con GPU non è acceso."
       },
       "pc": {
         "label": "PC con GPU",
         "title": "PC desktop con GPU",
-        "text": "Fa girare i modelli di IA locali. Il server di casa lo accende con Wake-on-LAN quando aspettano abbastanza lavori, quando un lavoro aspetta da un giorno o quando qualcuno tocca un pulsante IA. Mai accensioni automatiche di notte."
+        "text": "Fa girare i modelli di IA locali. Il server di casa lo accende quando ci sono abbastanza lavori in attesa, quando un lavoro aspetta da un giorno o quando qualcuno tocca un pulsante IA. Mai automaticamente di notte."
       },
       "tailnet": {
         "label": "Rete privata",
-        "title": "Rete privata Tailscale",
+        "title": "Rete privata",
         "text": "Unisce il server di casa, il PC con GPU e il mio telefono in un’unica rete privata. Gli strumenti privati sono raggiungibili solo al suo interno."
       }
     },
-    "howTitle": "Come funziona",
-    "steps": {
-      "describe": {
-        "title": "Descrivere",
-        "text": "Scrivo l’attività: cosa costruire, la specifica da seguire e le regole da rispettare (design, privacy, solo piani gratuiti)."
-      },
-      "build": {
-        "title": "Costruire",
-        "text": "Il watcher avvia una sessione Claude Code sul server di casa. L’agente scrive il codice e i test."
-      },
-      "check": {
-        "title": "Verificare",
-        "text": "Test, build di produzione e controlli nel browser girano prima di qualsiasi rilascio. Verifico il risultato e correggo la rotta con l’attività successiva."
-      },
-      "release": {
-        "title": "Rilasciare e gestire",
-        "text": "L’agente fa il merge in main e Vercel pubblica. Poi il monitoraggio sorveglia ogni sito e servizio, e l’Hub mostra lo stato a colpo d’occhio."
-      }
-    },
     "sitesTitle": "Online e gratis.",
-    "sitesLead": "Ogni scheda apre il sito online.",
-    "privateTitle": "Strumenti privati",
-    "privateLead": "Sono per uso personale e non sono pubblici, quindi non hanno link."
+    "sitesLead": "Ogni scheda apre il sito online."
   }
 }

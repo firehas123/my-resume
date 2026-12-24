@@ -1,34 +1,39 @@
-import { Fragment } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { languageInfo } from "@/i18n/config";
 import { CvDownload } from "@/components/ui/CvDownload";
 import { PillLink } from "@/components/ui/PillLink";
 import { DownloadIcon } from "@/components/ui/icons";
-import { Magnetic } from "@/components/motion/Magnetic";
 import { ScrollEaseBack } from "@/components/motion/ScrollEaseBack";
 import { HeroDotField } from "./HeroDotField";
+import { StatusLine } from "./StatusLine";
 import { cvFiles, universityCv } from "@/lib/cv";
 import { getProfile, type Profile } from "@/lib/profile";
 import styles from "./Hero.module.css";
 
 /**
- * "Working student at Zertificon · M.Sc. AI at FAU": the current job (no end
- * date) and current studies ("present"), built from profile.json. English
- * job titles are written in Title Case, so in the middle of the line they
- * are lowered ("lowerRoles" in languages.json); other languages keep theirs.
+ * The status line, before and after the current job ends:
+ * "Working student at Zertificon · M.Sc. AI at FAU" while the job runs, then
+ * "M.Sc. AI at FAU · open to work" from the day after its `lastDay`
+ * (profile.json). English job titles are written in Title Case, so in the
+ * middle of the line they are lowered ("lowerRoles" in languages.json).
  */
-function statusParts(profile: Profile, t: (key: string, values?: Record<string, string>) => string, lowerRoles: boolean): string[] {
-  // No end date, or an end month that has not passed yet (Zertificon until Jan 2027).
+function statusLines(profile: Profile, t: (key: string, values?: Record<string, string>) => string, lowerRoles: boolean) {
   const thisMonth = new Date().toISOString().slice(0, 7);
+  // The current job: no end date, or an end month that has not passed yet.
   const job = profile.experience.find((j) => j.end === null || (/^\d{4}-\d{2}$/.test(j.end ?? "") && (j.end as string) >= thisMonth));
   const study = profile.education.find((e) => e.end === "present");
-  const parts = [];
+  const studyText = study ? (study.short ?? study.degree) : null;
+  const before: string[] = [];
   if (job) {
     const role = lowerRoles ? `${job.role[0]}${job.role.slice(1).toLowerCase()}` : job.role;
-    parts.push(t("statusJob", { role, company: job.company }));
+    before.push(t("statusJob", { role, company: job.company }));
   }
-  if (study) parts.push(study.short ?? study.degree);
-  return parts;
+  if (studyText) before.push(studyText);
+  const after = [...(studyText ? [studyText] : []), t("openToWork")];
+  // The day after the last working day, "YYYY-MM-DD".
+  const switchOn = job?.lastDay ? new Date(Date.parse(`${job.lastDay}T12:00:00Z`) + 86_400_000).toISOString().slice(0, 10) : null;
+  const today = new Date().toISOString().slice(0, 10);
+  return { before, after, switchOn, switchedAtBuild: !job || (switchOn !== null && today >= switchOn) };
 }
 
 export async function Hero() {
@@ -44,23 +49,7 @@ export async function Hero() {
       <HeroDotField className={styles.dots} />
       <div className={`container ${styles.inner}`}>
         <ScrollEaseBack className={styles.text}>
-          <p className={styles.status}>
-            <span className={styles.statusDot} aria-hidden="true" />
-            {/* Each part is kept together where it fits; a narrow screen wraps
-                after the "·". The space between parts sits outside them so the
-                line can break there. */}
-            <span>
-              {statusParts(profile, t, languageInfo(locale).lowerRoles).map((part, i, all) => (
-                <Fragment key={part}>
-                  {i > 0 && " "}
-                  <span className={styles.statusPart}>
-                    {part}
-                    {i < all.length - 1 && " ·"}
-                  </span>
-                </Fragment>
-              ))}
-            </span>
-          </p>
+          <StatusLine {...statusLines(profile, t, languageInfo(locale).lowerRoles)} />
           <p className={styles.location}>{profile.location}</p>
           <h1 id="hero-title" className={styles.title}>
             <span className={styles.line}>{lineOne}</span>
@@ -73,17 +62,13 @@ export async function Hero() {
             <span>{profile.availability}</span>
           </p>
           <div className={styles.buttons} data-print="hide">
-            {/* Two CVs: industry (in the page's language, others in its menu)
-                and university jobs (English only). */}
+            {/* One clear call to action: the industry CV (in the page's
+                language, others in its menu). The university CV (English
+                only) is a quieter link next to it. */}
             <CvDownload {...cv} icon magnetic variant="accent" label={tCv("forIndustry")} />
-            <Magnetic>
-              <PillLink href={university.href} download={university.fileName} track={university.track} variant="outline" linkProps={{ hrefLang: "en" }}>
-                <DownloadIcon nudge />
-                {tCv("forUniversity")}
-              </PillLink>
-            </Magnetic>
-            <PillLink href={{ pathname: "/", hash: "projects" }} variant="link">
-              {t("seeProjects")}
+            <PillLink href={university.href} download={university.fileName} track={university.track} variant="link" className={styles.secondary} linkProps={{ hrefLang: "en" }}>
+              <DownloadIcon nudge />
+              {tCv("forUniversity")}
             </PillLink>
           </div>
         </ScrollEaseBack>

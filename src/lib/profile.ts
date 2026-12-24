@@ -20,6 +20,8 @@ export type Company = {
    * emblem, sized to match the tall letters of the others (0.7).
    */
   letterRatio: number;
+  /** Show the name next to the logo: only for logos that do not contain the name (i2c). */
+  showName?: boolean;
 };
 
 export type Job = {
@@ -32,6 +34,8 @@ export type Job = {
   start?: string;
   /** "YYYY-MM", or "YYYY" when only the year is known; null means "present". */
   end?: string | null;
+  /** Exact last working day "YYYY-MM-DD", when known (the hero's status line switches the day after). */
+  lastDay?: string;
   /** Shown instead of dates when no months are known, e.g. "During BS IT". */
   period?: string;
   /** One short line the CVs show instead of the bullets (the teaching entry). */

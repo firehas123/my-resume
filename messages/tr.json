@@ -47,6 +47,7 @@
   },
   "hero": {
     "statusJob": "{company} şirketinde {role}",
+    "openToWork": "çalışmaya hazır",
     "seeProjects": "Projeleri gör",
     "currently": "Şu anda",
     "availabilityLabel": "Uygunluk"
@@ -366,13 +367,14 @@
     "numbers": {
       "sites": "yayındaki herkese açık site",
       "tasks": "{date} tarihinden beri ajanların yürüttüğü görev",
-      "tests": "herkese açık sitelerdeki otomatik test dosyası",
-      "private": "özel araç"
+      "tests": "herkese açık sitelerdeki otomatik test dosyası"
     },
     "countedOn": "{date} tarihinde sayıldı; listedeki her site o gün yanıt verdi.",
     "archEyebrow": "Mimari",
     "archTitle": "Her şey nasıl bağlı.",
-    "archLead": "Telefonumdaki bir görevden yayındaki siteye. Ne yaptığını görmek için bir kutuya dokun.",
+    "archLead": "Telefonumdaki bir görevden canlı bir siteye. Adımları tek tek izleyin ya da bir kutuya dokunun.",
+    "prevStep": "Önceki adım",
+    "nextStep": "Sonraki adım",
     "diagramLabel": "Mimari şeması. Ne yaptığını okumak için bir kutu seç.",
     "open": "{name} sitesini aç",
     "stack": "Kullanılanlar",
@@ -387,17 +389,17 @@
       "phone": {
         "label": "Telefonum",
         "title": "Telefonum",
-        "text": "Telefondaki bir sohbette bir görevi anlatırım: neyin yapılacağını ya da düzeltileceğini ve uyulacak kuralları. Görev kısa bir Markdown dosyası olarak kaydedilir. Sonuçlar, bağlantılar ve durum telefona geri gelir."
+        "text": "Telefondaki bir sohbette bir görevi anlatırım: neyin yapılacağını ya da düzeltileceğini ve uyulacak kuralları. Sonuçlar, bağlantılar ve durum telefona geri gelir."
       },
       "inbox": {
         "label": "Görev kutusu",
-        "title": "Görev kutusu (GitHub)",
-        "text": "Görev dosyalarından oluşan özel bir GitHub deposu. Kuyruk görevi görür: görevler, ev sunucusu onları alana kadar burada bekler ve her sonuç buraya geri yazılır."
+        "title": "Görev kutusu",
+        "text": "Görev dosyalarından oluşan özel bir kuyruk. Görevler, ev sunucusu onları alana kadar burada bekler ve her sonuç buraya geri yazılır."
       },
       "server": {
         "label": "Ev sunucusu",
         "title": "Ev sunucusu",
-        "text": "Gece gündüz çalışan, Ubuntu yüklü küçük bir mini bilgisayar. Watcher’ı, kodlama ajanlarını, özel araçları ve izlemeyi çalıştırır."
+        "text": "Gece gündüz çalışan küçük bir mini bilgisayar. Watcher’ı, kodlama ajanlarını, özel araçları ve izlemeyi çalıştırır."
       },
       "watcher": {
         "label": "Watcher",
@@ -406,13 +408,13 @@
       },
       "claude": {
         "label": "Kodlama ajanı",
-        "title": "Claude Code oturumları",
-        "text": "Her görev kendi Claude Code oturumunda çalışır. Ajan şartnameyi okur, kodu ve testleri yazar, kontrolleri çalıştırır ve işi GitHub’a göndererek yayınlar."
+        "title": "Kodlama ajanı",
+        "text": "Her görev, bir yapay zekâ kodlama ajanının kendi oturumunda çalışır. Ajan şartnameyi okur, kodu ve testleri yazar, kontrolleri çalıştırır ve işi yayınlar."
       },
       "apps": {
         "label": "Canlı uygulamalar",
-        "title": "Canlı uygulamalar (Vercel + Supabase)",
-        "text": "Vercel her siteyi ücretsiz planda main dalından derler. Veriler ve oturum açma bilgileri AB’de barındırılan Supabase’te durur."
+        "title": "Canlı uygulamalar",
+        "text": "Yayınlanan iş, ücretsiz barındırma planlarında otomatik olarak yayına girer. Veriler ve girişler AB’de saklanır."
       },
       "hub": {
         "label": "Hub",
@@ -421,52 +423,31 @@
       },
       "monitoring": {
         "label": "İzleme",
-        "title": "İzleme (Grafana, Prometheus, Loki)",
+        "title": "İzleme",
         "text": "Sunucular, siteler, görev çalıştırmaları ve yapay zekâ kuyruğu için panolar; bir şey bozulduğunda uyarılar."
       },
       "collectors": {
         "label": "Toplayıcılar",
         "title": "Toplayıcılar",
-        "text": "Araçlar için herkese açık verileri toplayan zamanlanmış işler: haber akışları, lig tabloları, kamu ihaleleri ve piyasa verileri."
+        "text": "Özel araçlar için herkese açık verileri toplayan zamanlanmış işler."
       },
       "gateway": {
         "label": "YZ ağ geçidi",
         "title": "Yapay zekâ ağ geçidi ve kuyruğu",
-        "text": "İnternetten erişilebilen tek servis. Uygulamalar yapay zekâ isteklerini buraya gönderir; istekler GPU’lu bilgisayar açılana kadar tek bir kuyrukta bekler."
+        "text": "Uygulamalar yapay zekâ isteklerini buraya gönderir. İstekler, GPU’lu bilgisayar açılana kadar tek bir kuyrukta bekler."
       },
       "pc": {
         "label": "GPU’lu bilgisayar",
         "title": "GPU’lu masaüstü bilgisayar",
-        "text": "Yerel yapay zekâ modellerini çalıştırır. Ev sunucusu, yeterince iş beklediğinde, bir iş bir gün beklediğinde ya da biri bir yapay zekâ düğmesine dokunduğunda onu Wake-on-LAN ile uyandırır. Gece hiçbir zaman kendiliğinden uyandırılmaz."
+        "text": "Yerel yapay zekâ modellerini çalıştırır. Ev sunucusu onu yeterince iş beklediğinde, bir iş bir gün beklediğinde ya da biri bir yapay zekâ düğmesine dokunduğunda açar. Geceleri asla otomatik açılmaz."
       },
       "tailnet": {
         "label": "Özel ağ",
-        "title": "Tailscale özel ağı",
+        "title": "Özel ağ",
         "text": "Ev sunucusunu, GPU’lu bilgisayarı ve telefonumu tek bir özel ağda birleştirir. Özel araçlara yalnızca bu ağın içinden erişilebilir."
       }
     },
-    "howTitle": "Nasıl çalışır",
-    "steps": {
-      "describe": {
-        "title": "Anlat",
-        "text": "Görevi yazarım: neyin yapılacağını, izlenecek şartnameyi ve uyulacak kuralları (tasarım, gizlilik, yalnızca ücretsiz planlar)."
-      },
-      "build": {
-        "title": "Yap",
-        "text": "Watcher ev sunucusunda bir Claude Code oturumu başlatır. Ajan kodu ve testleri yazar."
-      },
-      "check": {
-        "title": "Kontrol et",
-        "text": "Hiçbir şey yayına çıkmadan önce testler, üretim derlemesi ve tarayıcı kontrolleri çalışır. Sonucu inceler, bir sonraki görevle rotayı düzeltirim."
-      },
-      "release": {
-        "title": "Yayınla ve işlet",
-        "text": "Ajan main dalına birleştirir ve Vercel yayınlar. Ardından izleme her siteyi ve servisi gözetir, Hub da durumu tek bakışta gösterir."
-      }
-    },
     "sitesTitle": "Yayında ve ücretsiz.",
-    "sitesLead": "Her kart yayındaki siteyi açar.",
-    "privateTitle": "Özel araçlar",
-    "privateLead": "Bunlar kendi kullanımım için ve herkese açık değil, bu yüzden bağlantıları yok."
+    "sitesLead": "Her kart yayındaki siteyi açar."
   }
 }

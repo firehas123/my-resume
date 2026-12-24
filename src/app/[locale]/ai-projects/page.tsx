@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { ArchitectureDiagram } from "@/components/ai/ArchitectureDiagram";
-import { PrivateCard, SiteCard } from "@/components/ai/SiteCard";
+import { SiteCard } from "@/components/ai/SiteCard";
 import { PageTransition } from "@/components/motion/PageTransition";
 import { RevealText } from "@/components/motion/RevealText";
 import { getAiProjects } from "@/lib/ai-projects";
@@ -9,9 +9,9 @@ import { profileFor } from "@/lib/profile";
 import { alternates, clipDescription } from "@/lib/seo";
 import styles from "./page.module.css";
 
-// "AI-built projects" (vibe coding): every public site I run, the private
-// tools (described, never linked), how the system that builds them is wired
-// (interactive diagram), and a few numbers that can be checked.
+// "AI-built projects" (vibe coding): a few numbers that can be checked, every
+// public site anyone can open (private tools are not listed), and how the
+// system that builds them is wired (interactive diagram).
 // All data: src/data/ai-projects.json. Texts: messages -> aiProjects.
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/ai-projects">): Promise<Metadata> {
@@ -25,12 +25,10 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/ai-proje
   };
 }
 
-const STEPS = ["describe", "build", "check", "release"] as const;
-
 export default async function AiProjectsPage() {
   const t = await getTranslations("aiProjects");
   const format = await getFormatter();
-  const { numbers, sites, privateTools } = await getAiProjects();
+  const { numbers, sites } = await getAiProjects();
   const day = (iso: string) => format.dateTime(new Date(`${iso}T12:00:00Z`), { day: "numeric", month: "long", year: "numeric" });
 
   // Each number with what it counts; the date they were counted is below.
@@ -38,7 +36,6 @@ export default async function AiProjectsPage() {
     { value: sites.length, label: t("numbers.sites") },
     { value: numbers.tasks, label: t("numbers.tasks", { date: day(numbers.tasksSince) }) },
     { value: numbers.tests, label: t("numbers.tests") },
-    { value: privateTools.length, label: t("numbers.private") },
   ];
 
   return (
@@ -64,31 +61,6 @@ export default async function AiProjectsPage() {
         </div>
       </section>
 
-      {/* The architecture: tap a box to read what it does. */}
-      <section className={styles.arch} aria-labelledby="arch-title">
-        <div className={`container ${styles.block}`}>
-          <div className={styles.head}>
-            <p className="eyebrow">{t("archEyebrow")}</p>
-            <RevealText id="arch-title" className="section-title" text={t("archTitle")} accentFrom={t("archTitle").split(" ").length - 1} accentClassName="accent-italic" />
-            <p className={styles.sectionLead}>{t("archLead")}</p>
-          </div>
-          <ArchitectureDiagram />
-
-          <h3 className={styles.howTitle}>{t("howTitle")}</h3>
-          <ol className={styles.steps}>
-            {STEPS.map((step, i) => (
-              <li key={step} className={styles.step}>
-                <span className={styles.stepNumber} aria-hidden="true">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h4 className={styles.stepTitle}>{t(`steps.${step}.title`)}</h4>
-                <p className={styles.stepText}>{t(`steps.${step}.text`)}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
       {/* Every public site, with a screenshot and the live link. */}
       <section className={styles.sites} aria-labelledby="sites-title">
         <div className={`container ${styles.block}`}>
@@ -106,22 +78,15 @@ export default async function AiProjectsPage() {
         </div>
       </section>
 
-      {/* Private tools: only described, they are not reachable from outside. */}
-      <section className={styles.private} aria-labelledby="private-title">
+      {/* The architecture: step through it or tap a box to read what it does. */}
+      <section className={styles.arch} aria-labelledby="arch-title">
         <div className={`container ${styles.block}`}>
           <div className={styles.head}>
-            <h2 id="private-title" className={styles.privateTitle}>
-              {t("privateTitle")}
-            </h2>
-            <p className={styles.sectionLead}>{t("privateLead")}</p>
+            <p className="eyebrow">{t("archEyebrow")}</p>
+            <RevealText id="arch-title" className="section-title" text={t("archTitle")} accentFrom={t("archTitle").split(" ").length - 1} accentClassName="accent-italic" />
+            <p className={styles.sectionLead}>{t("archLead")}</p>
           </div>
-          <ul className={styles.grid}>
-            {privateTools.map((tool) => (
-              <li key={tool.id}>
-                <PrivateCard tool={tool} stackLabel={t("stack")} />
-              </li>
-            ))}
-          </ul>
+          <ArchitectureDiagram />
         </div>
       </section>
     </PageTransition>

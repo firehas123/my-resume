@@ -1,16 +1,16 @@
 /* ==========================================================================
    Design tokens: MHC design language v3 ("premium", approved 20 Dec 2026)
    Every colour on the site comes from these variables. Components never use
-   hex values directly, so both themes stay consistent. The values come from
-   the shared MHC design language (mhc-design-review/proposals/_mhc/mhc.css,
-   product "resume"): warm paper and ink, one slate accent, soft layered
-   shadows instead of hard borders.
+   hex values directly, so both themes stay consistent. Layout, type and depth
+   follow MHC design language v3; the colours are the site's earlier palette
+   (black / near-white with one green accent), which Hassan preferred
+   (restored 24 Dec 2026). Soft layered shadows instead of hard borders.
    ========================================================================== */
 
 :root {
   /* The two accents. Changing either one is a one-line change here. */
-  --accent-bright: #b9c6cf; /* dark theme and the dark bands (slate) */
-  --accent-deep: #34434e; /* light theme (slate) */
+  --accent-bright: #5be3a8; /* dark theme and the black bands (mint green) */
+  --accent-deep: #0b7a54; /* light theme (deep green) */
 
   /* Layout */
   --container: 1184px; /* 74rem page width + gutters */
@@ -68,27 +68,30 @@
 :root[data-theme="dark"],
 .band-dark {
   color-scheme: dark;
-  --bg: #100f0d;
-  --bg-alt: #161411;
-  --card: #1a1815;
+  --bg: #000000;
+  --bg-alt: #0a0a0c;
+  --card: #141417;
   --card-border: transparent;
-  --text: #f3eee5;
-  --text-2: #d8d0c3; /* secondary text (leads) */
-  --muted: #aaa093;
-  --line: #2e2a25;
+  --text: #f4f4f5;
+  --text-2: #d4d4d8; /* secondary text (leads) */
+  --muted: #a1a1aa;
+  --line: #1f1f24;
   --accent: var(--accent-bright);
-  --accent-soft: #293035;
-  --on-accent: #14120f; /* text placed on an accent fill */
-  --btn-bg: #f3eee5;
-  --btn-text: #14120f;
-  --btn-outline: #474139;
-  --header-bg: color-mix(in srgb, #1a1815 76%, transparent);
-  --pill-bg: #1a1815;
+  --accent-soft: #0f2a20;
+  --on-accent: #000000; /* text placed on an accent fill */
+  --btn-bg: #f4f4f5;
+  --btn-text: #000000;
+  --btn-outline: #3f3f46;
+  --header-bg: color-mix(in srgb, #0a0a0c 78%, transparent);
+  --pill-bg: #17171b;
   --pill-border: transparent;
-  --track-bg: #1a1815;
-  --media-bg: #24211c;
-  --error: #f4a39c;
-  --success: #8fd39a;
+  --track-bg: #141417;
+  --media-bg: #1b1b20;
+  --error: #ff9a8f;
+  --success: #5be3a8;
+  /* Company logo chips: light in both themes (the logos are made for light backgrounds). */
+  --logo-chip: #ececef;
+  --logo-chip-text: #0b0b0d;
   /* Depth: a hairline ring plus soft layered shadows instead of borders. */
   --ring: 0 0 0 1px rgb(255 255 255 / 0.07);
   --card-shadow: var(--ring), 0 1px 2px rgb(0 0 0 / 0.4);
@@ -107,31 +110,33 @@
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #f6f4ef;
-  --bg-alt: #eeebe4;
+  --bg: #f7f7f8;
+  --bg-alt: #efeff1;
   --card: #ffffff;
   --card-border: transparent;
-  --text: #16140f;
-  --text-2: #3b372f;
-  --muted: #5f584e;
-  --line: #e6e1d7;
+  --text: #0b0b0d;
+  --text-2: #3f3f46;
+  --muted: #55555e;
+  --line: #e2e2e6;
   --accent: var(--accent-deep);
-  --accent-soft: #e3e8eb;
+  --accent-soft: #e2f1ea;
   --on-accent: #ffffff;
-  --btn-bg: #16140f;
-  --btn-text: #fffdf9;
-  --btn-outline: #cdc5b7;
-  --header-bg: color-mix(in srgb, #ffffff 72%, transparent);
+  --btn-bg: #0b0b0d;
+  --btn-text: #ffffff;
+  --btn-outline: #c4c4cc;
+  --header-bg: color-mix(in srgb, #ffffff 76%, transparent);
   --pill-bg: #ffffff;
   --pill-border: transparent;
-  --track-bg: #eeebe4;
-  --media-bg: #eeebe4;
-  --error: #b3261e;
-  --success: #2a6a33;
-  --ring: 0 0 0 1px rgb(22 20 15 / 0.07);
-  --card-shadow: var(--ring), 0 1px 2px rgb(22 20 15 / 0.05), 0 2px 6px -2px rgb(22 20 15 / 0.05);
-  --lift-shadow: var(--ring), 0 2px 4px -1px rgb(22 20 15 / 0.05), 0 12px 28px -10px rgb(22 20 15 / 0.16);
-  --float-shadow: var(--ring), 0 4px 8px -2px rgb(22 20 15 / 0.06), 0 28px 64px -20px rgb(22 20 15 / 0.28);
+  --track-bg: #e9e9ec;
+  --media-bg: #ededf0;
+  --error: #b42318;
+  --success: #0b7a54;
+  --logo-chip: #ffffff;
+  --logo-chip-text: #0b0b0d;
+  --ring: 0 0 0 1px rgb(11 11 13 / 0.07);
+  --card-shadow: var(--ring), 0 1px 2px rgb(11 11 13 / 0.05), 0 2px 6px -2px rgb(11 11 13 / 0.05);
+  --lift-shadow: var(--ring), 0 2px 4px -1px rgb(11 11 13 / 0.05), 0 12px 28px -10px rgb(11 11 13 / 0.16);
+  --float-shadow: var(--ring), 0 4px 8px -2px rgb(11 11 13 / 0.06), 0 28px 64px -20px rgb(11 11 13 / 0.28);
   /* Tech stack groups, the same colours as in the CV (scripts/lib/stack.mjs). */
   --stack-java: #c2410c;
   --stack-data: #047857;
@@ -144,16 +149,17 @@
 
 /* Fixed backgrounds, readable inside bands (which redefine --bg). */
 :root {
-  --band-black: #16140f; /* the ink band (footer, the contact card) */
-  --page-bg: #100f0d;
-  --page-bg-alt: #161411;
-  --band-dark-bg: #16140f; /* About */
-  --band-light-bg: #eeebe4;
+  --band-black: #000000; /* the black band (footer, the contact card) */
+  --page-bg: #000000;
+  --page-bg-alt: #0a0a0c;
+  --band-dark-bg: #0a0a0c; /* About */
+  --band-light-bg: #f1f2f4;
 }
 
 :root[data-theme="light"] {
-  --page-bg: #f6f4ef;
-  --page-bg-alt: #eeebe4;
+  --band-black: #0a0a0c;
+  --page-bg: #f7f7f8;
+  --page-bg-alt: #efeff1;
 }
 
 /* Inside an ink band, keep dark colours even in the light theme. */
@@ -167,15 +173,15 @@
   color-scheme: light;
   --bg: var(--band-light-bg);
   --card: #ffffff;
-  --text: #16140f;
-  --text-2: #3b372f;
-  --muted: #5f584e;
-  --line: #e6e1d7;
+  --text: #0a0a0c;
+  --text-2: #3f3f46;
+  --muted: #52525b;
+  --line: #e2e2e6;
   --accent: var(--accent-deep);
   --on-accent: #ffffff;
-  --btn-bg: #16140f;
-  --btn-text: #fffdf9;
-  --btn-outline: #cdc5b7;
+  --btn-bg: #0a0a0c;
+  --btn-text: #ffffff;
+  --btn-outline: #c4c4cc;
   --stack-java: #c2410c;
   --stack-data: #047857;
   --stack-devops: #6d28d9;
@@ -755,11 +761,11 @@ html.theme-switching::view-transition-new(root) {
     --bg: #ffffff;
     --bg-alt: #ffffff;
     --card: #ffffff;
-    --card-border: #d6d0c4;
+    --card-border: #d4d4d8;
     --text: #000000;
-    --muted: #3d3830;
-    --line: #d6d0c4;
-    --accent: #34434e;
+    --muted: #3f3f46;
+    --line: #d4d4d8;
+    --accent: #0b7a54;
     --page-bg: #ffffff;
     --page-bg-alt: #ffffff;
     --band-black: #ffffff;
@@ -843,7 +849,7 @@ html.theme-switching::view-transition-new(root) {
   #experience [class*="__card"],
   #projects [class*="__card"] {
     padding: 10pt !important;
-    border: 1px solid #d6d0c4 !important;
+    border: 1px solid #d4d4d8 !important;
     border-radius: 6pt !important;
     min-height: 0 !important;
     break-inside: avoid;

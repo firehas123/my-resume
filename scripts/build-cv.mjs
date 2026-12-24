@@ -61,7 +61,7 @@ const SITE_URL = (
 
 // Colours from globals.css (light theme): text, muted text, the one accent,
 // hairline. All dark enough to print well in black and white.
-const COLOR = { text: "#17140f", muted: "#5d554b", accent: "#34434e", line: "#e2dacd" };
+const COLOR = { text: "#0a0a0c", muted: "#55555c", accent: "#0b7a54", line: "#dcdce0" };
 
 
 // ---------------------------------------------------------------------------

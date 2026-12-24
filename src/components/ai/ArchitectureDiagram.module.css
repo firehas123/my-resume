@@ -50,6 +50,54 @@
   box-shadow: var(--lift-shadow);
 }
 
+/* Step counter and the two step arrows. */
+.panelBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+
+.stepButtons {
+  display: flex;
+  gap: var(--s2);
+}
+
+.stepButton {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--btn-outline);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.stepButton:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.stepButton:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stepButton {
+    transition:
+      border-color var(--dur-quick) var(--ease-out),
+      color var(--dur-quick) var(--ease-out),
+      transform var(--dur-quick) var(--ease-out);
+  }
+
+  .stepButton:active {
+    transform: scale(0.94);
+  }
+}
+
 .panelKicker {
   font-family: var(--font-mono), var(--font-script), ui-monospace, monospace;
   font-size: 12px;
@@ -135,8 +183,42 @@
   stroke-linejoin: round;
 }
 
-.dashed path:first-child {
+.dashed .line {
   stroke-dasharray: 4 5;
+}
+
+/* The flowing dots: a round-capped stroke with zero-length dashes every
+   14 units; moving the dash offset slides the dots along the path in its
+   drawing direction (= the direction the work flows). */
+.edge .flow {
+  stroke: var(--muted);
+  stroke-width: 4;
+  stroke-dasharray: 0 14;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .edge .flow {
+    opacity: 0.45;
+    animation: flow 1.1s linear infinite;
+  }
+
+  .edgeActive .flow {
+    stroke: var(--accent);
+    opacity: 1;
+    animation-duration: 0.7s;
+  }
+
+  /* Off screen: the dots stop (no work for the browser). */
+  .paused .flow {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -14;
+  }
 }
 
 .edgeLabel {
@@ -145,7 +227,8 @@
   font-size: 11px;
 }
 
-.edgeActive path {
+.edgeActive .line,
+.edgeActive .line + .flow + path {
   stroke: var(--accent);
   stroke-width: 2.2;
 }
@@ -188,7 +271,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .node rect,
-  .edge path {
+  .edge .line {
     transition:
       fill var(--dur-quick) var(--ease-out),
       stroke var(--dur-quick) var(--ease-out);

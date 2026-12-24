@@ -23,8 +23,8 @@ export function looksPrivate(text) {
 
 /**
  * Every problem in the data as a list of strings (empty = fine): each text in
- * all languages, public sites with an https link and a screenshot, private
- * tools without any link, nothing that looks like an internal address.
+ * all languages, public sites with an https link and a screenshot, no
+ * private tools, nothing that looks like an internal address.
  */
 export function aiProjectProblems(data, languages, fileExists) {
   const problems = [];
@@ -46,13 +46,31 @@ export function aiProjectProblems(data, languages, fileExists) {
     if (!site.stack?.length) problems.push(`${where}: stack missing`);
     checkText(where, site.summary);
   }
-  for (const tool of data.privateTools) {
-    const where = `privateTools.${tool.id}`;
-    if (ids.has(tool.id)) problems.push(`${where}: duplicate id`);
-    ids.add(tool.id);
-    if ("url" in tool || "image" in tool) problems.push(`${where}: private tools are described only, never linked`);
-    checkText(where, tool.summary);
-  }
+  if ("privateTools" in data) problems.push("privateTools: only sites anyone can open are listed (private tools are not shown)");
   if (featuredSites(data).length !== 6) problems.push("exactly 6 sites must be featured (home page grid and the one-page CV)");
+  return problems;
+}
+
+/**
+ * What is wrong with a fetched page, as a visitor would see it (empty = fine).
+ * `page`: the HTTP status, the address after redirects and the HTML.
+ * Used by scripts/ai-links.test.mjs; tested offline in ai-projects.test.mjs.
+ */
+export function linkProblems(url, page) {
+  const problems = [];
+  if (page.status !== 200) problems.push(`status ${page.status}`);
+  let host = "";
+  try {
+    host = new URL(page.finalUrl).hostname;
+  } catch {
+    problems.push("no final address");
+  }
+  if (host && host !== new URL(url).hostname) problems.push(`redirects to another host (${host})`);
+  if (looksPrivate(page.finalUrl.replace(/^https?:\/\//, ""))) problems.push("ends on a private address");
+  const html = page.html ?? "";
+  if (/<input[^>]+type=["']?password/i.test(html)) problems.push("asks for a password");
+  const title = (html.match(/<title[^>]*>([^<]*)/i)?.[1] ?? "").trim();
+  if (!title) problems.push("page has no title");
+  if (/\b(404|500|not found|error|log ?in|sign ?in|authentication)\b/i.test(title)) problems.push(`title looks like an error or login page ("${title}")`);
   return problems;
 }
