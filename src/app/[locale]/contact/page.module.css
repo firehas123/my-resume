@@ -1,62 +1,158 @@
+/* Contact page (design v3). Phones: intro, form, then LinkedIn/GitHub.
+   Wide screens: intro and LinkedIn/GitHub on the start side, the form beside. */
 .page {
   background: var(--bg);
 }
 
 .inner {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
-  gap: 56px 80px;
-  align-items: start;
-  padding-block: 96px 120px;
+  grid-template-areas:
+    "intro"
+    "form"
+    "extra";
+  gap: var(--s7);
+  padding-block: clamp(40px, 7vw, 110px) var(--section);
+}
+
+@media (min-width: 960px) {
+  .inner {
+    grid-template-columns: 0.85fr 1.15fr;
+    grid-template-areas:
+      "intro form"
+      "extra form";
+    grid-template-rows: auto 1fr;
+    gap: var(--s6) var(--s8);
+    align-items: start;
+  }
 }
 
 .intro {
+  grid-area: intro;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  align-items: flex-start;
+  gap: var(--s4);
 }
 
 .title {
-  font-size: clamp(44px, 6vw, 80px);
-  line-height: 1;
+  max-width: 12ch;
+  font-size: clamp(2.2rem, 1.55rem + 2.9vw, 3.8rem);
+  line-height: var(--script-line-height, 1.04);
   font-family: var(--font-display), var(--font-script), Georgia, serif;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-}
-
-.accent {
-  color: var(--accent);
+  font-weight: 420;
+  font-variation-settings: "opsz" 144, "SOFT" 30;
+  letter-spacing: -0.018em;
+  text-wrap: balance;
 }
 
 .lead {
-  font-size: 22px;
-  line-height: 1.45;
-  font-weight: 500;
-  color: var(--muted);
+  max-width: 34rem;
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+.extra {
+  grid-area: extra;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
 }
 
 .links {
-  font-size: 18px;
+  font-size: 15px;
   color: var(--muted);
 }
 
-.links a {
-  font-weight: 700;
+.elsewhere {
+  display: grid;
+  gap: var(--s3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A whole card is the link: a large, easy tap target. */
+.linkCard {
+  display: flex;
+  align-items: center;
+  gap: var(--s4);
+  min-height: 72px;
+  padding: 14px 20px;
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: var(--card-shadow);
+  color: var(--text);
+  transition:
+    box-shadow var(--dur-quick) var(--ease-out),
+    transform var(--dur-quick) var(--spring);
+}
+
+.linkCard:hover {
+  color: var(--text);
+  box-shadow: var(--lift-shadow);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .linkCard:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.linkCard:active {
+  transform: scale(0.98);
+}
+
+.linkIcon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.linkText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.linkText strong {
+  font-weight: 600;
+}
+
+.linkText small {
+  font-size: 14px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.currently {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: baseline;
+  padding: var(--s4) var(--s5);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--accent-soft) 55%, var(--bg));
+  font-weight: 500;
+}
+
+.currentlyLabel {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
 }
 
 .formWrap {
-  padding: 40px;
+  grid-area: form;
+  padding: clamp(24px, 4vw, 40px);
   border-radius: var(--radius-card);
-  background: var(--bg-alt);
-  border: 1px solid var(--line);
-}
-
-@media (max-width: 640px) {
-  .inner {
-    padding-block: 64px 80px;
-  }
-
-  .formWrap {
-    padding: 28px 20px;
-  }
+  background: var(--card);
+  box-shadow: var(--float-shadow);
 }

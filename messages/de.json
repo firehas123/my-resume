@@ -35,13 +35,15 @@
     "otherLanguages": "Auch verfügbar auf",
     "menu": "Lebenslauf in anderen Sprachen",
     "europassIn": "Europass-Format, {language}",
-    "close": "Schließen"
+    "close": "Schließen",
+    "downloading": "„{name}“ wird heruntergeladen ({type})."
   },
   "dates": {
     "present": "heute",
     "range": "{start} bis {end}",
     "years": "{count, plural, one {# Jahr} other {# Jahre}}",
-    "months": "{count, plural, one {# Monat} other {# Monate}}"
+    "months": "{count, plural, one {# Monat} other {# Monate}}",
+    "contractTo": "Vertrag bis {end}"
   },
   "hero": {
     "statusJob": "{role} bei {company}",
@@ -148,7 +150,10 @@
       "messageShort": "Bitte schreiben Sie eine Nachricht mit mindestens {min} Zeichen.",
       "messageLong": "Bitte fassen Sie Ihre Nachricht in höchstens {max} Zeichen.",
       "captcha": "Bitte schließen Sie die Prüfung oben ab, damit ich weiß, dass Sie kein Bot sind."
-    }
+    },
+    "sentThanks": "Danke, {name}.",
+    "tryAgain": "Noch einmal versuchen",
+    "characters": "{count} von {max} Zeichen"
   },
   "footer": {
     "updated": "Aktualisiert am <date></date>",

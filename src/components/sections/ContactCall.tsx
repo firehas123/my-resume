@@ -8,21 +8,20 @@ import styles from "./ContactCall.module.css";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { RevealText } from "@/components/motion/RevealText";
 
-// The closing black band. Phone number and email are deliberately never shown:
+// The closing ink card. Phone number and email are deliberately never shown:
 // the contact form is the way to reach me.
 export async function ContactCall() {
   const t = await getTranslations("contactCall");
+  const tContact = await getTranslations("contact");
   const title = t("title");
   // Letters arrive one by one, except in scripts whose letters join (Arabic):
   // there the words rise instead, so the letters stay connected.
   const { letters } = languageInfo(await getLocale());
   return (
-    <section
-      className={`band-dark blend-top ${styles.contact}`}
-      style={{ "--blend-from": "var(--page-bg-alt)" } as React.CSSProperties}
-      aria-labelledby="contact-title"
-    >
-      <Reveal className={`container ${styles.inner}`}>
+    // Design v3: an ink card (dark in both themes) on the page background.
+    <section className={styles.contact} aria-labelledby="contact-title">
+      <div className="container">
+      <Reveal className={`band-dark ${styles.card}`}>
         {/* "Get in touch.": the last word is in the accent colour. */}
         <RevealText
           id="contact-title"
@@ -30,12 +29,16 @@ export async function ContactCall() {
           text={title}
           mode={letters ? "letters" : "lines"}
           accentFrom={title.split(" ").length - 1}
-          accentClassName={styles.accent}
+          accentClassName="accent-italic"
         />
+        <p className={styles.lead}>{tContact("lead")}</p>
         <div className={styles.buttons}>
           <Magnetic>
             <PillLink href="/contact" track="ask">
               {t("ask")}
+              <span className="flip-rtl" aria-hidden="true">
+                →
+              </span>
             </PillLink>
           </Magnetic>
           {visibleLinks.map((link) => (
@@ -47,6 +50,7 @@ export async function ContactCall() {
           ))}
         </div>
       </Reveal>
+      </div>
     </section>
   );
 }

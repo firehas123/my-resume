@@ -26,6 +26,8 @@ type CvDownloadProps = {
   shortOnPhones?: boolean;
   /** Button text instead of "Download CV" (the hero says "CV for industry jobs"). */
   label?: string;
+  /** Button style; the hero uses the accent button (design v3). */
+  variant?: "primary" | "accent";
 };
 
 /**
@@ -33,7 +35,7 @@ type CvDownloadProps = {
  * small menu offering it in every other language (and Europass, if present).
  * The menu closes with Escape, a click elsewhere or its close button.
  */
-export function CvDownload({ current, others, europass, size = "large", icon, magnetic, align = "start", shortOnPhones, label }: CvDownloadProps) {
+export function CvDownload({ current, others, europass, size = "large", icon, magnetic, align = "start", shortOnPhones, label, variant }: CvDownloadProps) {
   const t = useTranslations("cv");
   const [open, setOpen] = useState(false);
   const menuId = useId();
@@ -63,6 +65,7 @@ export function CvDownload({ current, others, europass, size = "large", icon, ma
       download={current.fileName}
       track={current.track}
       size={size}
+      variant={variant}
       onClick={() => setOpen(true)}
       linkProps={{ "aria-controls": menuId, "aria-expanded": open, "data-cv-main": "", hrefLang: current.code } as React.AnchorHTMLAttributes<HTMLAnchorElement>}
     >

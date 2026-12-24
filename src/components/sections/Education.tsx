@@ -15,7 +15,7 @@ export async function Education() {
   return (
     <section id="education" className={styles.education} aria-labelledby="education-title">
       <div className={`container ${styles.inner}`}>
-        <RevealText id="education-title" className={styles.title} text={t("title")} />
+        <RevealText id="education-title" className={styles.title} text={t("title")} accentFrom={t("title").split(" ").length - 1} accentClassName="accent-italic" />
 
         <div className={styles.grid}>
           {profile.education.map((item, i) => (

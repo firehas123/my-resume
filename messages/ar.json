@@ -34,13 +34,15 @@
     "otherLanguages": "متوفرة أيضًا بـ",
     "menu": "السيرة الذاتية بلغات أخرى",
     "europassIn": "صيغة Europass، {language}",
-    "close": "إغلاق"
+    "close": "إغلاق",
+    "downloading": "جارٍ تنزيل «{name}» ({type})."
   },
   "dates": {
     "present": "حتى الآن",
     "range": "{start} – {end}",
     "years": "{count, plural, zero {أقل من سنة} one {سنة واحدة} two {سنتان} few {# سنوات} many {# سنة} other {# سنة}}",
-    "months": "{count, plural, zero {أقل من شهر} one {شهر واحد} two {شهران} few {# أشهر} many {# شهرًا} other {# شهر}}"
+    "months": "{count, plural, zero {أقل من شهر} one {شهر واحد} two {شهران} few {# أشهر} many {# شهرًا} other {# شهر}}",
+    "contractTo": "العقد حتى {end}"
   },
   "hero": {
     "statusJob": "{role} في {company}",
@@ -137,7 +139,10 @@
       "messageShort": "يرجى كتابة رسالة لا تقل عن {min} أحرف.",
       "messageLong": "يجب ألا تتجاوز الرسالة {max} حرف.",
       "captcha": "يرجى إكمال التحقق أعلاه، حتى أعرف أنك لست برنامجًا آليًا."
-    }
+    },
+    "sentThanks": "شكرًا، {name}.",
+    "tryAgain": "حاول مرة أخرى",
+    "characters": "{count} من {max} حرفًا"
   },
   "footer": {
     "updated": "آخر تحديث: <date></date>",

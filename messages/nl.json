@@ -34,13 +34,15 @@
     "otherLanguages": "Ook beschikbaar in",
     "menu": "Cv in andere talen",
     "europassIn": "Europass-formaat, {language}",
-    "close": "Sluiten"
+    "close": "Sluiten",
+    "downloading": "‘{name}’ wordt gedownload ({type})."
   },
   "dates": {
     "present": "heden",
     "range": "{start} tot {end}",
     "years": "{count, plural, one {# jaar} other {# jaar}}",
-    "months": "{count, plural, one {# maand} other {# maanden}}"
+    "months": "{count, plural, one {# maand} other {# maanden}}",
+    "contractTo": "contract tot {end}"
   },
   "hero": {
     "statusJob": "{role} bij {company}",
@@ -137,7 +139,10 @@
       "messageShort": "Schrijf een bericht van minstens {min} tekens.",
       "messageLong": "Uw bericht mag niet langer zijn dan {max} tekens.",
       "captcha": "Voltooi de controle hierboven, zodat ik weet dat u geen bot bent."
-    }
+    },
+    "sentThanks": "Bedankt, {name}.",
+    "tryAgain": "Opnieuw proberen",
+    "characters": "{count} van {max} tekens"
   },
   "footer": {
     "updated": "Bijgewerkt op <date></date>",

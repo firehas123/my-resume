@@ -2,7 +2,7 @@
   "meta": {
     "siteTitle": "{name} · Ingénieur logiciel",
     "description": "{pitch} Basé à {location}.",
-    "shareImageAlt": "{name}\u00a0: {headline}"
+    "shareImageAlt": "{name} : {headline}"
   },
   "common": {
     "skipToContent": "Aller au contenu",
@@ -22,7 +22,7 @@
     "toDark": "Passer au thème sombre"
   },
   "language": {
-    "button": "Langue\u00a0: {name}. Choisir une autre langue",
+    "button": "Langue : {name}. Choisir une autre langue",
     "menu": "Choisir une langue"
   },
   "cv": {
@@ -34,13 +34,15 @@
     "otherLanguages": "Aussi disponible en",
     "menu": "CV dans d’autres langues",
     "europassIn": "Format Europass, {language}",
-    "close": "Fermer"
+    "close": "Fermer",
+    "downloading": "Téléchargement de « {name} » ({type})."
   },
   "dates": {
     "present": "aujourd’hui",
     "range": "{start} à {end}",
     "years": "{count, plural, one {# an} other {# ans}}",
-    "months": "{count, plural, other {# mois}}"
+    "months": "{count, plural, other {# mois}}",
+    "contractTo": "contrat jusqu’à {end}"
   },
   "hero": {
     "statusJob": "{role} chez {company}",
@@ -137,7 +139,10 @@
       "messageShort": "Veuillez écrire un message d’au moins {min} caractères.",
       "messageLong": "Votre message ne doit pas dépasser {max} caractères.",
       "captcha": "Veuillez effectuer la vérification ci-dessus, pour que je sache que vous n’êtes pas un robot."
-    }
+    },
+    "sentThanks": "Merci, {name}.",
+    "tryAgain": "Réessayer",
+    "characters": "{count} caractères sur {max}"
   },
   "footer": {
     "updated": "Mis à jour le <date></date>",
@@ -232,12 +237,12 @@
     "visitsCount": "{count, plural, one {# visite} other {# visites}}",
     "pageViewsCount": "{count, plural, one {# page vue} other {# pages vues}}",
     "countriesCount": "{count, plural, other {# pays}}",
-    "seriesSummary": "{title}\u00a0: {visits} et {views} sur {periods} périodes.",
-    "busiest": "{title}, pic d’activité\u00a0: {label} avec {value}.",
+    "seriesSummary": "{title} : {visits} et {views} sur {periods} périodes.",
+    "busiest": "{title}, pic d’activité : {label} avec {value}.",
     "noDataYet": "{title}, pas encore de données.",
-    "mapLabel": "Carte du monde\u00a0: visiteurs venant de {countries}. Les pays avec des visites peuvent être sélectionnés.",
+    "mapLabel": "Carte du monde : visiteurs venant de {countries}. Les pays avec des visites peuvent être sélectionnés.",
     "mapHint": "Survolez, touchez ou sélectionnez un pays pour voir ses chiffres.",
-    "mapLegend": "Légende de la carte\u00a0: visites par pays",
+    "mapLegend": "Légende de la carte : visites par pays",
     "mapNone": "Aucune",
     "mapTable": "Visites et pages vues par pays",
     "pages": {
@@ -245,7 +250,7 @@
       "/contact": "Contact",
       "/impressum": "Mentions légales",
       "/datenschutz": "Politique de confidentialité",
-      "project": "Projet\u00a0: {title}"
+      "project": "Projet : {title}"
     },
     "referrers": {
       "direct": "Accès direct / aucun",
@@ -277,10 +282,10 @@
     "languages": "Langues",
     "certifications": "Certifications",
     "range": "{start} – {end}",
-    "translated": "Traduit pour plus de commodité. Langues de travail\u00a0: {languages}.",
+    "translated": "Traduit pour plus de commodité. Langues de travail : {languages}.",
     "roleAt": "{role}, {company}",
     "place": "{city}, {country}",
-    "stack": "Technologies\u00a0:"
+    "stack": "Technologies :"
   },
   "qr": {
     "metaTitle": "Code QR",

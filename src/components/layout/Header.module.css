@@ -1,8 +1,11 @@
 .header {
   position: relative;
   z-index: 50;
+  /* Design v3: frosted glass, the only kind of surface that floats over content. */
   background: var(--header-bg);
-  border-bottom: 1px solid var(--line);
+  -webkit-backdrop-filter: saturate(1.6) blur(16px);
+  backdrop-filter: saturate(1.6) blur(16px);
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
 }
 
 /* Sticky only on larger screens; on phones it would take too much space. */

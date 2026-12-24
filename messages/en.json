@@ -35,13 +35,15 @@
     "otherLanguages": "Also available in",
     "menu": "CV in other languages",
     "europassIn": "Europass format, {language}",
-    "close": "Close"
+    "close": "Close",
+    "downloading": "Downloading “{name}” ({type})."
   },
   "dates": {
     "present": "present",
     "range": "{start} to {end}",
     "years": "{count, plural, one {# yr} other {# yrs}}",
-    "months": "{count, plural, one {# mo} other {# mos}}"
+    "months": "{count, plural, one {# mo} other {# mos}}",
+    "contractTo": "contract to {end}"
   },
   "hero": {
     "statusJob": "{role} at {company}",
@@ -148,7 +150,10 @@
       "messageShort": "Please write a message of at least {min} characters.",
       "messageLong": "Please keep your message under {max} characters.",
       "captcha": "Please complete the check above, so I know you are not a bot."
-    }
+    },
+    "sentThanks": "Thanks, {name}.",
+    "tryAgain": "Try again",
+    "characters": "{count} of {max} characters"
   },
   "footer": {
     "updated": "Updated <date></date>",

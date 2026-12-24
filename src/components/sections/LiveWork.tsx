@@ -18,14 +18,13 @@ export async function LiveWork() {
   return (
     <section
       id="work"
-      className={`blend-top ${styles.work}`}
-      style={{ "--blend-from": "var(--band-light-bg)" } as React.CSSProperties}
+      className={styles.work}
       aria-labelledby="work-title"
     >
       <div className={`container ${styles.inner}`}>
         <div className={styles.head}>
           <p className="eyebrow">{t("eyebrow")}</p>
-          <RevealText id="work-title" className="section-title" text={t("title")} />
+          <RevealText id="work-title" className="section-title" text={t("title")} accentFrom={t("title").split(" ").length - 1} accentClassName="accent-italic" />
           <p className={styles.lead}>{t("lead")}</p>
         </div>
         <ul className={styles.grid}>

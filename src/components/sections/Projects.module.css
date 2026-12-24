@@ -103,7 +103,8 @@
   overflow: hidden;
   border-radius: var(--radius-card);
   background: var(--card);
-  border: 1px solid var(--card-border);
+  border: 0;
+  box-shadow: var(--card-shadow);
   transition: box-shadow var(--dur-quick) var(--ease-out);
 }
 

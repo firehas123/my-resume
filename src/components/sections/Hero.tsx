@@ -64,7 +64,7 @@ export async function Hero() {
           <p className={styles.location}>{profile.location}</p>
           <h1 id="hero-title" className={styles.title}>
             <span className={styles.line}>{lineOne}</span>
-            <span className={`${styles.line} ${styles.accent}`}>{lineTwo}</span>
+            <span className={`${styles.line} accent-italic`}>{lineTwo}</span>
           </h1>
           <p className={styles.pitch}>{profile.intro.pitch}</p>
           {/* "Currently": studies, then when and where I can start. */}
@@ -75,18 +75,16 @@ export async function Hero() {
           <div className={styles.buttons} data-print="hide">
             {/* Two CVs: industry (in the page's language, others in its menu)
                 and university jobs (English only). */}
-            <CvDownload {...cv} icon magnetic label={tCv("forIndustry")} />
+            <CvDownload {...cv} icon magnetic variant="accent" label={tCv("forIndustry")} />
             <Magnetic>
-              <PillLink href={university.href} download={university.fileName} track={university.track} linkProps={{ hrefLang: "en" }}>
+              <PillLink href={university.href} download={university.fileName} track={university.track} variant="outline" linkProps={{ hrefLang: "en" }}>
                 <DownloadIcon nudge />
                 {tCv("forUniversity")}
               </PillLink>
             </Magnetic>
-            <Magnetic>
-              <PillLink href={{ pathname: "/", hash: "projects" }} variant="outline">
-                {t("seeProjects")}
-              </PillLink>
-            </Magnetic>
+            <PillLink href={{ pathname: "/", hash: "projects" }} variant="link">
+              {t("seeProjects")}
+            </PillLink>
           </div>
         </ScrollEaseBack>
       </div>
