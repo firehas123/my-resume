@@ -1,13 +1,11 @@
-// Words that point at Hassan's private infrastructure (home server, private
-// network, private tools). None of them may appear on the public site.
+// Words that point at Hassan's private infrastructure (addresses, ports, the
+// machine's name, private tools). None of them may appear on the public site.
 // Used by scripts/private-terms.test.mjs on the built pages, the texts and the CVs.
 
 export const PRIVATE_TERMS = [
   { name: "ts.net address", re: /\bts\.net\b/i },
-  { name: "tailnet", re: /tailnet/i },
-  { name: "Tailscale", re: /tailscale/i },
+  { name: "tailnet URL", re: /\btail[0-9a-z]+\.ts\.net\b|https?:\/\/[^\s"]*tailnet/i },
   { name: "private port :84xx", re: /:84\d\d\b/ },
-  { name: "Hub", re: /\bHub\b/ }, // case-sensitive: "GitHub" and "hub" in other words are fine
   { name: "Grafana", re: /grafana/i },
   { name: "news map", re: /news[\s-]?map/i },
   { name: "Markets Lab", re: /markets?[\s-]?lab/i },
@@ -15,9 +13,15 @@ export const PRIVATE_TERMS = [
   { name: "Studio pipeline", re: /studio[\s-]?pipeline/i },
   { name: "job hunter", re: /job[\s-]?hunter/i },
   { name: "GEEKOM", re: /geekom/i },
-  { name: "watcher", re: /watcher/i },
-  { name: "inbox", re: /inbox/i },
 ];
+// Allowed on purpose (Hassan, 25 Dec 2026): the node names of the architecture
+// diagram on /ai-projects and the home page: Hub, Monitoring, Collectors,
+// Private network, Desktop GPU PC, Headless computer, Watcher, Task inbox.
+// "GitHub" is allowed elsewhere (project links) but not inside the diagram:
+// see DIAGRAM_KEYS and the test.
+
+/** The message keys (under aiProjects) that make up the architecture diagram. */
+export const DIAGRAM_KEYS = ["lead", "edges", "nodes", "howTitle", "steps"];
 
 /**
  * Text that may contain a term for a good reason, removed before the check:
@@ -58,6 +62,8 @@ const ALLOWED_PATTERNS = [
   // (PDF text can mangle the words around them, especially in Arabic).
   /Grafana(?=.{0,40}Kibana)|(?<=Kibana.{0,40})Grafana/gs,
   /\bmy inbox\b/gi,
+  // The diagram's Monitoring box names its tools: "(Grafana, Prometheus, Loki)".
+  /Grafana(?=\s*[,،]?\s*و?Prometheus)/g,
 ];
 
 /** Decodes the few HTML entities that can split a word in rendered pages. */

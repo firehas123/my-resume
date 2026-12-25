@@ -9,9 +9,13 @@ import { profileFor } from "@/lib/profile";
 import { alternates, clipDescription } from "@/lib/seo";
 import styles from "./page.module.css";
 
+/** The steps of "How it works" (texts: messages -> aiProjects.steps). */
+const STEPS = ["describe", "build", "check", "release"] as const;
+
 // "AI-built projects" (vibe coding): a few numbers that can be checked, every
-// public site anyone can open, and the general process that builds them
-// (interactive 12-step diagram; no machines, networks or tool names).
+// public site anyone can open, and how they are made (interactive 12-step
+// architecture diagram plus the four steps of "How it works"; no host names,
+// addresses or ports).
 // All data: src/data/ai-projects.json. Texts: messages -> aiProjects.
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/ai-projects">): Promise<Metadata> {
@@ -87,6 +91,19 @@ export default async function AiProjectsPage() {
             <p className={styles.sectionLead}>{t("archLead")}</p>
           </div>
           <ArchitectureDiagram />
+
+          <h3 className={styles.howTitle}>{t("howTitle")}</h3>
+          <ol className={styles.steps}>
+            {STEPS.map((step, i) => (
+              <li key={step} className={styles.step}>
+                <span className={styles.stepNumber} aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h4 className={styles.stepTitle}>{t(`steps.${step}.title`)}</h4>
+                <p className={styles.stepText}>{t(`steps.${step}.text`)}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
     </PageTransition>

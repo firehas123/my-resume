@@ -136,6 +136,45 @@
   font-size: 11px;
 }
 
+/* The regions: dashed private network, the headless computer as a soft panel. */
+.serverFill {
+  fill: var(--media-bg);
+}
+
+.region rect {
+  fill: transparent;
+  stroke: color-mix(in srgb, var(--muted) 70%, transparent);
+  stroke-width: 1.2;
+}
+
+.tailnet rect {
+  stroke-dasharray: 5 5;
+}
+
+.server rect {
+  stroke: transparent;
+}
+
+.regionLabel {
+  fill: var(--muted);
+  font-family: var(--font-mono), var(--font-script), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  /* A halo in the background colour, so lines passing behind stay readable. */
+  paint-order: stroke;
+  stroke-width: 6px;
+  stroke-linejoin: round;
+}
+
+.tailnet .regionLabel {
+  stroke: var(--card);
+}
+
+.server .regionLabel {
+  stroke: var(--media-bg);
+}
+
 /* Lines */
 .edge path {
   stroke: var(--muted);
@@ -195,7 +234,8 @@
 }
 
 /* Interaction: pointer, selected, keyboard focus. */
-.node {
+.node,
+.region {
   cursor: pointer;
   outline: none;
 }
@@ -213,11 +253,17 @@
   fill: var(--accent-soft);
 }
 
-.active .label {
+.server.active rect {
+  stroke: var(--accent);
+}
+
+.active .label,
+.active .regionLabel {
   fill: var(--text);
 }
 
-.node:focus-visible rect {
+.node:focus-visible rect,
+.region:focus-visible rect {
   stroke: var(--accent);
   stroke-width: 3;
   stroke-dasharray: none;
@@ -237,4 +283,23 @@
     position: static;
     box-shadow: none;
   }
+}
+
+/* Compact (home page): only the drawing, a little smaller, not clickable. */
+.compact {
+  display: block;
+}
+
+.compact .svg {
+  max-width: 380px;
+  margin-inline: 0;
+}
+
+.compact .node,
+.compact .region {
+  cursor: default;
+}
+
+.compact .node:hover rect {
+  stroke: color-mix(in srgb, var(--muted) 55%, transparent);
 }

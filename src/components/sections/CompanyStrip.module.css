@@ -3,7 +3,10 @@
   /* Height of the logos' letters. Each logo's box is this divided by its
      letterRatio (from profile.json), so all wordmarks look the same height. */
   --letter-height: 17px;
-  background: var(--bg);
+  /* Band rhythm (same in both themes): bg, alt band, bg, ... each alt band
+     edged by a hairline. See the list in globals.css. */
+  background: var(--bg-alt);
+  border-block: 1px solid var(--line);
   padding-block: var(--s6) var(--s7);
 }
 

@@ -392,7 +392,7 @@
     "metaTitle": "Met AI gebouwde projecten",
     "eyebrow": "Vibe coding",
     "title": "Met AI gebouwde <accent>projecten.</accent>",
-    "lead": "Door mij ontworpen, gespecificeerd, gecontroleerd en beheerd. De code wordt geschreven door AI-codeeragents (Claude Code).",
+    "lead": "Ontworpen, gespecificeerd, beoordeeld en beheerd door mij. De code wordt geschreven door AI-programmeeragenten (Claude Code) die op mijn eigen headless computer draaien.",
     "honest": "Deze code schrijf ik niet met de hand. Mijn deel is het product en het proces eromheen: beslissen wat er gebouwd wordt, specificaties en regels schrijven, controleren wat de agents opleveren, en de sites en releases draaiende houden.",
     "numbers": {
       "sites": "openbare sites online",
@@ -402,72 +402,98 @@
     "countedOn": "Geteld op {date}; elke vermelde site reageerde die dag.",
     "archEyebrow": "Architectuur",
     "archTitle": "Hoe het verbonden is.",
-    "archLead": "Van idee tot live-app, en terug. Loop de stappen door of tik op een vak.",
+    "archLead": "Van een taak op mijn telefoon tot een live site. Loop de stappen door of tik op een vak.",
     "prevStep": "Vorige stap",
     "nextStep": "Volgende stap",
     "diagramLabel": "Architectuurdiagram. Kies een vak om te lezen wat het doet.",
     "open": "{name} openen",
     "stack": "Gebouwd met",
+    "edges": {
+      "task": "taak",
+      "pickUp": "haalt op",
+      "deploy": "publiceert",
+      "aiJobs": "AI-taken",
+      "wakes": "wekt"
+    },
     "nodes": {
-      "idea": {
-        "label": "Idee",
-        "title": "Idee",
-        "text": "Alles begint met iets om te bouwen of te repareren, in gewone woorden opgeschreven, samen met de regels die gelden."
+      "phone": {
+        "label": "Mijn telefoon",
+        "title": "Mijn telefoon",
+        "text": "Ik beschrijf een taak in een chat op mijn telefoon: wat er gebouwd of gerepareerd moet worden en welke regels gelden. Die wordt opgeslagen als kort Markdown-bestand. Resultaten, links en status komen terug op de telefoon."
       },
-      "spec": {
-        "label": "Specificatie",
-        "title": "Specificatie",
-        "text": "Het idee wordt een geschreven specificatie: voor wie, welke schermen, welke gegevens en wanneer het af is."
+      "inbox": {
+        "label": "Takeninbox",
+        "title": "Takeninbox",
+        "text": "Een privéwachtrij met taakbestanden. Die werkt als wachtrij: taken wachten daar tot de headless computer ze ophaalt, en elk resultaat wordt er teruggeschreven."
       },
-      "plan": {
-        "label": "Plan",
-        "title": "Plan",
-        "text": "Het werk wordt opgedeeld in kleine stappen die elk apart te bouwen en te controleren zijn."
+      "server": {
+        "label": "Headless computer",
+        "title": "Headless computer",
+        "text": "Een kleine mini-pc met Ubuntu die dag en nacht draait. Hij draait de watcher, de programmeeragenten, de privétools en de monitoring."
       },
-      "agent": {
-        "label": "AI-codeeragent",
-        "title": "AI-codeeragent",
-        "text": "Een AI-codeeragent schrijft voor elke stap de code en de tests, volgens de specificatie en de vaste regels."
+      "watcher": {
+        "label": "Watcher",
+        "title": "Watcher",
+        "text": "Een klein programma dat de inbox controleert, één taak tegelijk start en herhalingen, resultaten en gebruikslimieten bijhoudt."
       },
-      "tests": {
-        "label": "Automatische tests",
-        "title": "Automatische tests",
-        "text": "Unit-, browser- en toegankelijkheidstests draaien bij elke wijziging. Een mislukte test stopt het werk."
+      "claude": {
+        "label": "Codeagent",
+        "title": "Claude Code-sessies",
+        "text": "Elke taak draait in een eigen Claude Code-sessie. De agent leest de specificatie, schrijft de code en de tests, voert de controles uit en brengt het werk uit."
       },
-      "review": {
-        "label": "Controle",
-        "title": "Controle",
-        "text": "Ik controleer wat de agent heeft opgeleverd: werkt het, leest het goed, past het bij het ontwerp?"
+      "apps": {
+        "label": "Live apps",
+        "title": "Live apps (Vercel + Supabase)",
+        "text": "Vercel bouwt elke site vanuit de main-branch op het gratis abonnement. Gegevens en logins staan bij Supabase, gehost in de EU."
       },
-      "build": {
-        "label": "Build",
-        "title": "Productiebuild",
-        "text": "Er wordt een productiebuild gemaakt en nog een keer gecontroleerd voordat er iets live gaat."
-      },
-      "deploy": {
-        "label": "Deploy",
-        "title": "Deploy",
-        "text": "Goedgekeurd werk gaat automatisch live, op gratis hostingabonnementen."
-      },
-      "live": {
-        "label": "Live-app",
-        "title": "Live-app",
-        "text": "De openbare site die iedereen kan openen. Gegevens en logins staan in de EU."
+      "hub": {
+        "label": "Hub",
+        "title": "Hub",
+        "text": "Eén privé startpagina met elke link en een live statuscheck voor elke site en tool."
       },
       "monitoring": {
         "label": "Monitoring",
-        "title": "Monitoring",
-        "text": "Automatische controles houden in de gaten dat elke site bereikbaar is en werkt, met een melding als er iets misgaat."
+        "title": "Monitoring (Grafana, Prometheus, Loki)",
+        "text": "Dashboards voor de servers, de sites, de taakruns en de AI-wachtrij, met meldingen als er iets misgaat."
       },
-      "feedback": {
-        "label": "Feedback",
-        "title": "Feedback",
-        "text": "Wat mij opvalt en wat bezoekers melden, wordt het volgende idee of de volgende verbetering."
+      "collectors": {
+        "label": "Verzamelaars",
+        "title": "Verzamelaars",
+        "text": "Geplande taken die openbare gegevens voor de tools verzamelen: nieuwsfeeds, competitiestanden, openbare aanbestedingen en marktgegevens."
       },
-      "rules": {
-        "label": "Lessen",
-        "title": "Fouten worden regels",
-        "text": "Elke fout wordt vastgelegd als regel, zodat de agents hem de volgende keer vermijden. Dan begint de cirkel opnieuw."
+      "gateway": {
+        "label": "AI-gateway",
+        "title": "AI-gateway en wachtrij",
+        "text": "De enige dienst die vanaf internet bereikbaar is. Apps sturen hun AI-verzoeken hierheen; die wachten in één wachtrij tot de GPU-pc aan staat."
+      },
+      "pc": {
+        "label": "GPU-desktop-pc",
+        "title": "GPU-desktop-pc",
+        "text": "Draait de lokale AI-modellen. De headless computer wekt hem met Wake-on-LAN als er genoeg taken wachten, als een taak een dag heeft gewacht of als iemand op een AI-knop tikt. Automatisch wekken gebeurt nooit 's nachts."
+      },
+      "tailnet": {
+        "label": "Privénetwerk",
+        "title": "Tailscale-privénetwerk",
+        "text": "Verbindt de headless computer, de GPU-pc en mijn telefoon in één privénetwerk. De privétools zijn alleen daarbinnen bereikbaar."
+      }
+    },
+    "howTitle": "Zo werkt het",
+    "steps": {
+      "describe": {
+        "title": "Beschrijven",
+        "text": "Ik schrijf de taak: wat er gebouwd wordt, welke specificatie het volgt en welke regels gelden (ontwerp, privacy, alleen gratis abonnementen)."
+      },
+      "build": {
+        "title": "Bouwen",
+        "text": "De watcher start een Claude Code-sessie op de headless computer. De agent schrijft de code en de tests."
+      },
+      "check": {
+        "title": "Controleren",
+        "text": "Tests, een productiebuild en browsercontroles draaien voordat er iets live gaat. Ik beoordeel het resultaat en stuur bij met de volgende taak."
+      },
+      "release": {
+        "title": "Uitbrengen en beheren",
+        "text": "De agent merget naar main en Vercel publiceert. Daarna bewaakt de monitoring elke site en dienst, en de Hub toont de status in één oogopslag."
       }
     },
     "sitesTitle": "Live en gratis.",
@@ -476,34 +502,7 @@
   "build": {
     "title": "Hoe ik bouw met AI.",
     "lead": "Ik ontwerp, specificeer en controleer de apps; AI-codeeragents schrijven de code. Elke wijziging doorstaat automatische tests voordat ze live gaat, en ik blijf verantwoordelijk voor wat er live staat.",
-    "label": "Van idee tot live-app in zes stappen",
-    "more": "Bekijk de volledige architectuur",
-    "steps": {
-      "idea": {
-        "name": "Idee",
-        "text": "Wat er gebouwd wordt, in gewone woorden."
-      },
-      "plan": {
-        "name": "Plan",
-        "text": "Een specificatie in kleine stappen."
-      },
-      "agent": {
-        "name": "AI-codeeragent",
-        "text": "Schrijft de code en de tests."
-      },
-      "tests": {
-        "name": "Automatische tests",
-        "text": "Elke wijziging wordt gecontroleerd."
-      },
-      "live": {
-        "name": "Live-app",
-        "text": "Gepubliceerd op gratis hosting."
-      },
-      "monitoring": {
-        "name": "Monitoring",
-        "text": "Een melding als er iets misgaat."
-      }
-    }
+    "more": "Bekijk de volledige architectuur"
   },
   "work": {
     "title": "Geselecteerd werk.",

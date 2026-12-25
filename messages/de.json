@@ -392,7 +392,7 @@
     "metaTitle": "Mit KI gebaute Projekte",
     "eyebrow": "Vibe Coding",
     "title": "Mit KI gebaute <accent>Projekte.</accent>",
-    "lead": "Von mir entworfen, spezifiziert, geprüft und betrieben. Den Code schreiben KI-Coding-Agenten (Claude Code).",
+    "lead": "Von mir entworfen, spezifiziert, geprüft und betrieben. Den Code schreiben KI-Coding-Agenten (Claude Code), die auf meinem eigenen Headless-Rechner laufen.",
     "honest": "Diesen Code schreibe ich nicht von Hand. Mein Teil ist das Produkt und der Prozess drumherum: entscheiden, was gebaut wird, Spezifikationen und Regeln schreiben, prüfen, was die Agenten liefern, und die Websites und Releases betreiben.",
     "numbers": {
       "sites": "öffentliche Websites online",
@@ -402,72 +402,98 @@
     "countedOn": "Gezählt am {date}; jede aufgeführte Website hat an diesem Tag geantwortet.",
     "archEyebrow": "Architektur",
     "archTitle": "So hängt alles zusammen.",
-    "archLead": "Von der Idee zur Live-App und zurück. Geh Schritt für Schritt durch oder tippe auf einen Kasten.",
+    "archLead": "Von einer Aufgabe auf meinem Handy bis zur Live-Website. Geh Schritt für Schritt durch oder tippe auf einen Kasten.",
     "prevStep": "Vorheriger Schritt",
     "nextStep": "Nächster Schritt",
     "diagramLabel": "Architekturdiagramm. Wähle einen Kasten, um zu lesen, was er macht.",
     "open": "{name} öffnen",
     "stack": "Gebaut mit",
+    "edges": {
+      "task": "Aufgabe",
+      "pickUp": "holt ab",
+      "deploy": "veröffentlicht",
+      "aiJobs": "KI-Aufträge",
+      "wakes": "weckt"
+    },
     "nodes": {
-      "idea": {
-        "label": "Idee",
-        "title": "Idee",
-        "text": "Am Anfang steht etwas, das gebaut oder repariert werden soll, in einfachen Worten aufgeschrieben, zusammen mit den Regeln, die gelten."
+      "phone": {
+        "label": "Mein Handy",
+        "title": "Mein Handy",
+        "text": "Ich beschreibe eine Aufgabe in einem Chat auf dem Handy: was gebaut oder repariert werden soll und welche Regeln gelten. Sie wird als kurze Markdown-Datei gespeichert. Ergebnisse, Links und Status kommen aufs Handy zurück."
       },
-      "spec": {
-        "label": "Spezifikation",
-        "title": "Spezifikation",
-        "text": "Aus der Idee wird eine schriftliche Spezifikation: für wen, welche Seiten, welche Daten und wann es fertig ist."
+      "inbox": {
+        "label": "Aufgaben-Eingang",
+        "title": "Aufgaben-Eingang",
+        "text": "Eine private Warteschlange mit Aufgabendateien. Sie ist die Warteschlange: Aufgaben warten dort, bis der Headless-Rechner sie abholt, und jedes Ergebnis wird dorthin zurückgeschrieben."
       },
-      "plan": {
-        "label": "Plan",
-        "title": "Plan",
-        "text": "Die Arbeit wird in kleine Schritte geteilt, die sich einzeln bauen und prüfen lassen."
+      "server": {
+        "label": "Headless-Rechner",
+        "title": "Headless-Rechner",
+        "text": "Ein kleiner Mini-PC mit Ubuntu, der rund um die Uhr läuft. Auf ihm laufen der Watcher, die Coding-Agenten, die privaten Werkzeuge und das Monitoring."
       },
-      "agent": {
-        "label": "KI-Coding-Agent",
-        "title": "KI-Coding-Agent",
-        "text": "Ein KI-Coding-Agent schreibt für jeden Schritt den Code und die Tests, nach der Spezifikation und den festen Regeln."
+      "watcher": {
+        "label": "Watcher",
+        "title": "Watcher",
+        "text": "Ein kleines Programm, das den Eingang prüft, eine Aufgabe nach der anderen startet und Wiederholungen, Ergebnisse und Nutzungslimits im Blick behält."
       },
-      "tests": {
-        "label": "Automatische Tests",
-        "title": "Automatische Tests",
-        "text": "Unit-, Browser- und Barrierefreiheitstests laufen bei jeder Änderung. Ein fehlgeschlagener Test stoppt die Arbeit."
+      "claude": {
+        "label": "Coding-Agent",
+        "title": "Claude-Code-Sitzungen",
+        "text": "Jede Aufgabe läuft in einer eigenen Claude-Code-Sitzung. Der Agent liest die Spezifikation, schreibt Code und Tests, führt die Prüfungen aus und veröffentlicht die Arbeit."
       },
-      "review": {
-        "label": "Prüfung",
-        "title": "Prüfung",
-        "text": "Ich prüfe, was der Agent geliefert hat: Funktioniert es, liest es sich gut, passt es zum Design?"
+      "apps": {
+        "label": "Live-Apps",
+        "title": "Live-Apps (Vercel + Supabase)",
+        "text": "Vercel baut jede Website im kostenlosen Tarif aus ihrem main-Branch. Daten und Logins liegen bei Supabase, gehostet in der EU."
       },
-      "build": {
-        "label": "Build",
-        "title": "Produktions-Build",
-        "text": "Ein Produktions-Build wird erstellt und noch einmal geprüft, bevor etwas veröffentlicht wird."
-      },
-      "deploy": {
-        "label": "Deploy",
-        "title": "Deploy",
-        "text": "Freigegebene Arbeit geht automatisch live, auf kostenlosen Hosting-Tarifen."
-      },
-      "live": {
-        "label": "Live-App",
-        "title": "Live-App",
-        "text": "Die öffentliche Website, die jeder öffnen kann. Daten und Logins liegen in der EU."
+      "hub": {
+        "label": "Hub",
+        "title": "Hub",
+        "text": "Eine private Startseite mit jedem Link und einer Live-Statusprüfung für jede Website und jedes Werkzeug."
       },
       "monitoring": {
         "label": "Monitoring",
-        "title": "Monitoring",
-        "text": "Automatische Prüfungen achten darauf, dass jede Website erreichbar ist und funktioniert, mit einer Warnung, wenn etwas ausfällt."
+        "title": "Monitoring (Grafana, Prometheus, Loki)",
+        "text": "Dashboards für die Server, die Websites, die Aufgabenläufe und die KI-Warteschlange, mit Warnungen, wenn etwas ausfällt."
       },
-      "feedback": {
-        "label": "Feedback",
-        "title": "Feedback",
-        "text": "Was mir auffällt und was Besucher melden, wird zur nächsten Idee oder Korrektur."
+      "collectors": {
+        "label": "Sammler",
+        "title": "Sammler",
+        "text": "Geplante Jobs, die öffentliche Daten für die Werkzeuge sammeln: Nachrichten-Feeds, Ligatabellen, öffentliche Ausschreibungen und Marktdaten."
       },
-      "rules": {
-        "label": "Lehren",
-        "title": "Aus Fehlern werden Regeln",
-        "text": "Jeder Fehler wird als Regel festgehalten, damit die Agenten ihn beim nächsten Mal vermeiden. Dann beginnt der Kreislauf von vorn."
+      "gateway": {
+        "label": "KI-Gateway",
+        "title": "KI-Gateway und Warteschlange",
+        "text": "Der einzige Dienst, der aus dem Internet erreichbar ist. Apps schicken ihre KI-Anfragen hierher; sie warten in einer Warteschlange, bis der GPU-PC an ist."
+      },
+      "pc": {
+        "label": "GPU-Desktop-PC",
+        "title": "GPU-Desktop-PC",
+        "text": "Führt die lokalen KI-Modelle aus. Der Headless-Rechner weckt ihn per Wake-on-LAN, wenn genug Aufträge warten, ein Auftrag einen Tag gewartet hat oder jemand auf einen KI-Knopf tippt. Automatisch geweckt wird er nie nachts."
+      },
+      "tailnet": {
+        "label": "Privates Netz",
+        "title": "Privates Tailscale-Netz",
+        "text": "Verbindet Headless-Rechner, GPU-PC und mein Handy in einem privaten Netz. Die privaten Werkzeuge sind nur darin erreichbar."
+      }
+    },
+    "howTitle": "So funktioniert es",
+    "steps": {
+      "describe": {
+        "title": "Beschreiben",
+        "text": "Ich schreibe die Aufgabe: was gebaut wird, welcher Spezifikation es folgt und welche Regeln gelten (Design, Datenschutz, nur kostenlose Tarife)."
+      },
+      "build": {
+        "title": "Bauen",
+        "text": "Der Watcher startet eine Claude-Code-Sitzung auf dem Headless-Rechner. Der Agent schreibt den Code und die Tests."
+      },
+      "check": {
+        "title": "Prüfen",
+        "text": "Tests, ein Produktions-Build und Browser-Prüfungen laufen, bevor etwas live geht. Ich prüfe das Ergebnis und korrigiere den Kurs mit der nächsten Aufgabe."
+      },
+      "release": {
+        "title": "Veröffentlichen und betreiben",
+        "text": "Der Agent führt den Merge in main durch, Vercel veröffentlicht. Danach überwacht das Monitoring jede Website und jeden Dienst, und der Hub zeigt den Status auf einen Blick."
       }
     },
     "sitesTitle": "Live und kostenlos.",
@@ -476,34 +502,7 @@
   "build": {
     "title": "Wie ich mit KI baue.",
     "lead": "Ich entwerfe, spezifiziere und prüfe die Apps; den Code schreiben KI-Coding-Agenten. Jede Änderung besteht automatische Tests, bevor sie live geht, und die Verantwortung für das Ergebnis bleibt bei mir.",
-    "label": "Von der Idee zur Live-App in sechs Schritten",
-    "more": "Die ganze Architektur ansehen",
-    "steps": {
-      "idea": {
-        "name": "Idee",
-        "text": "Was gebaut wird, in einfachen Worten."
-      },
-      "plan": {
-        "name": "Plan",
-        "text": "Eine Spezifikation in kleinen Schritten."
-      },
-      "agent": {
-        "name": "KI-Coding-Agent",
-        "text": "Schreibt den Code und die Tests."
-      },
-      "tests": {
-        "name": "Automatische Tests",
-        "text": "Jede Änderung wird geprüft."
-      },
-      "live": {
-        "name": "Live-App",
-        "text": "Veröffentlicht auf kostenlosem Hosting."
-      },
-      "monitoring": {
-        "name": "Monitoring",
-        "text": "Eine Warnung, wenn etwas ausfällt."
-      }
-    }
+    "more": "Die ganze Architektur ansehen"
   },
   "work": {
     "title": "Ausgewählte Arbeiten.",

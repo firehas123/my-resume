@@ -392,7 +392,7 @@
     "metaTitle": "Proyectos hechos con IA",
     "eyebrow": "Vibe coding",
     "title": "Proyectos hechos <accent>con IA.</accent>",
-    "lead": "Diseñados, especificados, revisados y gestionados por mí. El código lo escriben agentes de programación con IA (Claude Code).",
+    "lead": "Diseñados, especificados, revisados y gestionados por mí. El código lo escriben agentes de programación con IA (Claude Code) que funcionan en mi propio ordenador headless.",
     "honest": "No escribo este código a mano. Mi parte es el producto y el proceso que lo rodea: decidir qué construir, escribir las especificaciones y las reglas, revisar lo que entregan los agentes y mantener los sitios y las publicaciones.",
     "numbers": {
       "sites": "sitios públicos en línea",
@@ -402,72 +402,98 @@
     "countedOn": "Contado el {date}; todos los sitios de la lista respondieron ese día.",
     "archEyebrow": "Arquitectura",
     "archTitle": "Cómo está conectado.",
-    "archLead": "De una idea a una app en vivo, y vuelta a empezar. Recórrelo paso a paso o toca una caja.",
+    "archLead": "De una tarea en mi móvil a un sitio en línea. Recorre los pasos o toca una caja.",
     "prevStep": "Paso anterior",
     "nextStep": "Paso siguiente",
     "diagramLabel": "Diagrama de arquitectura. Elige una caja para leer qué hace.",
     "open": "Abrir {name}",
     "stack": "Hecho con",
+    "edges": {
+      "task": "tarea",
+      "pickUp": "recoge",
+      "deploy": "publica",
+      "aiJobs": "tareas de IA",
+      "wakes": "despierta"
+    },
     "nodes": {
-      "idea": {
-        "label": "Idea",
-        "title": "Idea",
-        "text": "Todo empieza con algo que construir o arreglar, escrito con palabras sencillas junto con las reglas que debe cumplir."
+      "phone": {
+        "label": "Mi móvil",
+        "title": "Mi móvil",
+        "text": "Describo una tarea en un chat en el móvil: qué construir o arreglar y qué reglas debe seguir. Se guarda como un archivo Markdown corto. Los resultados, enlaces y el estado vuelven al móvil."
       },
-      "spec": {
-        "label": "Especificación",
-        "title": "Especificación",
-        "text": "La idea se convierte en una especificación escrita: para quién es, las pantallas, los datos y cuándo está terminado."
+      "inbox": {
+        "label": "Bandeja de tareas",
+        "title": "Bandeja de tareas",
+        "text": "Una cola privada de archivos de tareas. Funciona como cola: las tareas esperan ahí hasta que el ordenador headless las recoge, y cada resultado se escribe de vuelta en ella."
       },
-      "plan": {
-        "label": "Plan",
-        "title": "Plan",
-        "text": "El trabajo se divide en pasos pequeños que se pueden construir y comprobar uno a uno."
+      "server": {
+        "label": "Ordenador headless",
+        "title": "Ordenador headless",
+        "text": "Un mini PC pequeño con Ubuntu encendido día y noche. Ejecuta el watcher, los agentes de programación, las herramientas privadas y la monitorización."
       },
-      "agent": {
-        "label": "Agente de IA",
-        "title": "Agente de programación con IA",
-        "text": "Un agente de programación con IA escribe el código y las pruebas de cada paso, siguiendo la especificación y las reglas de la casa."
+      "watcher": {
+        "label": "Watcher",
+        "title": "Watcher",
+        "text": "Un pequeño programa que revisa la bandeja, lanza una tarea cada vez y lleva el control de reintentos, resultados y límites de uso."
       },
-      "tests": {
-        "label": "Pruebas automáticas",
-        "title": "Pruebas automáticas",
-        "text": "Las pruebas unitarias, de navegador y de accesibilidad se ejecutan con cada cambio. Una prueba fallida detiene el trabajo."
+      "claude": {
+        "label": "Agente de código",
+        "title": "Sesiones de Claude Code",
+        "text": "Cada tarea corre en su propia sesión de Claude Code. El agente lee la especificación, escribe el código y los tests, ejecuta las comprobaciones y publica el trabajo."
       },
-      "review": {
-        "label": "Revisión",
-        "title": "Revisión",
-        "text": "Reviso lo que entregó el agente: ¿funciona, se lee bien, encaja con el diseño?"
+      "apps": {
+        "label": "Apps en línea",
+        "title": "Apps en línea (Vercel + Supabase)",
+        "text": "Vercel construye cada sitio desde su rama main con el plan gratuito. Los datos y los inicios de sesión están en Supabase, alojado en la UE."
       },
-      "build": {
-        "label": "Build",
-        "title": "Build de producción",
-        "text": "Se crea un build de producción y se comprueba una vez más antes de publicar nada."
-      },
-      "deploy": {
-        "label": "Despliegue",
-        "title": "Despliegue",
-        "text": "El trabajo aprobado se publica automáticamente en planes de alojamiento gratuitos."
-      },
-      "live": {
-        "label": "App en vivo",
-        "title": "App en vivo",
-        "text": "El sitio público que cualquiera puede abrir. Los datos y los accesos se guardan en la UE."
+      "hub": {
+        "label": "Hub",
+        "title": "Hub",
+        "text": "Una página de inicio privada con cada enlace y una comprobación de estado en directo para cada sitio y herramienta."
       },
       "monitoring": {
-        "label": "Monitorización",
-        "title": "Monitorización",
-        "text": "Comprobaciones automáticas vigilan que cada sitio esté disponible y funcione, con un aviso cuando algo falla."
+        "label": "Monitoreo",
+        "title": "Monitorización (Grafana, Prometheus, Loki)",
+        "text": "Paneles para los servidores, los sitios, la ejecución de tareas y la cola de IA, con alertas cuando algo falla."
       },
-      "feedback": {
-        "label": "Comentarios",
-        "title": "Comentarios",
-        "text": "Lo que yo noto y lo que cuentan los visitantes se convierte en la siguiente idea o corrección."
+      "collectors": {
+        "label": "Colectores",
+        "title": "Recolectores",
+        "text": "Tareas programadas que reúnen datos públicos para las herramientas: noticias, clasificaciones de liga, licitaciones públicas y datos de mercado."
       },
-      "rules": {
-        "label": "Lecciones",
-        "title": "Los errores se vuelven reglas",
-        "text": "Cada error se anota como una regla, para que los agentes lo eviten la próxima vez. Luego el ciclo empieza de nuevo."
+      "gateway": {
+        "label": "Pasarela de IA",
+        "title": "Pasarela y cola de IA",
+        "text": "El único servicio accesible desde internet. Las apps envían aquí sus peticiones de IA, que esperan en una sola cola hasta que el PC con GPU está encendido."
+      },
+      "pc": {
+        "label": "PC con GPU",
+        "title": "PC de escritorio con GPU",
+        "text": "Ejecuta los modelos de IA locales. El ordenador headless lo despierta con Wake-on-LAN cuando esperan suficientes tareas, cuando una tarea lleva un día esperando o cuando alguien toca un botón de IA. Nunca se despierta solo de noche."
+      },
+      "tailnet": {
+        "label": "Red privada",
+        "title": "Red privada Tailscale",
+        "text": "Une el ordenador headless, el PC con GPU y mi móvil en una sola red privada. Las herramientas privadas solo son accesibles dentro de ella."
+      }
+    },
+    "howTitle": "Cómo funciona",
+    "steps": {
+      "describe": {
+        "title": "Describir",
+        "text": "Escribo la tarea: qué construir, la especificación que sigue y las reglas que debe cumplir (diseño, privacidad, solo planes gratuitos)."
+      },
+      "build": {
+        "title": "Construir",
+        "text": "El watcher inicia una sesión de Claude Code en el ordenador headless. El agente escribe el código y los tests."
+      },
+      "check": {
+        "title": "Comprobar",
+        "text": "Antes de publicar nada pasan los tests, un build de producción y pruebas en el navegador. Reviso el resultado y corrijo el rumbo con la siguiente tarea."
+      },
+      "release": {
+        "title": "Publicar y mantener",
+        "text": "El agente fusiona en main y Vercel publica. Después la monitorización vigila cada sitio y servicio, y el Hub muestra el estado de un vistazo."
       }
     },
     "sitesTitle": "En línea y gratis.",
@@ -476,34 +502,7 @@
   "build": {
     "title": "Cómo construyo con IA.",
     "lead": "Diseño, especifico y reviso las apps; el código lo escriben agentes de programación con IA. Cada cambio pasa pruebas automáticas antes de publicarse, y la responsabilidad de lo que sale sigue siendo mía.",
-    "label": "De la idea a la app en vivo en seis pasos",
-    "more": "Ver la arquitectura completa",
-    "steps": {
-      "idea": {
-        "name": "Idea",
-        "text": "Qué construir, con palabras sencillas."
-      },
-      "plan": {
-        "name": "Plan",
-        "text": "Una especificación en pasos pequeños."
-      },
-      "agent": {
-        "name": "Agente de IA",
-        "text": "Escribe el código y las pruebas."
-      },
-      "tests": {
-        "name": "Pruebas automáticas",
-        "text": "Cada cambio se comprueba."
-      },
-      "live": {
-        "name": "App en vivo",
-        "text": "Publicada en alojamiento gratuito."
-      },
-      "monitoring": {
-        "name": "Monitorización",
-        "text": "Un aviso si algo falla."
-      }
-    }
+    "more": "Ver la arquitectura completa"
   },
   "work": {
     "title": "Trabajo destacado.",

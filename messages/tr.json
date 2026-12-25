@@ -392,7 +392,7 @@
     "metaTitle": "Yapay zekâyla yapılan projeler",
     "eyebrow": "Vibe coding",
     "title": "Yapay zekâyla yapılan <accent>projeler.</accent>",
-    "lead": "Tasarımı, şartnamesi, incelemesi ve işletmesi bana ait. Kodu yapay zekâ kodlama ajanları (Claude Code) yazıyor.",
+    "lead": "Tasarımı, tanımı, incelemesi ve işletimi bana ait. Kodu, kendi ekransız bilgisayarımda çalışan yapay zekâ kodlama ajanları (Claude Code) yazıyor.",
     "honest": "Bu kodu elle yazmıyorum. Benim payım ürün ve onu çevreleyen süreç: neyin yapılacağına karar vermek, şartnameleri ve kuralları yazmak, ajanların teslim ettiklerini incelemek, siteleri ve yayınları yürütmek.",
     "numbers": {
       "sites": "yayındaki herkese açık site",
@@ -402,72 +402,98 @@
     "countedOn": "{date} tarihinde sayıldı; listedeki her site o gün yanıt verdi.",
     "archEyebrow": "Mimari",
     "archTitle": "Her şey nasıl bağlı.",
-    "archLead": "Bir fikirden canlı bir uygulamaya ve geri. Adım adım ilerleyin ya da bir kutuya dokunun.",
+    "archLead": "Telefonumdaki bir görevden canlı bir siteye. Adımları tek tek izleyin ya da bir kutuya dokunun.",
     "prevStep": "Önceki adım",
     "nextStep": "Sonraki adım",
     "diagramLabel": "Mimari şeması. Ne yaptığını okumak için bir kutu seç.",
     "open": "{name} sitesini aç",
     "stack": "Kullanılanlar",
+    "edges": {
+      "task": "görev",
+      "pickUp": "alır",
+      "deploy": "yayınlar",
+      "aiJobs": "YZ işleri",
+      "wakes": "uyandırır"
+    },
     "nodes": {
-      "idea": {
-        "label": "Fikir",
-        "title": "Fikir",
-        "text": "Her şey yapılacak ya da düzeltilecek bir şeyle başlar; uyulması gereken kurallarla birlikte sade bir dille yazılır."
+      "phone": {
+        "label": "Telefonum",
+        "title": "Telefonum",
+        "text": "Telefondaki bir sohbette bir görevi anlatırım: neyin yapılacağını ya da düzeltileceğini ve uyulacak kuralları. Görev kısa bir Markdown dosyası olarak kaydedilir. Sonuçlar, bağlantılar ve durum telefona geri gelir."
       },
-      "spec": {
-        "label": "Şartname",
-        "title": "Şartname",
-        "text": "Fikir yazılı bir şartnameye dönüşür: kimin için, hangi ekranlar, hangi veriler ve ne zaman bitmiş sayılır."
+      "inbox": {
+        "label": "Görev kutusu",
+        "title": "Görev kutusu",
+        "text": "Görev dosyalarından oluşan özel bir kuyruk. Kuyruk görevi görür: görevler, ekransız bilgisayar onları alana kadar burada bekler ve her sonuç buraya geri yazılır."
       },
-      "plan": {
-        "label": "Plan",
-        "title": "Plan",
-        "text": "İş, tek tek yapılıp kontrol edilebilen küçük adımlara bölünür."
+      "server": {
+        "label": "Ekransız bilgisayar",
+        "title": "Ekransız bilgisayar",
+        "text": "Gece gündüz çalışan, Ubuntu yüklü küçük bir mini bilgisayar. Watcher’ı, kodlama ajanlarını, özel araçları ve izlemeyi çalıştırır."
       },
-      "agent": {
-        "label": "Yapay zekâ ajanı",
-        "title": "Yapay zekâ kodlama ajanı",
-        "text": "Bir yapay zekâ kodlama ajanı, şartnameye ve sabit kurallara uyarak her adımın kodunu ve testlerini yazar."
+      "watcher": {
+        "label": "Watcher",
+        "title": "Watcher",
+        "text": "Kutuyu kontrol eden, görevleri birer birer başlatan ve yeniden denemeleri, sonuçları ve kullanım sınırlarını takip eden küçük bir program."
       },
-      "tests": {
-        "label": "Otomatik testler",
-        "title": "Otomatik testler",
-        "text": "Her değişiklikte birim, tarayıcı ve erişilebilirlik testleri çalışır. Başarısız bir test işi durdurur."
+      "claude": {
+        "label": "Kodlama ajanı",
+        "title": "Claude Code oturumları",
+        "text": "Her görev kendi Claude Code oturumunda çalışır. Ajan şartnameyi okur, kodu ve testleri yazar, kontrolleri çalıştırır ve işi yayınlar."
       },
-      "review": {
-        "label": "İnceleme",
-        "title": "İnceleme",
-        "text": "Ajanın teslim ettiğini kontrol ederim: çalışıyor mu, iyi okunuyor mu, tasarıma uyuyor mu?"
+      "apps": {
+        "label": "Canlı uygulamalar",
+        "title": "Canlı uygulamalar (Vercel + Supabase)",
+        "text": "Vercel her siteyi ücretsiz planda main dalından derler. Veriler ve oturum açma bilgileri AB’de barındırılan Supabase’te durur."
       },
-      "build": {
-        "label": "Derleme",
-        "title": "Üretim derlemesi",
-        "text": "Bir üretim derlemesi oluşturulur ve yayına almadan önce bir kez daha kontrol edilir."
-      },
-      "deploy": {
-        "label": "Yayına alma",
-        "title": "Yayına alma",
-        "text": "Onaylanan iş, ücretsiz barındırma planlarında otomatik olarak yayına girer."
-      },
-      "live": {
-        "label": "Canlı uygulama",
-        "title": "Canlı uygulama",
-        "text": "Herkesin açabildiği herkese açık site. Veriler ve girişler AB’de saklanır."
+      "hub": {
+        "label": "Hub",
+        "title": "Hub",
+        "text": "Her site ve araç için bağlantı ve canlı durum kontrolü içeren tek bir özel başlangıç sayfası."
       },
       "monitoring": {
         "label": "İzleme",
-        "title": "İzleme",
-        "text": "Otomatik kontroller her sitenin açık ve çalışır olduğunu denetler; bir sorun olduğunda uyarı verir."
+        "title": "İzleme (Grafana, Prometheus, Loki)",
+        "text": "Sunucular, siteler, görev çalıştırmaları ve yapay zekâ kuyruğu için panolar; bir şey bozulduğunda uyarılar."
       },
-      "feedback": {
-        "label": "Geri bildirim",
-        "title": "Geri bildirim",
-        "text": "Benim fark ettiklerim ve ziyaretçilerin bildirdikleri bir sonraki fikir ya da düzeltme olur."
+      "collectors": {
+        "label": "Toplayıcılar",
+        "title": "Toplayıcılar",
+        "text": "Araçlar için herkese açık verileri toplayan zamanlanmış işler: haber akışları, lig tabloları, kamu ihaleleri ve piyasa verileri."
       },
-      "rules": {
-        "label": "Dersler",
-        "title": "Hatalar kurala dönüşür",
-        "text": "Her hata bir kural olarak yazılır, böylece ajanlar bir dahaki sefere ondan kaçınır. Sonra döngü yeniden başlar."
+      "gateway": {
+        "label": "YZ ağ geçidi",
+        "title": "Yapay zekâ ağ geçidi ve kuyruğu",
+        "text": "İnternetten erişilebilen tek servis. Uygulamalar yapay zekâ isteklerini buraya gönderir; istekler GPU’lu bilgisayar açılana kadar tek bir kuyrukta bekler."
+      },
+      "pc": {
+        "label": "GPU’lu bilgisayar",
+        "title": "GPU’lu masaüstü bilgisayar",
+        "text": "Yerel yapay zekâ modellerini çalıştırır. Ekransız bilgisayar, yeterince iş beklediğinde, bir iş bir gün beklediğinde ya da biri bir yapay zekâ düğmesine dokunduğunda onu Wake-on-LAN ile uyandırır. Gece hiçbir zaman kendiliğinden uyandırılmaz."
+      },
+      "tailnet": {
+        "label": "Özel ağ",
+        "title": "Tailscale özel ağı",
+        "text": "Ekransız bilgisayarı, GPU’lu bilgisayarı ve telefonumu tek bir özel ağda birleştirir. Özel araçlara yalnızca bu ağın içinden erişilebilir."
+      }
+    },
+    "howTitle": "Nasıl çalışır",
+    "steps": {
+      "describe": {
+        "title": "Anlat",
+        "text": "Görevi yazarım: neyin yapılacağını, izlenecek şartnameyi ve uyulacak kuralları (tasarım, gizlilik, yalnızca ücretsiz planlar)."
+      },
+      "build": {
+        "title": "Yap",
+        "text": "Watcher ekransız bilgisayarda bir Claude Code oturumu başlatır. Ajan kodu ve testleri yazar."
+      },
+      "check": {
+        "title": "Kontrol et",
+        "text": "Hiçbir şey yayına çıkmadan önce testler, üretim derlemesi ve tarayıcı kontrolleri çalışır. Sonucu inceler, bir sonraki görevle rotayı düzeltirim."
+      },
+      "release": {
+        "title": "Yayınla ve işlet",
+        "text": "Ajan main dalına birleştirir ve Vercel yayınlar. Ardından izleme her siteyi ve servisi gözetir, Hub da durumu tek bakışta gösterir."
       }
     },
     "sitesTitle": "Yayında ve ücretsiz.",
@@ -476,34 +502,7 @@
   "build": {
     "title": "Yapay zekâ ile nasıl üretiyorum.",
     "lead": "Uygulamaları ben tasarlıyor, tanımlıyor ve inceliyorum; kodu yapay zekâ kodlama ajanları yazıyor. Her değişiklik yayına girmeden önce otomatik testlerden geçiyor ve yayınlanandan ben sorumluyum.",
-    "label": "Fikirden canlı uygulamaya altı adımda",
-    "more": "Tüm mimariyi görün",
-    "steps": {
-      "idea": {
-        "name": "Fikir",
-        "text": "Ne yapılacağı, sade bir dille."
-      },
-      "plan": {
-        "name": "Plan",
-        "text": "Küçük adımlarla yazılı bir şartname."
-      },
-      "agent": {
-        "name": "Yapay zekâ ajanı",
-        "text": "Kodu ve testleri yazar."
-      },
-      "tests": {
-        "name": "Otomatik testler",
-        "text": "Her değişiklik kontrol edilir."
-      },
-      "live": {
-        "name": "Canlı uygulama",
-        "text": "Ücretsiz barındırmada yayında."
-      },
-      "monitoring": {
-        "name": "İzleme",
-        "text": "Bir sorun olursa uyarı."
-      }
-    }
+    "more": "Tüm mimariyi görün"
   },
   "work": {
     "title": "Seçilmiş işler.",
