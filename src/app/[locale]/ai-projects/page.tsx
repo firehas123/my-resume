@@ -10,8 +10,8 @@ import { alternates, clipDescription } from "@/lib/seo";
 import styles from "./page.module.css";
 
 // "AI-built projects" (vibe coding): a few numbers that can be checked, every
-// public site anyone can open (private tools are not listed), and how the
-// system that builds them is wired (interactive diagram).
+// public site anyone can open, and the general process that builds them
+// (interactive 12-step diagram; no machines, networks or tool names).
 // All data: src/data/ai-projects.json. Texts: messages -> aiProjects.
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/ai-projects">): Promise<Metadata> {
@@ -79,7 +79,7 @@ export default async function AiProjectsPage() {
       </section>
 
       {/* The architecture: step through it or tap a box to read what it does. */}
-      <section className={styles.arch} aria-labelledby="arch-title">
+      <section id="architecture" className={styles.arch} aria-labelledby="arch-title">
         <div className={`container ${styles.block}`}>
           <div className={styles.head}>
             <p className="eyebrow">{t("archEyebrow")}</p>

@@ -134,9 +134,9 @@
 
   "companies": [
     { "name": "Zertificon", "logo": "zertificon", "letterRatio": 0.395 },
-    { "name": "Careem", "logo": "careem", "letterRatio": 0.745 },
-    { "name": "i2c Inc", "logo": "i2c", "letterRatio": 0.7, "showName": true },
-    { "name": "InfoTech", "logo": "infotech-on-light", "letterRatio": 0.97 }
+    { "name": "Careem", "logo": "careem", "logoDark": "careem-on-dark", "letterRatio": 0.745 },
+    { "name": "i2c Inc", "logo": "i2c", "logoDark": null, "letterRatio": 0.7, "showName": true },
+    { "name": "InfoTech", "logo": "infotech-on-light", "logoDark": "infotech-on-dark", "letterRatio": 0.97 }
   ],
 
   "experience": [

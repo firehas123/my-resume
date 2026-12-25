@@ -112,8 +112,20 @@
   color: var(--text-2);
 }
 
+/* The impact lines: a short list under the role. */
+.impact {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+  max-width: 46rem;
+  padding-inline-start: 20px;
+  color: var(--text-2);
+}
+
 /* Stack terms in the summary and bullets: bold, in the text colour. */
 .summary strong,
+.impact strong,
 .highlights strong {
   font-weight: 700;
   color: var(--text);

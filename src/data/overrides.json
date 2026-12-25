@@ -10,6 +10,7 @@
     "hide": false
   },
   "air-traffic-control": {
+    "featured": true,
     "title": "Air Traffic Control",
     "summary": {
       "en": "An original top-down 2D game (working title): draw flight paths to land aircraft safely. Built with Unity and C# for iPad, iPhone and Android. In development: running on iPad, Android testing comes later.",
@@ -82,6 +83,7 @@
     }
   },
   "Fintech-Lending-Application": {
+    "featured": true,
     "summary": {
       "en": "A loan application platform: an Express and MongoDB API for loan applications and offers, and a React (Vite) front end with an admin area.",
       "de": "Eine Plattform für Kreditanträge: eine API mit Express und MongoDB für Anträge und Angebote sowie ein Frontend mit React (Vite) und Adminbereich.",
@@ -247,6 +249,7 @@
     }
   },
   "JAVA-EDITOR-RUN": {
+    "featured": true,
     "summary": {
       "en": "Java Editor Runner, a development environment for writing, editing and running Java code.",
       "de": "Java Editor Runner, eine Entwicklungsumgebung zum Schreiben, Bearbeiten und Ausführen von Java-Code.",

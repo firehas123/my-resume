@@ -5,7 +5,7 @@
     "tasksSince": "2026-10-30",
     "tasks": 349,
     "tests": 212,
-    "_source": "tasks: files in ~/mhc-inbox/done (first task 30 Oct 2026). tests: files named *.test.* / *.spec.* / test_*.py tracked in git in the public sites' repositories (mhc-suite: the 8 public apps and packages/). Public sites: every entry in 'sites' answered HTTP 200 on countedOn."
+    "_source": "tasks: finished task logs (first task 30 Oct 2026). tests: files named *.test.* / *.spec.* / test_*.py tracked in git in the public sites' repositories (mhc-suite: the 8 public apps and packages/). Public sites: every entry in 'sites' answered HTTP 200 on countedOn."
   },
   "sites": [
     {

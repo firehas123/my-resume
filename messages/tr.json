@@ -11,12 +11,13 @@
     "inEnglish": "İngilizce"
   },
   "nav": {
-    "about": "Hakkımda",
     "experience": "Deneyim",
-    "projects": "Projeler",
+    "work": "İşler",
+    "aiProjects": "Yapay zekâyla",
     "skills": "Yetkinlikler",
+    "about": "Hakkımda",
     "contact": "İletişim",
-    "aiProjects": "Yapay zekâyla"
+    "projects": "Projeler"
   },
   "theme": {
     "toLight": "Açık temaya geç",
@@ -65,8 +66,8 @@
     "stack": "Teknolojiler"
   },
   "projects": {
-    "title": "Geliştirdiklerim.",
-    "filterLabel": "Projeleri dile göre filtrele",
+    "title": "Tüm projeler.",
+    "filterLabel": "Projeleri türe göre filtrele",
     "count": "{count, plural, other {# {group} projesi}}",
     "showFewer": "Daha az göster",
     "showAll": "{count} {group} projesinin tümünü göster",
@@ -118,7 +119,12 @@
       "gameArt": "Depodan oyun görseli",
       "flowAlt": "Çizim: {title}, verileri {source} kaynağından {target} sayfasına taşır",
       "illustration": "Çizim"
-    }
+    },
+    "lead": "Türe göre filtreleyin. Yapay zekâ ile yapılan uygulamaların ayrı bir sayfası var.",
+    "all": "Tümü",
+    "aiPage": "Yapay zekâ ile yapılan uygulamalar",
+    "countAll": "{count, plural, other {# proje}}",
+    "showAllAny": "{count} projenin tümünü göster"
   },
   "project": {
     "allProjects": "Tüm projeler",
@@ -339,14 +345,6 @@
     "fullScreen": "Tam sayfa aç",
     "imageAlt": "{url} için QR kodu"
   },
-  "liveWork": {
-    "eyebrow": "Yapay zekâyla yapılan projeler",
-    "title": "Bugün yayında.",
-    "lead": "Okurken MHC Labs çatısı altında tasarladığım, tanımladığım, incelediğim ve kendim işlettiğim siteler. Kodu, kendi ev sunucumda çalışan yapay zekâ kodlama ajanları (Claude Code) yazıyor. Ücretsiz deneyebilirsin.",
-    "open": "{name} sitesini aç",
-    "stack": "Kullanılanlar",
-    "all": "{count} sitenin hepsi ve nasıl yapıldıkları"
-  },
   "diagram": {
     "flow": "{name} nasıl yapıldı: {flow}",
     "roles": {
@@ -394,8 +392,8 @@
     "metaTitle": "Yapay zekâyla yapılan projeler",
     "eyebrow": "Vibe coding",
     "title": "Yapay zekâyla yapılan <accent>projeler.</accent>",
-    "lead": "Tasarımı, tanımı, incelemesi ve işletimi bana ait. Kodu, kendi ev sunucumda çalışan yapay zekâ kodlama ajanları (Claude Code) yazıyor.",
-    "honest": "Bu kodu elle yazmıyorum. Benim payım ürün ve onu çevreleyen sistem: neyin yapılacağına karar vermek, şartnameleri ve kuralları yazmak, ajanların teslim ettiklerini incelemek ve siteleri, sunucuları ve yayınları işletmek.",
+    "lead": "Tasarımı, şartnamesi, incelemesi ve işletmesi bana ait. Kodu yapay zekâ kodlama ajanları (Claude Code) yazıyor.",
+    "honest": "Bu kodu elle yazmıyorum. Benim payım ürün ve onu çevreleyen süreç: neyin yapılacağına karar vermek, şartnameleri ve kuralları yazmak, ajanların teslim ettiklerini incelemek, siteleri ve yayınları yürütmek.",
     "numbers": {
       "sites": "yayındaki herkese açık site",
       "tasks": "{date} tarihinden beri ajanların yürüttüğü görev",
@@ -404,82 +402,114 @@
     "countedOn": "{date} tarihinde sayıldı; listedeki her site o gün yanıt verdi.",
     "archEyebrow": "Mimari",
     "archTitle": "Her şey nasıl bağlı.",
-    "archLead": "Telefonumdaki bir görevden canlı bir siteye. Adımları tek tek izleyin ya da bir kutuya dokunun.",
+    "archLead": "Bir fikirden canlı bir uygulamaya ve geri. Adım adım ilerleyin ya da bir kutuya dokunun.",
     "prevStep": "Önceki adım",
     "nextStep": "Sonraki adım",
     "diagramLabel": "Mimari şeması. Ne yaptığını okumak için bir kutu seç.",
     "open": "{name} sitesini aç",
     "stack": "Kullanılanlar",
-    "edges": {
-      "task": "görev",
-      "pickUp": "alır",
-      "deploy": "yayınlar",
-      "aiJobs": "YZ işleri",
-      "wakes": "uyandırır"
-    },
     "nodes": {
-      "phone": {
-        "label": "Telefonum",
-        "title": "Telefonum",
-        "text": "Telefondaki bir sohbette bir görevi anlatırım: neyin yapılacağını ya da düzeltileceğini ve uyulacak kuralları. Sonuçlar, bağlantılar ve durum telefona geri gelir."
+      "idea": {
+        "label": "Fikir",
+        "title": "Fikir",
+        "text": "Her şey yapılacak ya da düzeltilecek bir şeyle başlar; uyulması gereken kurallarla birlikte sade bir dille yazılır."
       },
-      "inbox": {
-        "label": "Görev kutusu",
-        "title": "Görev kutusu",
-        "text": "Görev dosyalarından oluşan özel bir kuyruk. Görevler, ev sunucusu onları alana kadar burada bekler ve her sonuç buraya geri yazılır."
+      "spec": {
+        "label": "Şartname",
+        "title": "Şartname",
+        "text": "Fikir yazılı bir şartnameye dönüşür: kimin için, hangi ekranlar, hangi veriler ve ne zaman bitmiş sayılır."
       },
-      "server": {
-        "label": "Ev sunucusu",
-        "title": "Ev sunucusu",
-        "text": "Gece gündüz çalışan küçük bir mini bilgisayar. Watcher’ı, kodlama ajanlarını, özel araçları ve izlemeyi çalıştırır."
+      "plan": {
+        "label": "Plan",
+        "title": "Plan",
+        "text": "İş, tek tek yapılıp kontrol edilebilen küçük adımlara bölünür."
       },
-      "watcher": {
-        "label": "Watcher",
-        "title": "Watcher",
-        "text": "Kutuyu kontrol eden, görevleri birer birer başlatan ve yeniden denemeleri, sonuçları ve kullanım sınırlarını takip eden küçük bir program."
+      "agent": {
+        "label": "Yapay zekâ ajanı",
+        "title": "Yapay zekâ kodlama ajanı",
+        "text": "Bir yapay zekâ kodlama ajanı, şartnameye ve sabit kurallara uyarak her adımın kodunu ve testlerini yazar."
       },
-      "claude": {
-        "label": "Kodlama ajanı",
-        "title": "Kodlama ajanı",
-        "text": "Her görev, bir yapay zekâ kodlama ajanının kendi oturumunda çalışır. Ajan şartnameyi okur, kodu ve testleri yazar, kontrolleri çalıştırır ve işi yayınlar."
+      "tests": {
+        "label": "Otomatik testler",
+        "title": "Otomatik testler",
+        "text": "Her değişiklikte birim, tarayıcı ve erişilebilirlik testleri çalışır. Başarısız bir test işi durdurur."
       },
-      "apps": {
-        "label": "Canlı uygulamalar",
-        "title": "Canlı uygulamalar",
-        "text": "Yayınlanan iş, ücretsiz barındırma planlarında otomatik olarak yayına girer. Veriler ve girişler AB’de saklanır."
+      "review": {
+        "label": "İnceleme",
+        "title": "İnceleme",
+        "text": "Ajanın teslim ettiğini kontrol ederim: çalışıyor mu, iyi okunuyor mu, tasarıma uyuyor mu?"
       },
-      "hub": {
-        "label": "Hub",
-        "title": "Hub",
-        "text": "Her site ve araç için bağlantı ve canlı durum kontrolü içeren tek bir özel başlangıç sayfası."
+      "build": {
+        "label": "Derleme",
+        "title": "Üretim derlemesi",
+        "text": "Bir üretim derlemesi oluşturulur ve yayına almadan önce bir kez daha kontrol edilir."
+      },
+      "deploy": {
+        "label": "Yayına alma",
+        "title": "Yayına alma",
+        "text": "Onaylanan iş, ücretsiz barındırma planlarında otomatik olarak yayına girer."
+      },
+      "live": {
+        "label": "Canlı uygulama",
+        "title": "Canlı uygulama",
+        "text": "Herkesin açabildiği herkese açık site. Veriler ve girişler AB’de saklanır."
       },
       "monitoring": {
         "label": "İzleme",
         "title": "İzleme",
-        "text": "Sunucular, siteler, görev çalıştırmaları ve yapay zekâ kuyruğu için panolar; bir şey bozulduğunda uyarılar."
+        "text": "Otomatik kontroller her sitenin açık ve çalışır olduğunu denetler; bir sorun olduğunda uyarı verir."
       },
-      "collectors": {
-        "label": "Toplayıcılar",
-        "title": "Toplayıcılar",
-        "text": "Özel araçlar için herkese açık verileri toplayan zamanlanmış işler."
+      "feedback": {
+        "label": "Geri bildirim",
+        "title": "Geri bildirim",
+        "text": "Benim fark ettiklerim ve ziyaretçilerin bildirdikleri bir sonraki fikir ya da düzeltme olur."
       },
-      "gateway": {
-        "label": "YZ ağ geçidi",
-        "title": "Yapay zekâ ağ geçidi ve kuyruğu",
-        "text": "Uygulamalar yapay zekâ isteklerini buraya gönderir. İstekler, GPU’lu bilgisayar açılana kadar tek bir kuyrukta bekler."
-      },
-      "pc": {
-        "label": "GPU’lu bilgisayar",
-        "title": "GPU’lu masaüstü bilgisayar",
-        "text": "Yerel yapay zekâ modellerini çalıştırır. Ev sunucusu onu yeterince iş beklediğinde, bir iş bir gün beklediğinde ya da biri bir yapay zekâ düğmesine dokunduğunda açar. Geceleri asla otomatik açılmaz."
-      },
-      "tailnet": {
-        "label": "Özel ağ",
-        "title": "Özel ağ",
-        "text": "Ev sunucusunu, GPU’lu bilgisayarı ve telefonumu tek bir özel ağda birleştirir. Özel araçlara yalnızca bu ağın içinden erişilebilir."
+      "rules": {
+        "label": "Dersler",
+        "title": "Hatalar kurala dönüşür",
+        "text": "Her hata bir kural olarak yazılır, böylece ajanlar bir dahaki sefere ondan kaçınır. Sonra döngü yeniden başlar."
       }
     },
     "sitesTitle": "Yayında ve ücretsiz.",
     "sitesLead": "Her kart yayındaki siteyi açar."
+  },
+  "build": {
+    "title": "Yapay zekâ ile nasıl üretiyorum.",
+    "lead": "Uygulamaları ben tasarlıyor, tanımlıyor ve inceliyorum; kodu yapay zekâ kodlama ajanları yazıyor. Her değişiklik yayına girmeden önce otomatik testlerden geçiyor ve yayınlanandan ben sorumluyum.",
+    "label": "Fikirden canlı uygulamaya altı adımda",
+    "more": "Tüm mimariyi görün",
+    "steps": {
+      "idea": {
+        "name": "Fikir",
+        "text": "Ne yapılacağı, sade bir dille."
+      },
+      "plan": {
+        "name": "Plan",
+        "text": "Küçük adımlarla yazılı bir şartname."
+      },
+      "agent": {
+        "name": "Yapay zekâ ajanı",
+        "text": "Kodu ve testleri yazar."
+      },
+      "tests": {
+        "name": "Otomatik testler",
+        "text": "Her değişiklik kontrol edilir."
+      },
+      "live": {
+        "name": "Canlı uygulama",
+        "text": "Ücretsiz barındırmada yayında."
+      },
+      "monitoring": {
+        "name": "İzleme",
+        "text": "Bir sorun olursa uyarı."
+      }
+    }
+  },
+  "work": {
+    "title": "Seçilmiş işler.",
+    "lead": "Yapay zekâ kodlama ajanlarıyla yapılmış üç canlı uygulama ve elle kodladığım üç proje.",
+    "aiBuilt": "Yapay zekâ ile",
+    "handBuilt": "Elle yazıldı",
+    "seeAll": "Tüm projeleri görün"
   }
 }
