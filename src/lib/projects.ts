@@ -17,6 +17,9 @@ import { marked } from "marked";
 import synced from "@/data/projects.json";
 import overridesFile from "@/data/overrides.json";
 import groupRules from "@/data/language-groups.json";
+// Real captures per repo, written by `npm run capture` (scripts/capture.mjs).
+import mediaFile from "@/data/project-media.json";
+import { withBase, type ProjectMedia } from "@/lib/projectMedia";
 import { diagramFor, type Diagram } from "@/lib/diagrams";
 import { CATALOG_CODES, DEFAULT_LOCALE, type Locale } from "@/i18n/config";
 import { isLocalized } from "../../scripts/lib/i18n.mjs";
@@ -58,7 +61,13 @@ type Override = {
   studio?: string; // shown as "by <studio>", e.g. "MHC Studio"
   platforms?: PlatformId[]; // shown as platform marks
   stores?: Partial<Record<StoreId, string | null>>; // store page URLs; null = none yet
+  type?: ProjectType; // the card's type chip
+  built?: Text; // one line "what I built / learned"
 };
+
+/** The card types (shown as a chip on each card, translated in messages "projects.types"). */
+export const PROJECT_TYPES = ["web", "desktop", "android", "console", "game", "data", "automation", "guide"] as const;
+export type ProjectType = (typeof PROJECT_TYPES)[number];
 
 type PlatformId = keyof typeof PLATFORMS;
 
@@ -89,6 +98,10 @@ export type Project = {
   studio: string | null; // "MHC Studio" -> shown as "by MHC Studio"
   platforms: Platform[]; // e.g. Android and iOS, with their marks
   stores: { id: StoreId; url: string }[]; // only stores that have a URL
+  type: ProjectType | null;
+  built: string; // "what I built / learned" line; may be ""
+  builtInEnglish: boolean;
+  media: ProjectMedia | null; // real captures from public/projects/<repo>/
 };
 
 const ROOT = process.cwd();
@@ -118,6 +131,14 @@ function findImage(name: string): string | null {
   return null;
 }
 
+const mediaByRepo = mediaFile as unknown as Record<string, ProjectMedia>;
+
+/** The captured media of a repo, with file names turned into site paths. */
+function findMedia(name: string): ProjectMedia | null {
+  const entry = mediaByRepo[name];
+  return entry && typeof entry === "object" ? withBase(entry, `/projects/${name}/`) : null;
+}
+
 function topLanguages(languages: LanguageShare[]): LanguageShare[] {
   const shown = languages.filter((l) => l.share >= MIN_LANGUAGE_SHARE).slice(0, MAX_LANGUAGES);
   // A repo made only of tiny shares still shows its largest language.
@@ -145,6 +166,7 @@ function pick(text: Text | undefined, fallback: string, locale: Locale): { text:
 function toProject(repo: SyncedRepo, locale: Locale): Project {
   const o = overrides[repo.name] ?? {};
   const summary = pick(o.summary, repo.description || repo.readmeSummary, locale);
+  const built = pick(o.built, "", locale);
   return {
     name: repo.name,
     slug: repo.name.toLowerCase(),
@@ -168,6 +190,10 @@ function toProject(repo: SyncedRepo, locale: Locale): Project {
     studio: o.studio?.trim() || null,
     platforms: (o.platforms ?? []).map((id) => ({ id, label: PLATFORMS[id].label, icon: skillIcon(PLATFORMS[id].logo) })),
     stores: (Object.keys(STORES) as StoreId[]).flatMap((id) => (o.stores?.[id] ? [{ id, url: o.stores[id] }] : [])),
+    type: o.type ?? null,
+    built: built.text,
+    builtInEnglish: built.text !== "" && built.lang !== locale,
+    media: findMedia(repo.name),
   };
 }
 

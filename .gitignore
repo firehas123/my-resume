@@ -55,3 +55,6 @@ tasks.txt
 
 # Built by `npm run cv` before every build and dev start (one CV per language).
 public/files/cv-*.pdf
+
+# Working copies of the repos used by `npm run capture`
+/.capture/

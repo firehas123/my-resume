@@ -47,7 +47,7 @@ const SITE_URL = (
   (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://my-resume-pied-tau.vercel.app")
 ).replace(/\/$/, "");
 
-const COLOR = { text: "#0a0a0c", muted: "#55555c", accent: "#0b7a54", line: "#dcdce0" };
+const COLOR = { text: "#0a0a0c", muted: "#55555c", accent: "#076646", line: "#dcdce0" };
 
 for (const weight of [400, 600, 700, 800]) {
   const file = (part) => join(ROOT, "node_modules", "@fontsource", "manrope", "files", `manrope-${part}-${weight}-normal.woff`);

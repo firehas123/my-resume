@@ -86,6 +86,38 @@
     "platforms": "Platforms",
     "groups": {
       "Other": "Overig"
+    },
+    "types": {
+      "web": "Webapp",
+      "desktop": "Desktopapp",
+      "android": "Android-app",
+      "console": "Console",
+      "game": "Game",
+      "data": "Data en onderzoek",
+      "automation": "Automatisering",
+      "guide": "Handleiding"
+    },
+    "builtLabel": "Gebouwd:",
+    "projectPage": "Naar de projectpagina",
+    "howBuilt": "Zo is het gebouwd",
+    "media": {
+      "browserAlt": "Screenshot van {title} in een browser",
+      "windowAlt": "Screenshot van {title}: {windows}",
+      "terminalAlt": "Terminalopname van een korte sessie met {title}",
+      "layoutAlt": "Voorbeeld van de echte schermindeling van {title}",
+      "layoutPreview": "Voorbeeld van de indeling",
+      "pagesAlt": "Pagina’s van {title}",
+      "figureAlt": "Resultaatfiguur van {title}, {value}",
+      "figureLabel": "Resultaat",
+      "sliderAlt": "Voor- en na-afbeelding van {title}",
+      "sliderLabel": "Vergelijk de originele en de bewerkte afbeelding van {title}",
+      "sliderValue": "{percent}% bewerkte afbeelding",
+      "before": "Origineel",
+      "after": "Bewerkt",
+      "stillsAlt": "Game-art uit de repository {title}",
+      "gameArt": "Game-art uit de repo",
+      "flowAlt": "Illustratie: {title} zet gegevens van {source} in {target}",
+      "illustration": "Illustratie"
     }
   },
   "project": {

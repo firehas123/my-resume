@@ -14,7 +14,7 @@ export type Theme = "dark" | "light";
 export const THEME_STORAGE_KEY = "theme"; // localStorage
 
 /** Browser bar colour per theme: the header's background (--header-bg). */
-export const THEME_COLORS = { dark: "#0a0a0c", light: "#ffffff" } as const;
+export const THEME_COLORS = { dark: "#0a0a0b", light: "#ffffff" } as const;
 export const INTRO_STORAGE_KEY = "intro-seen"; // sessionStorage
 
 // Plain old JavaScript in a string: it runs before any bundling or React.

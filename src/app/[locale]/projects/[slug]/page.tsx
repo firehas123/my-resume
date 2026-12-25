@@ -7,6 +7,7 @@ import { ViewTransition } from "react";
 import { ArrowLeftIcon, ExternalIcon } from "@/components/ui/icons";
 import { PillLink } from "@/components/ui/PillLink";
 import { ProjectTile } from "@/components/ui/ProjectTile";
+import { ProjectMedia } from "@/components/projects/ProjectMedia";
 import { ProjectDiagram } from "@/components/projects/ProjectDiagram";
 import { PlatformMarks } from "@/components/ui/PlatformMarks";
 import { languageInfo } from "@/i18n/config";
@@ -133,9 +134,14 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
             </div>
           </header>
 
-          {/* Screenshot when there is one, else the flow diagram (else the dot tile). */}
+          {/* Real captures when there are some, else a screenshot, else the
+              flow diagram (else the dot tile). */}
           <ViewTransition name={`project-media-${project.slug}`} share="morph" default="none">
-            {project.image || !project.diagram ? (
+            {project.media ? (
+              <div className={styles.media}>
+                <ProjectMedia media={project.media} title={project.title} variant="page" />
+              </div>
+            ) : project.image || !project.diagram ? (
               <div className={styles.media}>
                 {project.image ? (
                   <Image src={project.image} alt={t("screenshotAlt", { title: project.title })} fill sizes="(max-width: 1120px) 100vw, 1072px" className={styles.mediaImage} />
@@ -152,7 +158,7 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
           </ViewTransition>
 
           {/* With a screenshot above, the diagram follows as its own block. */}
-          {project.image && project.diagram && (
+          {(project.media || project.image) && project.diagram && (
             <figure className={styles.diagram}>
               <figcaption className={styles.diagramTitle}>{t("howBuilt")}</figcaption>
               <ProjectDiagram diagram={project.diagram} name={project.title} />

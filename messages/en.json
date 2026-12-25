@@ -94,6 +94,38 @@
     "platforms": "Platforms",
     "groups": {
       "Other": "Other"
+    },
+    "types": {
+      "web": "Web app",
+      "desktop": "Desktop app",
+      "android": "Android app",
+      "console": "Console",
+      "game": "Game",
+      "data": "Data & research",
+      "automation": "Automation",
+      "guide": "Guide"
+    },
+    "builtLabel": "Built:",
+    "projectPage": "Open the project page",
+    "howBuilt": "How it is built",
+    "media": {
+      "browserAlt": "Screenshot of {title} in a browser",
+      "windowAlt": "Screenshot of {title}: {windows}",
+      "terminalAlt": "Terminal recording of a short session with {title}",
+      "layoutAlt": "Preview of the real screen layout of {title}",
+      "layoutPreview": "Layout preview",
+      "pagesAlt": "Pages of {title}",
+      "figureAlt": "Result figure of {title}, {value}",
+      "figureLabel": "Result",
+      "sliderAlt": "Before and after image of {title}",
+      "sliderLabel": "Compare original and processed image of {title}",
+      "sliderValue": "{percent}% processed image",
+      "before": "Original",
+      "after": "Processed",
+      "stillsAlt": "Game art from the {title} repository",
+      "gameArt": "Game art from the repo",
+      "flowAlt": "Illustration: {title} moves data from {source} into {target}",
+      "illustration": "Illustration"
     }
   },
   "project": {

@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Cloned repos and scratch files of `npm run capture` (not part of the site).
+    ".capture/**",
   ]),
 ]);
 

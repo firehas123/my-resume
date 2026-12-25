@@ -1,0 +1,577 @@
+/* Project media frames. The parent sets the size (card: fixed height, page:
+   16:9); everything here fills it, so there is no layout shift while
+   pictures load. Colours are theme variables from globals.css. */
+
+.root {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--media-bg);
+}
+
+/* Centres a frame and gives it some air. */
+.stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 24px;
+}
+
+.isPage .stage {
+  padding: clamp(16px, 4vw, 48px);
+}
+
+.cover {
+  object-fit: cover;
+  object-position: top center;
+}
+
+.contain {
+  object-fit: contain;
+}
+
+/* ------------------------------------------------------------ title bars */
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 22px;
+  flex-shrink: 0;
+  padding: 0 10px;
+  background: var(--frame-bar);
+}
+
+.dots {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--frame-dot);
+}
+
+.address {
+  flex: 1;
+  max-width: 55%;
+  height: 10px;
+  margin-inline: auto;
+  border-radius: var(--radius-pill);
+  background: var(--frame-address);
+}
+
+.screen {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  background: var(--card);
+}
+
+/* ---------------------------------------------------------------- browser */
+
+/* The desktop window fills most of the area; the phone sits over its corner. */
+.browser {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: var(--lift-shadow);
+}
+
+.isCard[data-kind="browser"] .stage,
+.isCard[data-kind="game"] .stage {
+  padding: 18px 20px 0;
+  align-items: flex-start;
+}
+
+/* Room on the side for the phone inset. */
+.isCard[data-kind="browser"] .stage {
+  padding-inline-end: 48px;
+}
+
+.isCard[data-kind="browser"] .browser,
+.isCard[data-kind="game"] .browser {
+  border-radius: 12px 12px 0 0;
+}
+
+.phoneInset {
+  position: absolute;
+  inset-inline-end: 14px;
+  bottom: 14px;
+  width: 18%;
+  max-width: 88px;
+  aspect-ratio: 9 / 19.5;
+  overflow: hidden;
+  border: 4px solid var(--device);
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: var(--float-shadow);
+}
+
+.isPage .phoneInset {
+  max-width: 180px;
+  border-width: 6px;
+  border-radius: 26px;
+  inset-inline-end: 24px;
+  bottom: 24px;
+}
+
+.clip {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-out);
+}
+
+.clipOn {
+  opacity: 1;
+}
+
+/* ---------------------------------------------------------------- windows */
+
+.windows {
+  gap: 16px;
+}
+
+.window {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-width: 100%;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: var(--lift-shadow);
+}
+
+.windows[data-count="2"] .window {
+  height: auto;
+  max-height: 100%;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.windowTitle {
+  overflow: hidden;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--muted);
+}
+
+/* A message travelling from the first chat window to the second. */
+.messageDot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+  opacity: 0;
+}
+
+.messageDot.running {
+  animation: travel 2.4s var(--ease-out) infinite;
+}
+
+@keyframes travel {
+  0% {
+    transform: translateX(-90px);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  85%,
+  100% {
+    transform: translateX(90px);
+    opacity: 0;
+  }
+}
+
+:root[dir="rtl"] .messageDot.running {
+  animation-direction: reverse;
+}
+
+/* --------------------------------------------------------------- terminal */
+
+.terminal {
+  display: flex;
+  flex-direction: column;
+  max-width: 100%;
+  max-height: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--terminal-bg);
+  box-shadow: var(--lift-shadow);
+}
+
+.terminal .bar {
+  background: var(--frame-bar);
+}
+
+.terminalScreen {
+  display: flex;
+  min-height: 0;
+  background: var(--terminal-bg);
+}
+
+.terminalImage {
+  display: block;
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.isCard .terminal {
+  height: 100%;
+}
+
+.isCard .terminalScreen {
+  flex: 1;
+}
+
+/* ------------------------------------------------------------------ phone */
+
+.phone {
+  position: relative;
+  height: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  border: 6px solid var(--device);
+  border-radius: 22px;
+  background: var(--card);
+  box-shadow:
+    0 0 0 1px var(--device-ring),
+    var(--lift-shadow);
+}
+
+.landscape {
+  height: auto;
+  width: min(100%, 360px);
+}
+
+.isPage .landscape {
+  width: min(100%, 760px);
+  border-width: 10px;
+  border-radius: 32px;
+}
+
+/* Small label on a picture: "Layout preview", "Game art from the repo", "Illustration". */
+.badge {
+  position: absolute;
+  top: 12px;
+  inset-inline-start: 12px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* ------------------------------------------------------------------ pages */
+
+.pages {
+  perspective: 900px;
+}
+
+.page {
+  position: absolute;
+  top: 18px;
+  bottom: 0;
+  width: min(78%, 520px);
+  overflow: hidden;
+  border-radius: 10px 10px 0 0;
+  background: var(--card);
+  box-shadow: var(--lift-shadow);
+}
+
+.page[data-depth="1"] {
+  transform: translate(9%, 10px) scale(0.94);
+  opacity: 0.85;
+}
+
+.page[data-depth="2"] {
+  transform: translate(-9%, 18px) scale(0.88);
+  opacity: 0.7;
+}
+
+/* ----------------------------------------------------------------- figure */
+
+.figure {
+  gap: 20px;
+}
+
+.figureImage {
+  position: relative;
+  flex: 1 1 auto;
+  align-self: stretch;
+  min-width: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  /* The figure is a light chart image; a light chip keeps it readable in both themes. */
+  background: var(--logo-chip);
+}
+
+.figureNumber {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 0 0 auto;
+  max-width: 34%;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.figureNumber strong {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--text);
+}
+
+.figureLabel {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ----------------------------------------------------------------- slider */
+
+.sliderFrame {
+  position: relative;
+  height: 100%;
+  aspect-ratio: 1;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: var(--lift-shadow);
+}
+
+/* The processed image is clipped from the handle to the right edge. */
+.sliderAfter {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 0 var(--pos));
+}
+
+.sliderLine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--pos);
+  width: 2px;
+  margin-left: -1px;
+  background: var(--badge-text);
+  box-shadow: 0 0 0 1px var(--badge-bg);
+  pointer-events: none;
+}
+
+.sliderLine::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  border-radius: 50%;
+  background: var(--badge-bg);
+  border: 2px solid var(--badge-text);
+}
+
+.sliderFrame:has(.sliderInput:focus-visible) .sliderLine::after {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.sliderTag {
+  position: absolute;
+  bottom: 8px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  font-size: 12px;
+  pointer-events: none;
+}
+
+.tagBefore {
+  left: 8px;
+}
+
+.tagAfter {
+  right: 8px;
+}
+
+/* The real input covers the whole picture (a large touch target) but is invisible. */
+.sliderInput {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+/* ------------------------------------------------------------------- flow */
+
+.flow {
+  gap: 10px;
+  font-size: 12px;
+}
+
+.flowBox {
+  flex-shrink: 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--card);
+  box-shadow: var(--card-shadow);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.flowScript {
+  color: var(--accent);
+}
+
+.flowArrow {
+  position: relative;
+  flex: 0 1 28px;
+  min-width: 14px;
+  height: 2px;
+  background: var(--btn-outline);
+}
+
+.flowArrow::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  top: -3px;
+  border-left: 6px solid var(--btn-outline);
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+}
+
+.sheet {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 260px;
+  padding: 8px;
+  border-radius: 10px;
+  background: var(--card);
+  box-shadow: var(--card-shadow);
+}
+
+.sheetName {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  color: var(--muted);
+}
+
+.sheetGrid {
+  display: grid;
+  gap: 3px;
+}
+
+.sheetHead {
+  overflow: hidden;
+  padding: 2px 3px;
+  border-radius: 3px;
+  background: var(--accent-soft);
+  color: var(--text);
+  font-size: 9px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.sheetCell {
+  height: 9px;
+  border-radius: 3px;
+  background: var(--media-bg);
+}
+
+/* Rows fill in one after another, then the loop starts again. */
+.running .sheetCell {
+  animation: fill 4.8s var(--ease-out) infinite;
+  animation-delay: calc(var(--row) * 0.5s);
+  opacity: 0;
+}
+
+@keyframes fill {
+  0% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  12%,
+  80% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .flow {
+    gap: 6px;
+    font-size: 11px;
+  }
+
+  .flowBox {
+    padding: 6px 7px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .running .sheetCell,
+  .messageDot.running {
+    animation: none;
+  }
+
+  .running .sheetCell {
+    opacity: 1;
+  }
+
+  .clip {
+    display: none;
+  }
+}
+
+@media print {
+  .clip,
+  .messageDot {
+    display: none;
+  }
+}
