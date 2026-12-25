@@ -11,12 +11,13 @@
     "inEnglish": "En inglés"
   },
   "nav": {
-    "about": "Sobre mí",
     "experience": "Experiencia",
-    "projects": "Proyectos",
+    "work": "Trabajo",
+    "aiProjects": "Hechos con IA",
     "skills": "Habilidades",
+    "about": "Sobre mí",
     "contact": "Contacto",
-    "aiProjects": "Hechos con IA"
+    "projects": "Proyectos"
   },
   "theme": {
     "toLight": "Cambiar al tema claro",
@@ -65,8 +66,8 @@
     "stack": "Tecnologías"
   },
   "projects": {
-    "title": "Lo que he construido.",
-    "filterLabel": "Filtrar proyectos por lenguaje",
+    "title": "Todos los proyectos.",
+    "filterLabel": "Filtrar proyectos por tipo",
     "count": "{count, plural, one {# proyecto de {group}} other {# proyectos de {group}}}",
     "showFewer": "Mostrar menos",
     "showAll": "Mostrar los {count} proyectos de {group}",
@@ -118,7 +119,12 @@
       "gameArt": "Arte del juego del repo",
       "flowAlt": "Ilustración: {title} lleva datos de {source} a {target}",
       "illustration": "Ilustración"
-    }
+    },
+    "lead": "Filtra por tipo. Las apps hechas con IA tienen su propia página.",
+    "all": "Todos",
+    "aiPage": "Apps hechas con IA",
+    "countAll": "{count, plural, one {# proyecto} other {# proyectos}}",
+    "showAllAny": "Mostrar los {count} proyectos"
   },
   "project": {
     "allProjects": "Todos los proyectos",
@@ -339,14 +345,6 @@
     "fullScreen": "Abrir a página completa",
     "imageAlt": "Código QR de {url}"
   },
-  "liveWork": {
-    "eyebrow": "Proyectos hechos con IA",
-    "title": "Funcionando hoy.",
-    "lead": "Sitios que diseñé, especifiqué, revisé y gestiono yo mismo bajo MHC Labs, a la vez que estudio. El código lo escriben agentes de programación con IA (Claude Code) en mi propio servidor doméstico. Gratis para probar.",
-    "open": "Abrir {name}",
-    "stack": "Hecho con",
-    "all": "Los {count} sitios y cómo se construyen"
-  },
   "diagram": {
     "flow": "Cómo está construido {name}: {flow}",
     "roles": {
@@ -394,8 +392,8 @@
     "metaTitle": "Proyectos hechos con IA",
     "eyebrow": "Vibe coding",
     "title": "Proyectos hechos <accent>con IA.</accent>",
-    "lead": "Diseñados, especificados, revisados y gestionados por mí. El código lo escriben agentes de programación con IA (Claude Code) que funcionan en mi propio servidor doméstico.",
-    "honest": "No escribo este código a mano. Mi parte es el producto y el sistema que lo rodea: decidir qué construir, escribir las especificaciones y las reglas, revisar lo que entregan los agentes y mantener en marcha los sitios, los servidores y las publicaciones.",
+    "lead": "Diseñados, especificados, revisados y gestionados por mí. El código lo escriben agentes de programación con IA (Claude Code).",
+    "honest": "No escribo este código a mano. Mi parte es el producto y el proceso que lo rodea: decidir qué construir, escribir las especificaciones y las reglas, revisar lo que entregan los agentes y mantener los sitios y las publicaciones.",
     "numbers": {
       "sites": "sitios públicos en línea",
       "tasks": "tareas hechas por los agentes desde el {date}",
@@ -404,82 +402,114 @@
     "countedOn": "Contado el {date}; todos los sitios de la lista respondieron ese día.",
     "archEyebrow": "Arquitectura",
     "archTitle": "Cómo está conectado.",
-    "archLead": "De una tarea en mi móvil a un sitio en línea. Recorre los pasos o toca una caja.",
+    "archLead": "De una idea a una app en vivo, y vuelta a empezar. Recórrelo paso a paso o toca una caja.",
     "prevStep": "Paso anterior",
     "nextStep": "Paso siguiente",
     "diagramLabel": "Diagrama de arquitectura. Elige una caja para leer qué hace.",
     "open": "Abrir {name}",
     "stack": "Hecho con",
-    "edges": {
-      "task": "tarea",
-      "pickUp": "recoge",
-      "deploy": "publica",
-      "aiJobs": "tareas de IA",
-      "wakes": "despierta"
-    },
     "nodes": {
-      "phone": {
-        "label": "Mi móvil",
-        "title": "Mi móvil",
-        "text": "Describo una tarea en un chat en el móvil: qué construir o arreglar y qué reglas debe seguir. Los resultados, enlaces y el estado vuelven al móvil."
+      "idea": {
+        "label": "Idea",
+        "title": "Idea",
+        "text": "Todo empieza con algo que construir o arreglar, escrito con palabras sencillas junto con las reglas que debe cumplir."
       },
-      "inbox": {
-        "label": "Bandeja de tareas",
-        "title": "Bandeja de tareas",
-        "text": "Una cola privada de archivos de tareas. Las tareas esperan ahí hasta que el servidor de casa las recoge, y cada resultado se escribe de vuelta."
+      "spec": {
+        "label": "Especificación",
+        "title": "Especificación",
+        "text": "La idea se convierte en una especificación escrita: para quién es, las pantallas, los datos y cuándo está terminado."
       },
-      "server": {
-        "label": "Servidor de casa",
-        "title": "Servidor doméstico",
-        "text": "Un mini PC pequeño encendido día y noche. Ejecuta el watcher, los agentes de programación, las herramientas privadas y la monitorización."
+      "plan": {
+        "label": "Plan",
+        "title": "Plan",
+        "text": "El trabajo se divide en pasos pequeños que se pueden construir y comprobar uno a uno."
       },
-      "watcher": {
-        "label": "Watcher",
-        "title": "Watcher",
-        "text": "Un pequeño programa que revisa la bandeja, lanza una tarea cada vez y lleva el control de reintentos, resultados y límites de uso."
+      "agent": {
+        "label": "Agente de IA",
+        "title": "Agente de programación con IA",
+        "text": "Un agente de programación con IA escribe el código y las pruebas de cada paso, siguiendo la especificación y las reglas de la casa."
       },
-      "claude": {
-        "label": "Agente de código",
-        "title": "Agente de código",
-        "text": "Cada tarea se ejecuta en su propia sesión de un agente de programación con IA. El agente lee la especificación, escribe el código y las pruebas, ejecuta las comprobaciones y publica el trabajo."
+      "tests": {
+        "label": "Pruebas automáticas",
+        "title": "Pruebas automáticas",
+        "text": "Las pruebas unitarias, de navegador y de accesibilidad se ejecutan con cada cambio. Una prueba fallida detiene el trabajo."
       },
-      "apps": {
-        "label": "Apps en línea",
-        "title": "Apps en línea",
-        "text": "El trabajo publicado se pone en línea automáticamente, en planes de alojamiento gratuitos. Los datos y las cuentas se guardan en la UE."
+      "review": {
+        "label": "Revisión",
+        "title": "Revisión",
+        "text": "Reviso lo que entregó el agente: ¿funciona, se lee bien, encaja con el diseño?"
       },
-      "hub": {
-        "label": "Hub",
-        "title": "Hub",
-        "text": "Una página de inicio privada con cada enlace y una comprobación de estado en directo para cada sitio y herramienta."
+      "build": {
+        "label": "Build",
+        "title": "Build de producción",
+        "text": "Se crea un build de producción y se comprueba una vez más antes de publicar nada."
+      },
+      "deploy": {
+        "label": "Despliegue",
+        "title": "Despliegue",
+        "text": "El trabajo aprobado se publica automáticamente en planes de alojamiento gratuitos."
+      },
+      "live": {
+        "label": "App en vivo",
+        "title": "App en vivo",
+        "text": "El sitio público que cualquiera puede abrir. Los datos y los accesos se guardan en la UE."
       },
       "monitoring": {
-        "label": "Monitoreo",
+        "label": "Monitorización",
         "title": "Monitorización",
-        "text": "Paneles para los servidores, los sitios, la ejecución de tareas y la cola de IA, con alertas cuando algo falla."
+        "text": "Comprobaciones automáticas vigilan que cada sitio esté disponible y funcione, con un aviso cuando algo falla."
       },
-      "collectors": {
-        "label": "Colectores",
-        "title": "Recolectores",
-        "text": "Tareas programadas que recogen datos públicos para las herramientas privadas."
+      "feedback": {
+        "label": "Comentarios",
+        "title": "Comentarios",
+        "text": "Lo que yo noto y lo que cuentan los visitantes se convierte en la siguiente idea o corrección."
       },
-      "gateway": {
-        "label": "Pasarela de IA",
-        "title": "Pasarela y cola de IA",
-        "text": "Las apps envían aquí sus peticiones de IA. Esperan en una sola cola hasta que el PC con GPU está encendido."
-      },
-      "pc": {
-        "label": "PC con GPU",
-        "title": "PC de escritorio con GPU",
-        "text": "Ejecuta los modelos de IA locales. El servidor de casa lo enciende cuando hay suficientes trabajos esperando, cuando uno lleva un día esperando o cuando alguien toca un botón de IA. Nunca automáticamente de noche."
-      },
-      "tailnet": {
-        "label": "Red privada",
-        "title": "Red privada",
-        "text": "Une el servidor doméstico, el PC con GPU y mi móvil en una sola red privada. Las herramientas privadas solo son accesibles dentro de ella."
+      "rules": {
+        "label": "Lecciones",
+        "title": "Los errores se vuelven reglas",
+        "text": "Cada error se anota como una regla, para que los agentes lo eviten la próxima vez. Luego el ciclo empieza de nuevo."
       }
     },
     "sitesTitle": "En línea y gratis.",
     "sitesLead": "Cada tarjeta abre el sitio en línea."
+  },
+  "build": {
+    "title": "Cómo construyo con IA.",
+    "lead": "Diseño, especifico y reviso las apps; el código lo escriben agentes de programación con IA. Cada cambio pasa pruebas automáticas antes de publicarse, y la responsabilidad de lo que sale sigue siendo mía.",
+    "label": "De la idea a la app en vivo en seis pasos",
+    "more": "Ver la arquitectura completa",
+    "steps": {
+      "idea": {
+        "name": "Idea",
+        "text": "Qué construir, con palabras sencillas."
+      },
+      "plan": {
+        "name": "Plan",
+        "text": "Una especificación en pasos pequeños."
+      },
+      "agent": {
+        "name": "Agente de IA",
+        "text": "Escribe el código y las pruebas."
+      },
+      "tests": {
+        "name": "Pruebas automáticas",
+        "text": "Cada cambio se comprueba."
+      },
+      "live": {
+        "name": "App en vivo",
+        "text": "Publicada en alojamiento gratuito."
+      },
+      "monitoring": {
+        "name": "Monitorización",
+        "text": "Un aviso si algo falla."
+      }
+    }
+  },
+  "work": {
+    "title": "Trabajo destacado.",
+    "lead": "Tres apps en vivo hechas con agentes de programación con IA y tres proyectos que programé a mano.",
+    "aiBuilt": "Hecho con IA",
+    "handBuilt": "Hecho a mano",
+    "seeAll": "Ver todos los proyectos"
   }
 }

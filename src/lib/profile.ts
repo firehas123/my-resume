@@ -22,6 +22,12 @@ export type Company = {
   letterRatio: number;
   /** Show the name next to the logo: only for logos that do not contain the name (i2c). */
   showName?: boolean;
+  /**
+   * The company's official logo for dark backgrounds (file name in public/logos/),
+   * shown in the dark theme. null: the company publishes none, so the dark theme
+   * shows the name as text instead (i2c). Missing: the normal logo reads fine on dark.
+   */
+  logoDark?: string | null;
 };
 
 export type Job = {

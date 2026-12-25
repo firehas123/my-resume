@@ -18,33 +18,24 @@
 }
 
 .tabs {
+  /* Filter chips by project type. They wrap onto a second line when needed. */
   display: flex;
-  gap: 6px;
+  flex-wrap: wrap;
+  gap: 8px;
   max-width: 100%;
-  padding: 6px;
-  border-radius: var(--radius-pill);
-  background: var(--track-bg);
-  /* The number of tabs depends on the data. When they do not fit, the track
-     scrolls sideways instead of wrapping into an odd two-line pill. */
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.tabs::-webkit-scrollbar {
-  display: none;
 }
 
 .tab {
   flex-shrink: 0;
   min-height: 44px;
-  padding: 0 24px;
+  padding: 0 18px;
   white-space: nowrap;
-  border: none;
+  border: 1px solid color-mix(in srgb, var(--text) 24%, transparent);
   border-radius: var(--radius-pill);
   background: transparent;
   color: var(--text);
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   transition:
     background-color var(--dur-quick) var(--ease-out),
@@ -57,6 +48,7 @@
 
 .tab[aria-pressed="true"] {
   color: var(--on-accent);
+  border-color: var(--accent);
 }
 
 /* The sliding highlight behind the active tab. */
@@ -71,11 +63,9 @@
   position: relative; /* above the highlight */
 }
 
-/* Inset focus ring: the scrolling track would clip an outer one. Text colour
-   so it also shows on the accent-filled active tab. */
 .tab:focus-visible {
   outline: 2px solid var(--text);
-  outline-offset: -4px;
+  outline-offset: 2px;
   border-radius: var(--radius-pill);
 }
 
@@ -350,4 +340,15 @@
   .title {
     font-size: 26px;
   }
+}
+
+.lead {
+  max-width: 60ch;
+  margin-top: var(--s2);
+  color: var(--text-2);
+  font-size: var(--fs-lead);
+}
+
+.aiLink {
+  white-space: nowrap;
 }

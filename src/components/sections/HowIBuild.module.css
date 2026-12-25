@@ -1,0 +1,34 @@
+/* "How I build with AI" (home): on the soft accent tint. */
+.build {
+  background: color-mix(in srgb, var(--accent-soft) 38%, var(--bg));
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s6);
+  padding-block: var(--section);
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 760px;
+}
+
+.lead {
+  color: var(--text-2);
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+}
+
+.more {
+  align-self: flex-start;
+}
+
+@media print {
+  .more {
+    display: none;
+  }
+}

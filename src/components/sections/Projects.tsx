@@ -1,6 +1,7 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { findLink } from "@/lib/profile";
-import { getGroups, getProjects, STORES } from "@/lib/projects";
+import { getProjects, PROJECT_TYPES, STORES } from "@/lib/projects";
+import { PillLink } from "@/components/ui/PillLink";
 import { ProjectTabs, type ProjectCardData } from "./ProjectTabs";
 import styles from "./Projects.module.css";
 import { RevealText } from "@/components/motion/RevealText";
@@ -31,11 +32,19 @@ export async function Projects() {
     stores: p.stores.map((s) => ({ id: s.id, name: STORES[s.id], url: s.url })),
   }));
   const github = findLink("github");
+  // Filter chips: "All", then every type that has projects (fixed order from PROJECT_TYPES).
+  const filters = ["all", ...PROJECT_TYPES.filter((type) => all.some((p) => p.type === type))];
 
   const heading = (
     <div className="section-head">
       <p className="eyebrow">{tNav("projects")}</p>
       <RevealText id="projects-title" className="section-title" text={t("title")} accentFrom={t("title").split(" ").length - 1} accentClassName="accent-italic" />
+      <p className={styles.lead}>
+        {t("lead")}{" "}
+        <PillLink href="/ai-projects" variant="link" className={styles.aiLink}>
+          {t("aiPage")}
+        </PillLink>
+      </p>
     </div>
   );
 
@@ -47,7 +56,7 @@ export async function Projects() {
     >
       <div className={`container ${styles.inner}`}>
         {projects.length > 0 ? (
-          <ProjectTabs projects={projects} groups={getGroups(all)} heading={heading} githubUrl={github?.url} />
+          <ProjectTabs projects={projects} groups={filters} heading={heading} githubUrl={github?.url} />
         ) : (
           <>
             {heading}

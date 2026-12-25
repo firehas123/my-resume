@@ -11,12 +11,13 @@
     "inEnglish": "Auf Englisch"
   },
   "nav": {
-    "about": "Über mich",
     "experience": "Erfahrung",
-    "projects": "Projekte",
+    "work": "Arbeiten",
+    "aiProjects": "Mit KI gebaut",
     "skills": "Kenntnisse",
+    "about": "Über mich",
     "contact": "Kontakt",
-    "aiProjects": "Mit KI gebaut"
+    "projects": "Projekte"
   },
   "theme": {
     "toLight": "Zum hellen Design wechseln",
@@ -64,17 +65,9 @@
     "hideDetails": "Details ausblenden",
     "stack": "Tech-Stack"
   },
-  "liveWork": {
-    "eyebrow": "Mit KI gebaute Projekte",
-    "title": "Heute in Betrieb.",
-    "lead": "Websites, die ich neben dem Studium unter MHC Labs entworfen, spezifiziert, geprüft und selbst betrieben habe. Den Code schreiben KI-Coding-Agenten (Claude Code) auf meinem eigenen Heimserver. Kostenlos ausprobieren.",
-    "open": "{name} öffnen",
-    "stack": "Gebaut mit",
-    "all": "Alle {count} Websites und wie sie entstehen"
-  },
   "projects": {
-    "title": "Was ich gebaut habe.",
-    "filterLabel": "Projekte nach Sprache filtern",
+    "title": "Alle Projekte.",
+    "filterLabel": "Projekte nach Art filtern",
     "count": "{count, plural, one {# Projekt in {group}} other {# Projekte in {group}}}",
     "showFewer": "Weniger anzeigen",
     "showAll": "Alle {count} Projekte in {group} anzeigen",
@@ -126,7 +119,12 @@
       "gameArt": "Spielgrafik aus dem Repo",
       "flowAlt": "Illustration: {title} überträgt Daten von {source} nach {target}",
       "illustration": "Illustration"
-    }
+    },
+    "lead": "Nach Art filtern. Die mit KI gebauten Apps haben eine eigene Seite.",
+    "all": "Alle",
+    "aiPage": "Mit KI gebaute Apps",
+    "countAll": "{count, plural, one {# Projekt} other {# Projekte}}",
+    "showAllAny": "Alle {count} Projekte zeigen"
   },
   "project": {
     "allProjects": "Alle Projekte",
@@ -394,8 +392,8 @@
     "metaTitle": "Mit KI gebaute Projekte",
     "eyebrow": "Vibe Coding",
     "title": "Mit KI gebaute <accent>Projekte.</accent>",
-    "lead": "Von mir entworfen, spezifiziert, geprüft und betrieben. Den Code schreiben KI-Coding-Agenten (Claude Code), die auf meinem eigenen Heimserver laufen.",
-    "honest": "Diesen Code schreibe ich nicht von Hand. Mein Teil ist das Produkt und das System drumherum: entscheiden, was gebaut wird, Spezifikationen und Regeln schreiben, prüfen, was die Agenten liefern, und Websites, Server und Releases betreiben.",
+    "lead": "Von mir entworfen, spezifiziert, geprüft und betrieben. Den Code schreiben KI-Coding-Agenten (Claude Code).",
+    "honest": "Diesen Code schreibe ich nicht von Hand. Mein Teil ist das Produkt und der Prozess drumherum: entscheiden, was gebaut wird, Spezifikationen und Regeln schreiben, prüfen, was die Agenten liefern, und die Websites und Releases betreiben.",
     "numbers": {
       "sites": "öffentliche Websites online",
       "tasks": "Aufgaben, die die Agenten seit dem {date} erledigt haben",
@@ -404,82 +402,114 @@
     "countedOn": "Gezählt am {date}; jede aufgeführte Website hat an diesem Tag geantwortet.",
     "archEyebrow": "Architektur",
     "archTitle": "So hängt alles zusammen.",
-    "archLead": "Von einer Aufgabe auf meinem Handy bis zur Live-Website. Geh Schritt für Schritt durch oder tippe auf einen Kasten.",
+    "archLead": "Von der Idee zur Live-App und zurück. Geh Schritt für Schritt durch oder tippe auf einen Kasten.",
     "prevStep": "Vorheriger Schritt",
     "nextStep": "Nächster Schritt",
     "diagramLabel": "Architekturdiagramm. Wähle einen Kasten, um zu lesen, was er macht.",
     "open": "{name} öffnen",
     "stack": "Gebaut mit",
-    "edges": {
-      "task": "Aufgabe",
-      "pickUp": "holt ab",
-      "deploy": "veröffentlicht",
-      "aiJobs": "KI-Aufträge",
-      "wakes": "weckt"
-    },
     "nodes": {
-      "phone": {
-        "label": "Mein Handy",
-        "title": "Mein Handy",
-        "text": "Ich beschreibe eine Aufgabe in einem Chat auf dem Handy: was gebaut oder repariert werden soll und welche Regeln gelten. Ergebnisse, Links und Status kommen aufs Handy zurück."
+      "idea": {
+        "label": "Idee",
+        "title": "Idee",
+        "text": "Am Anfang steht etwas, das gebaut oder repariert werden soll, in einfachen Worten aufgeschrieben, zusammen mit den Regeln, die gelten."
       },
-      "inbox": {
-        "label": "Aufgaben-Eingang",
-        "title": "Aufgaben-Eingang",
-        "text": "Eine private Warteschlange mit Aufgabendateien. Aufgaben warten dort, bis der Heimserver sie abholt, und jedes Ergebnis wird dorthin zurückgeschrieben."
+      "spec": {
+        "label": "Spezifikation",
+        "title": "Spezifikation",
+        "text": "Aus der Idee wird eine schriftliche Spezifikation: für wen, welche Seiten, welche Daten und wann es fertig ist."
       },
-      "server": {
-        "label": "Heimserver",
-        "title": "Heimserver",
-        "text": "Ein kleiner Mini-PC, der rund um die Uhr läuft. Auf ihm laufen der Watcher, die Coding-Agenten, die privaten Werkzeuge und das Monitoring."
+      "plan": {
+        "label": "Plan",
+        "title": "Plan",
+        "text": "Die Arbeit wird in kleine Schritte geteilt, die sich einzeln bauen und prüfen lassen."
       },
-      "watcher": {
-        "label": "Watcher",
-        "title": "Watcher",
-        "text": "Ein kleines Programm, das den Eingang prüft, eine Aufgabe nach der anderen startet und Wiederholungen, Ergebnisse und Nutzungslimits im Blick behält."
+      "agent": {
+        "label": "KI-Coding-Agent",
+        "title": "KI-Coding-Agent",
+        "text": "Ein KI-Coding-Agent schreibt für jeden Schritt den Code und die Tests, nach der Spezifikation und den festen Regeln."
       },
-      "claude": {
-        "label": "Coding-Agent",
-        "title": "Coding-Agent",
-        "text": "Jede Aufgabe läuft in einer eigenen Sitzung eines KI-Coding-Agenten. Der Agent liest die Spezifikation, schreibt Code und Tests, führt die Prüfungen aus und veröffentlicht die Arbeit."
+      "tests": {
+        "label": "Automatische Tests",
+        "title": "Automatische Tests",
+        "text": "Unit-, Browser- und Barrierefreiheitstests laufen bei jeder Änderung. Ein fehlgeschlagener Test stoppt die Arbeit."
       },
-      "apps": {
-        "label": "Live-Apps",
-        "title": "Live-Apps",
-        "text": "Veröffentlichte Arbeit geht automatisch online, in kostenlosen Hosting-Tarifen. Daten und Logins liegen in der EU."
+      "review": {
+        "label": "Prüfung",
+        "title": "Prüfung",
+        "text": "Ich prüfe, was der Agent geliefert hat: Funktioniert es, liest es sich gut, passt es zum Design?"
       },
-      "hub": {
-        "label": "Hub",
-        "title": "Hub",
-        "text": "Eine private Startseite mit jedem Link und einer Live-Statusprüfung für jede Website und jedes Werkzeug."
+      "build": {
+        "label": "Build",
+        "title": "Produktions-Build",
+        "text": "Ein Produktions-Build wird erstellt und noch einmal geprüft, bevor etwas veröffentlicht wird."
+      },
+      "deploy": {
+        "label": "Deploy",
+        "title": "Deploy",
+        "text": "Freigegebene Arbeit geht automatisch live, auf kostenlosen Hosting-Tarifen."
+      },
+      "live": {
+        "label": "Live-App",
+        "title": "Live-App",
+        "text": "Die öffentliche Website, die jeder öffnen kann. Daten und Logins liegen in der EU."
       },
       "monitoring": {
         "label": "Monitoring",
         "title": "Monitoring",
-        "text": "Dashboards für die Server, die Websites, die Aufgabenläufe und die KI-Warteschlange, mit Warnungen, wenn etwas ausfällt."
+        "text": "Automatische Prüfungen achten darauf, dass jede Website erreichbar ist und funktioniert, mit einer Warnung, wenn etwas ausfällt."
       },
-      "collectors": {
-        "label": "Sammler",
-        "title": "Sammler",
-        "text": "Geplante Jobs, die öffentliche Daten für die privaten Werkzeuge sammeln."
+      "feedback": {
+        "label": "Feedback",
+        "title": "Feedback",
+        "text": "Was mir auffällt und was Besucher melden, wird zur nächsten Idee oder Korrektur."
       },
-      "gateway": {
-        "label": "KI-Gateway",
-        "title": "KI-Gateway und Warteschlange",
-        "text": "Apps schicken ihre KI-Anfragen hierher. Sie warten in einer Warteschlange, bis der GPU-PC an ist."
-      },
-      "pc": {
-        "label": "GPU-Desktop-PC",
-        "title": "GPU-Desktop-PC",
-        "text": "Führt die lokalen KI-Modelle aus. Der Heimserver schaltet ihn ein, wenn genug Aufträge warten, ein Auftrag einen Tag gewartet hat oder jemand auf einen KI-Knopf tippt. Nachts nie automatisch."
-      },
-      "tailnet": {
-        "label": "Privates Netz",
-        "title": "Privates Netz",
-        "text": "Verbindet Heimserver, GPU-PC und mein Handy in einem privaten Netz. Die privaten Werkzeuge sind nur darin erreichbar."
+      "rules": {
+        "label": "Lehren",
+        "title": "Aus Fehlern werden Regeln",
+        "text": "Jeder Fehler wird als Regel festgehalten, damit die Agenten ihn beim nächsten Mal vermeiden. Dann beginnt der Kreislauf von vorn."
       }
     },
     "sitesTitle": "Live und kostenlos.",
     "sitesLead": "Jede Karte öffnet die Live-Website."
+  },
+  "build": {
+    "title": "Wie ich mit KI baue.",
+    "lead": "Ich entwerfe, spezifiziere und prüfe die Apps; den Code schreiben KI-Coding-Agenten. Jede Änderung besteht automatische Tests, bevor sie live geht, und die Verantwortung für das Ergebnis bleibt bei mir.",
+    "label": "Von der Idee zur Live-App in sechs Schritten",
+    "more": "Die ganze Architektur ansehen",
+    "steps": {
+      "idea": {
+        "name": "Idee",
+        "text": "Was gebaut wird, in einfachen Worten."
+      },
+      "plan": {
+        "name": "Plan",
+        "text": "Eine Spezifikation in kleinen Schritten."
+      },
+      "agent": {
+        "name": "KI-Coding-Agent",
+        "text": "Schreibt den Code und die Tests."
+      },
+      "tests": {
+        "name": "Automatische Tests",
+        "text": "Jede Änderung wird geprüft."
+      },
+      "live": {
+        "name": "Live-App",
+        "text": "Veröffentlicht auf kostenlosem Hosting."
+      },
+      "monitoring": {
+        "name": "Monitoring",
+        "text": "Eine Warnung, wenn etwas ausfällt."
+      }
+    }
+  },
+  "work": {
+    "title": "Ausgewählte Arbeiten.",
+    "lead": "Drei Live-Apps, gebaut mit KI-Coding-Agenten, und drei Projekte, die ich von Hand programmiert habe.",
+    "aiBuilt": "Mit KI gebaut",
+    "handBuilt": "Von Hand gebaut",
+    "seeAll": "Alle Projekte ansehen"
   }
 }

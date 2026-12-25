@@ -22,7 +22,7 @@ export type ProjectCardData = {
   summary: string;
   /** The summary is shown in English because this language has none yet. */
   summaryInEnglish: boolean;
-  group: string; // the tab it belongs to
+  group: string; // its language group (kept for the data; the filter uses `type`)
   languages: string[]; // top languages, largest first
   isFork: boolean;
   codeUrl: string;
@@ -40,7 +40,7 @@ export type ProjectCardData = {
 
 type ProjectTabsProps = {
   projects: ProjectCardData[];
-  /** One tab per group that has projects, already in display order. */
+  /** The filter chips: "all", then each project type that has projects, in display order. */
   groups: string[];
   heading: React.ReactNode;
   githubUrl?: string;
@@ -52,7 +52,7 @@ function subscribeToHistory(onChange: () => void) {
 }
 
 function readTabParam(): string | null {
-  return new URLSearchParams(window.location.search).get("tab");
+  return new URLSearchParams(window.location.search).get("type");
 }
 
 // Tab change: the cards cross-fade in, one shortly after another.
@@ -65,18 +65,18 @@ const CELL = {
 // How many cards a tab shows before "Show all".
 const INITIAL_COUNT = 6;
 
-/** Tab names come from the data; only "Other" is a word that needs translating. */
+/** Chip names: "All", or the translated project type ("Web app", "Game"...). */
 function useGroupName() {
-  const t = useTranslations("projects.groups");
-  return (group: string) => (t.has(group) ? t(group) : group);
+  const t = useTranslations("projects");
+  return (type: string) => (type === "all" ? t("all") : t(`types.${type}`));
 }
 
 export function ProjectTabs({ projects, groups, heading, githubUrl }: ProjectTabsProps) {
   const t = useTranslations("projects");
   const groupName = useGroupName();
-  // The selected tab lives in the address (?tab=Python), so coming back to the
+  // The selected chip lives in the address (?type=web), so coming back to the
   // home page (back button or "All projects") restores it. Read after
-  // hydration; the server always renders the first tab.
+  // hydration; the server always renders the first chip ("All").
   const tabFromUrl = useSyncExternalStore(subscribeToHistory, readTabParam, () => null);
   const [chosen, setChosen] = useState<string | null>(null);
   const [switched, setSwitched] = useState(false);
@@ -84,7 +84,7 @@ export function ProjectTabs({ projects, groups, heading, githubUrl }: ProjectTab
   const active = chosen ?? (tabFromUrl && groups.includes(tabFromUrl) ? tabFromUrl : groups[0]);
   const [showAll, setShowAll] = useState(false);
 
-  const inGroup = projects.filter((p) => p.group === active);
+  const inGroup = active === "all" ? projects : projects.filter((p) => p.type === active);
   const visible = showAll ? inGroup : inGroup.slice(0, INITIAL_COUNT);
 
   function selectGroup(group: string) {
@@ -92,7 +92,9 @@ export function ProjectTabs({ projects, groups, heading, githubUrl }: ProjectTab
     setChosen(group);
     setShowAll(false);
     const url = new URL(window.location.href);
-    url.searchParams.set("tab", group);
+    url.searchParams.delete("tab"); // the old language tabs
+    if (group === "all") url.searchParams.delete("type");
+    else url.searchParams.set("type", group);
     window.history.replaceState(window.history.state, "", url);
   }
 
@@ -126,7 +128,7 @@ export function ProjectTabs({ projects, groups, heading, githubUrl }: ProjectTab
 
       {/* Announces the result of a filter change to screen readers. */}
       <p className="visually-hidden" aria-live="polite">
-        {t("count", { count: inGroup.length, group: groupName(active) })}
+        {active === "all" ? t("countAll", { count: inGroup.length }) : t("count", { count: inGroup.length, group: groupName(active) })}
       </p>
 
       {/* `key` re-mounts the grid when the tab changes; the new cards then
@@ -149,7 +151,7 @@ export function ProjectTabs({ projects, groups, heading, githubUrl }: ProjectTab
       <div className={styles.footer}>
         {inGroup.length > INITIAL_COUNT && (
           <button type="button" className={styles.more} onClick={() => setShowAll((v) => !v)} aria-expanded={showAll}>
-            {showAll ? t("showFewer") : t("showAll", { count: inGroup.length, group: groupName(active) })}
+            {showAll ? t("showFewer") : active === "all" ? t("showAllAny", { count: inGroup.length }) : t("showAll", { count: inGroup.length, group: groupName(active) })}
           </button>
         )}
         {githubUrl && (

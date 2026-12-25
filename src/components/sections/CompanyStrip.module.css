@@ -1,7 +1,8 @@
+/* The rolling company strip: official logos in their own brand colours. */
 .strip {
   /* Height of the logos' letters. Each logo's box is this divided by its
      letterRatio (from profile.json), so all wordmarks look the same height. */
-  --letter-height: 15px;
+  --letter-height: 17px;
   background: var(--bg);
   padding-block: var(--s6) var(--s7);
 }
@@ -16,58 +17,128 @@
   color: var(--muted);
 }
 
-/* One still row on wide screens, two per row on phones. */
+.viewport {
+  overflow: hidden;
+  /* Vertical swipes scroll the page; sideways drags move the strip. */
+  touch-action: pan-y;
+  /* Soft fade at both edges so logos slide in and out instead of being cut. */
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+}
+
 .list {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--s3);
+  display: flex;
+  flex-shrink: 0;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-@media (max-width: 720px) {
-  .list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-/* A small light chip: the logos are made for light backgrounds, so the chip
-   stays light in both themes (slightly softer than white in the dark one). */
-.chip {
+/* Fixed padding (no min-width), so every copy of the list has exactly the
+   same width and the loop joins without a jump. */
+.slot {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  height: 64px;
-  padding-inline: var(--s4);
-  border-radius: 16px;
-  background: var(--logo-chip);
-  box-shadow: var(--card-shadow);
+  height: 72px;
+  padding-inline: 44px;
 }
 
-/* The logo in its own colours and proportions (width follows the height). */
+/* The part the cursor pushes; a separate transform from the rolling track. */
+.item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  will-change: transform;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* The logo file exactly as published: own colours, own proportions. */
 .logo {
   display: block;
   height: calc(var(--letter-height) / var(--letter-ratio, 0.75));
   width: auto;
-  max-width: 100%;
 }
 
-/* Only for a logo without the name in it (i2c). Dark text: the chip is light. */
+/* Light theme: logos for light backgrounds; dark theme: the official
+   dark-background versions (see profile.json "logoDark"). */
+.darkOnly {
+  display: none;
+}
+
+:global(:root[data-theme="dark"]) .lightOnly {
+  display: none;
+}
+
+:global(:root[data-theme="dark"]) .darkOnly {
+  display: block;
+}
+
+/* Only for a logo without the name in it (i2c). */
 .name {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
   white-space: nowrap;
-  color: var(--logo-chip-text);
+  color: var(--text-2);
 }
 
-@media (max-width: 480px) {
+.wordmark {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: var(--text-2);
+}
+
+@media (max-width: 640px) {
   .strip {
-    --letter-height: 13px;
+    --letter-height: 14px;
   }
 
-  .chip {
-    height: 56px;
+  .slot {
+    padding-inline: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .track {
+    /* One slow, steady speed, endless. Moves by one copy (100% / 4 copies),
+       then repeats. A finger can scrub it (CompanyTrack.tsx). */
+    animation: slide 48s linear infinite;
+  }
+}
+
+/* Rolls toward the start of the line: to the left, or to the right in
+   right-to-left languages (--dir is -1 there). */
+@keyframes slide {
+  to {
+    transform: translateX(calc(-25% * var(--dir)));
+  }
+}
+
+/* Reduced motion: the strip stands still, as one centred, wrapping row. */
+@media (prefers-reduced-motion: reduce) {
+  .viewport {
+    mask-image: none;
+  }
+
+  .track {
+    width: auto;
+    justify-content: center;
+  }
+
+  .list {
+    flex-wrap: wrap;
+    justify-content: center;
+    flex-shrink: 1;
+  }
+
+  .list + .list {
+    display: none;
   }
 }

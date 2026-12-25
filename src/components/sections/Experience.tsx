@@ -21,8 +21,12 @@ function endsLater(end: string | null | undefined, now = new Date()): end is str
   return typeof end === "string" && /^\d{4}-\d{2}$/.test(end) && end > now.toISOString().slice(0, 7);
 }
 
+/** How many highlights each job shows without opening "Show details". */
+const IMPACT_LINES = 3;
+
 // Experience as a timeline (design v3): each job shows its dates, company,
-// role and one line; "Show details" opens its tech stack and highlights.
+// role and its first three highlights (impact lines); "Show details" opens
+// its tech stack and any further highlights.
 export async function Experience() {
   const profile = await getProfile();
   const t = await getTranslations("experience");
@@ -52,16 +56,29 @@ export async function Experience() {
             ]
               .filter(Boolean)
               .join(" · ");
-            const hasMore = job.highlights.length > 0 || (job.stack?.length ?? 0) > 0;
+            const impact = job.highlights.slice(0, IMPACT_LINES);
+            const rest = job.highlights.slice(IMPACT_LINES);
+            const hasMore = rest.length > 0 || (job.stack?.length ?? 0) > 0;
             return (
               <Reveal key={job.company} className={styles.item} delay={0.1 + Math.min(i, 3) * 0.05}>
                 <span className={styles.dot} data-job="" aria-hidden="true" />
                 <p className={styles.meta}>{meta}</p>
                 <h3 className={styles.company}>{job.company}</h3>
                 <p className={styles.role}>{job.role}</p>
-                <p className={styles.summary}>
-                  <Marked text={job.summary} terms={plan[0]} />
-                </p>
+                {/* Two or three impact lines, always visible; the rest is in "Show details". */}
+                {impact.length > 0 ? (
+                  <ul className={styles.impact}>
+                    {impact.map((line, j) => (
+                      <li key={line}>
+                        <Marked text={line} terms={plan[j + 1]} />
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className={styles.summary}>
+                    <Marked text={job.summary} terms={plan[0]} />
+                  </p>
+                )}
                 {job.stack?.length ? (
                   // Printed pages show the stack as a plain line (details stay closed in print).
                   <p className={styles.printStack}>{job.stack.join(" · ")}</p>
@@ -85,11 +102,11 @@ export async function Experience() {
                           ))}
                         </ul>
                       ) : null}
-                      {job.highlights.length > 0 && (
+                      {rest.length > 0 && (
                         <ul className={styles.highlights}>
-                          {job.highlights.map((line, j) => (
+                          {rest.map((line, j) => (
                             <li key={line}>
-                              <Marked text={line} terms={plan[j + 1]} />
+                              <Marked text={line} terms={plan[j + 1 + IMPACT_LINES]} />
                             </li>
                           ))}
                         </ul>

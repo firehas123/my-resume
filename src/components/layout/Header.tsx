@@ -19,11 +19,11 @@ export async function Header() {
   const cv = await cvFiles(await getLocale());
   // Section links point at the home page, so they also work from other pages.
   const nav = [
-    { section: "about", label: t("nav.about") },
     { section: "experience", label: t("nav.experience") },
+    { section: "work", label: t("nav.work") },
     { page: "/ai-projects" as const, label: t("nav.aiProjects") },
-    { section: "projects", label: t("nav.projects") },
     { section: "skills", label: t("nav.skills") },
+    { section: "about", label: t("nav.about") },
     { page: "/contact" as const, label: t("nav.contact") },
   ];
   const languages = LANGUAGES.map((code) => ({ code, name: languageInfo(code).name }));
