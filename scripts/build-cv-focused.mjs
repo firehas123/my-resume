@@ -16,13 +16,15 @@
 // Like the language CVs: Manrope with ligatures switched off and a text-layer
 // check after writing (scripts/lib/pdf-text.mjs), so job portals read every
 // word correctly; no phone number, no email unless cvShowEmail is true.
+// ATS-friendly (Hassan, 25 Dec 2026): one column, real text, standard
+// headings, no letter spacing (pdftotext would read "E D U C A T I O N"),
+// no text smaller than 10 pt. The industry CV must fit on one page.
 
 import { mkdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import React from "react";
 import { Document, Font, Link, Page, StyleSheet, Text, View, renderToFile } from "@react-pdf/renderer";
-import { featuredSites } from "./lib/ai-projects.mjs";
 import { localize } from "./lib/i18n.mjs";
 import { NO_LIGATURES, assertPlainText } from "./lib/pdf-text.mjs";
 import { colorOf, highlightPlan, markTerms } from "./lib/stack.mjs";
@@ -33,8 +35,6 @@ const readJson = (path) => JSON.parse(readFileSync(join(ROOT, path), "utf8"));
 
 const config = readJson("src/i18n/languages.json");
 const profile = localize(readJson("src/data/profile.json"), "en", new Set(Object.keys(config.catalog)));
-// My AI-built live sites (English); the "featured" ones go into the CV.
-const liveSites = featuredSites(localize(readJson("src/data/ai-projects.json"), "en", new Set(Object.keys(config.catalog))));
 const overrides = localize(readJson("src/data/overrides.json"), "en", new Set(Object.keys(config.catalog)));
 const projects = readJson("src/data/projects.json");
 const focused = readJson("src/data/cv-focused.json");
@@ -69,34 +69,30 @@ const plainUrl = (url) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/,
 /** Every name a skill group may use: the skills and every job's stack in profile.json (see scripts/cv-focused.test.mjs). */
 const knownSkillNames = () => new Set([...profile.skills.map((s) => s.name), ...profile.experience.flatMap((j) => j.stack ?? [])]);
 
+// 10 pt is the smallest size anywhere (headings, dates, links included).
 const s = StyleSheet.create({
-  page: { fontFeatureSettings: NO_LIGATURES, fontFamily: ["Manrope", "ManropeExt"], fontSize: 9, lineHeight: 1.35, color: COLOR.text, paddingVertical: 32, paddingHorizontal: 40 },
-  docHeading: { fontSize: 7.5, fontWeight: 700, letterSpacing: 1.4, textTransform: "uppercase", color: COLOR.muted, marginBottom: 4 },
-  name: { fontSize: 22, lineHeight: 1.15, fontWeight: 800, letterSpacing: -0.4 },
-  tagline: { fontSize: 10.5, fontWeight: 600, color: COLOR.accent, marginTop: 2 },
-  contact: { flexDirection: "row", flexWrap: "wrap", marginTop: 6, color: COLOR.muted, fontSize: 8.5 },
-  separator: { color: COLOR.line, marginHorizontal: 6 },
+  page: { fontFeatureSettings: NO_LIGATURES, fontFamily: ["Manrope", "ManropeExt"], fontSize: 10, lineHeight: 1.25, color: COLOR.text, paddingVertical: 22, paddingHorizontal: 32 },
+  name: { fontSize: 20, lineHeight: 1.15, fontWeight: 800 },
+  tagline: { fontSize: 11, fontWeight: 600, color: COLOR.accent, marginTop: 1 },
+  contact: { flexDirection: "row", flexWrap: "wrap", marginTop: 3, color: COLOR.muted },
+  separator: { color: COLOR.muted, marginHorizontal: 5 },
   link: { color: COLOR.muted, textDecoration: "none" },
-  section: { marginTop: 10 },
-  heading: { fontSize: 8, fontWeight: 800, letterSpacing: 1.2, textTransform: "uppercase", color: COLOR.accent, paddingBottom: 2, marginBottom: 5, borderBottomWidth: 1, borderBottomColor: COLOR.line },
-  entry: { marginBottom: 5 },
+  section: { marginTop: 5 },
+  heading: { fontSize: 10.5, fontWeight: 800, textTransform: "uppercase", color: COLOR.accent, paddingBottom: 1, marginBottom: 3, borderBottomWidth: 1, borderBottomColor: COLOR.line },
+  entry: { marginBottom: 2.5 },
   row: { flexDirection: "row", justifyContent: "space-between", alignItems: "baseline" },
   rowMain: { flex: 1, paddingRight: 10 },
-  title: { fontSize: 10.5, fontWeight: 700 },
+  title: { fontWeight: 700 },
   meta: { color: COLOR.muted, fontWeight: 600, flexShrink: 0 },
-  sub: { fontWeight: 600, color: COLOR.muted, marginTop: 1 },
-  bullets: { marginTop: 2 },
-  bullet: { flexDirection: "row", marginBottom: 0.5 },
+  sub: { color: COLOR.muted },
+  bullets: { marginTop: 1 },
+  bullet: { flexDirection: "row" },
   dot: { width: 10, color: COLOR.accent },
   bulletText: { flex: 1 },
   mark: { fontWeight: 700 },
-  stack: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: 3, rowGap: 2, marginTop: 2.5 },
-  stackLabel: { fontSize: 7.5, lineHeight: 1.25, fontWeight: 700, color: COLOR.muted, marginRight: 1 },
-  chip: { borderWidth: 0.6, borderRadius: 5, paddingHorizontal: 4, paddingBottom: 0.8 },
-  chipText: { fontSize: 7, lineHeight: 1.25, fontWeight: 700 },
   strong: { fontWeight: 700 },
   muted: { color: COLOR.muted },
-  line: { marginBottom: 2 },
+  line: { marginBottom: 1 },
 });
 
 /** A text with the first mention of each given stack term in bold and its group colour. */
@@ -117,19 +113,6 @@ function Bullets(items, plan = []) {
   );
 }
 
-function Stack(names) {
-  if (!names?.length) return null;
-  return h(
-    View,
-    { style: s.stack },
-    h(Text, { style: s.stackLabel }, "Stack:"),
-    ...names.map((name, i) => {
-      const color = colorOf(name, COLOR.accent);
-      return h(View, { key: i, style: [s.chip, { borderColor: color }] }, h(Text, { style: [s.chipText, { color }] }, name));
-    }),
-  );
-}
-
 /** Title on the left, dates (or period) on the right, an optional grey line below. */
 const Heading = (title, meta, sub) =>
   h(
@@ -139,33 +122,76 @@ const Heading = (title, meta, sub) =>
     sub ? h(Text, { style: s.sub }, sub) : null,
   );
 
+/**
+ * The bullets of a job for this CV. cv.jobBullets is null (all), a number (the
+ * first n of every job) or an object by company: a number (first n) or a list
+ * of positions (0 = first bullet), e.g. { "i2c": [0, 1, 3] }.
+ */
+function pickBullets(job, rule) {
+  if (rule == null) return job.highlights;
+  const pick = typeof rule === "number" ? rule : rule[job.company];
+  if (pick == null) return job.highlights;
+  if (Array.isArray(pick)) return pick.map((n) => job.highlights[n]).filter(Boolean);
+  return job.highlights.slice(0, pick);
+}
+
+const languageLine = () => profile.languages.map((l) => (l.level ? `${l.name} ${l.level}` : l.name)).join("  ·  ");
+
 function buildCv(kind) {
   const cv = focused[kind];
   const jobs = profile.experience.filter((job) => !job.cvLine);
   const teaching = profile.experience.find((job) => job.cvLine);
-  const place = (job) => `${job.city}, ${job.country}`;
 
   const sections = {
     profile: () => Section("Profile", h(Text, null, profile.cvProfile)),
 
-    // Industry: every job in full, then the teaching entry as one short line.
-    // University: each job with its summary and the first `jobBullets` bullets.
+    // Each job with the bullets picked in cv.jobBullets (see pickBullets), the
+    // city on the title line. Industry: the teaching entry as one short line.
     experience: () =>
       Section(
         "Experience",
         ...jobs.map((job, i) => {
-          const bullets = cv.jobBullets ? job.highlights.slice(0, cv.jobBullets) : job.highlights;
+          const bullets = pickBullets(job, cv.jobBullets);
           return h(
             View,
             { key: i, style: s.entry },
-            h(View, { wrap: false }, Heading(`${job.role}, ${job.legalName ?? job.company}`, range(job.start, job.end), place(job)), cv.jobBullets ? null : Stack(job.stack)),
-            Bullets(bullets, highlightPlan(bullets, job.stack)),
+            h(View, { wrap: false }, Heading(`${job.role}, ${job.legalName ?? job.company} · ${job.city}`, range(job.start, job.end))),
+            bullets.length ? Bullets(bullets, highlightPlan(bullets, job.stack)) : null,
           );
         }),
         kind === "industry" && teaching
-          ? h(View, { style: s.entry, wrap: false }, Heading(`${teaching.role}, ${teaching.company}`, teaching.period, `${place(teaching)} · ${teaching.cvLine}`))
+          ? h(View, { style: s.entry, wrap: false }, Heading(`${teaching.role}, ${teaching.company} · ${teaching.city}`, teaching.period, teaching.cvLine))
           : null,
       ),
+
+    // My own platform (profile.cvCurrentWork) and the one AI-built app the CVs list.
+    currentWork: () => {
+      const work = profile.cvCurrentWork;
+      return Section(
+        "Current work",
+        h(
+          View,
+          { style: s.entry },
+          h(View, { wrap: false }, Heading(work.title, range(work.start, "present"))),
+          Bullets(work.bullets),
+          h(
+            View,
+            { style: s.bullet, wrap: false },
+            h(Text, { style: s.dot }, "•"),
+            h(
+              Text,
+              { style: s.bulletText },
+              "Live app: ",
+              h(Text, { style: s.strong }, work.app.name),
+              " (",
+              h(Link, { style: s.link, src: work.app.url }, plainUrl(work.app.url)),
+              "): ",
+              work.app.summary,
+            ),
+          ),
+        ),
+      );
+    },
 
     teaching: () =>
       teaching &&
@@ -174,7 +200,7 @@ function buildCv(kind) {
         h(
           View,
           { style: s.entry, wrap: false },
-          Heading(`${teaching.role}, ${teaching.company}`, teaching.period, place(teaching)),
+          Heading(`${teaching.role}, ${teaching.company} · ${teaching.city}`, teaching.period),
           h(Text, { style: { marginTop: 2 } }, marked(teaching.summary, teaching.stack)),
           Bullets(teaching.highlights),
         ),
@@ -191,7 +217,7 @@ function buildCv(kind) {
           return h(
             View,
             { key: i, style: s.entry, wrap: false },
-            Heading(item.degree, range(item.start, item.end), [item.school, item.note, extra?.progress].filter(Boolean).join(" · ")),
+            Heading([`${item.degree}, ${item.school}`, item.note].filter(Boolean).join(" · "), range(item.start, item.end), extra?.progress),
             extra?.courses?.length ? h(Text, { style: s.sub }, `Relevant courses: ${extra.courses.join(" · ")}`) : null,
           );
         }),
@@ -209,30 +235,20 @@ function buildCv(kind) {
           return h(
             View,
             { key: i, style: s.entry, wrap: false },
-            h(Text, { style: s.strong }, pick.title),
-            h(Text, null, summary),
-            // Languages from GitHub, then the repository link (real text, so parsers keep it).
-            h(Text, { style: s.muted }, tech ? `${tech} · ` : "", h(Link, { style: s.link, src: url }, plainUrl(url))),
+            // One paragraph: title, summary, then the GitHub languages and the
+            // repository link (real text, so parsers keep it).
+            h(
+              Text,
+              null,
+              // cv.shortProjects (industry, one page): the summary names the project
+              // itself, so the title and the language list are left out.
+              cv.shortProjects ? null : h(Text, { style: s.strong }, `${pick.title}. `),
+              summary,
+              " ",
+              h(Text, { style: s.muted }, tech && !cv.shortProjects ? `${tech} · ` : "", h(Link, { style: s.link, src: url }, plainUrl(url))),
+            ),
           );
         }),
-      ),
-
-    // My AI-built live sites (ai-projects.json, "featured"), with link and one line.
-    // The title says honestly how they are made: designed, specified and run by
-    // me, code written with AI coding agents.
-    liveWork: () =>
-      Section(
-        "Live projects (MHC Labs, built with AI coding agents)",
-        // One compact paragraph per app: name, link, one line. Private tools are left out.
-        ...liveSites.map((w, i) =>
-          h(
-            Text,
-            { key: i, style: { marginBottom: 2 } },
-            h(Text, { style: s.strong }, w.name),
-            h(Text, { style: s.muted }, "  ", h(Link, { style: s.link, src: w.url }, plainUrl(w.url)), "  "),
-            w.summary,
-          ),
-        ),
       ),
 
     skills: () => {
@@ -254,17 +270,26 @@ function buildCv(kind) {
     certifications: () =>
       Section(
         "Certifications",
-        ...profile.certifications.map((c, i) => h(Text, { key: i, style: s.line }, h(Text, { style: s.strong }, c.name), h(Text, { style: s.muted }, ` · ${c.detail}`))),
+        // One paragraph to save space: "Name (detail) · Name (detail) …", or
+        // cv.certificationsLine (the same certificates, shorter) when given.
+        cv.certificationsLine ? h(Text, null, cv.certificationsLine) : h(Text, null, ...profile.certifications.flatMap((c, i) => [i ? "  ·  " : "", h(Text, { key: i, style: s.strong }, c.name), ` (${c.detail})`])),
       ),
 
-    languages: () => Section("Languages", h(Text, null, profile.languages.map((l) => (l.level ? `${l.name} ${l.level}` : l.name)).join("  ·  "))),
+    languages: () => Section("Languages", h(Text, null, languageLine())),
+
+    // Industry, one page: both short lists under one heading.
+    certificationsAndLanguages: () =>
+      Section(
+        "Certifications and languages",
+        h(Text, { style: s.line }, h(Text, { style: s.strong }, "Certifications: "), cv.certificationsLine),
+        h(Text, null, h(Text, { style: s.strong }, "Languages: "), languageLine()),
+      ),
   };
 
   const linkedin = profile.links.find((l) => l.id === "linkedin" && l.show);
   const github = profile.links.find((l) => l.id === "github" && l.show);
-  const site = `${SITE_URL}/en`;
+  const site = SITE_URL;
   const contactParts = [
-    h(Text, { key: "city" }, profile.city),
     linkedin && h(Link, { key: "li", style: s.link, src: linkedin.url }, plainUrl(linkedin.url)),
     github && h(Link, { key: "gh", style: s.link, src: github.url }, plainUrl(github.url)),
     h(Link, { key: "site", style: s.link, src: site }, plainUrl(site)),
@@ -275,10 +300,9 @@ function buildCv(kind) {
   const header = h(
     View,
     null,
-    h(Text, { style: s.docHeading }, "Curriculum Vitae"),
     h(Text, { style: s.name }, profile.name),
     h(Text, { style: s.tagline }, cv.title),
-    profile.availability ? h(Text, { style: { color: COLOR.muted, fontWeight: 600, marginTop: 1 } }, profile.availability) : null,
+    h(Text, { style: { color: COLOR.muted, fontWeight: 600, marginTop: 1 } }, [profile.city, profile.availability].filter(Boolean).join(" · ")),
     h(View, { style: s.contact }, ...contact),
   );
 

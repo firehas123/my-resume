@@ -107,14 +107,29 @@
 
   "_cvHelp": "The downloadable CVs (public/files/cv-<code>.pdf) are built from this file by `npm run cv`, which also runs during every build. cvProfile is the short Profile paragraph at the top of the CV. The CV never shows a phone number. It shows cvEmail only when cvShowEmail is true (and cvEmail is filled in), and the photo cvPhoto only when cvShowPhoto is true. A file public/files/europass-cv-<code>.pdf, if you add one, is offered in the download menu as \"Europass format\".",
   "cvProfile": {
-    "en": "Software engineer with backend experience: payment systems at i2c, microservices for the Careem Super App and an enterprise email encryption gateway at Zertificon. Currently a Master's student in Artificial Intelligence at FAU Erlangen-Nürnberg.",
-    "de": "Software Engineer mit Backend-Erfahrung: Zahlungssysteme bei i2c, Microservices für die Careem Super App und ein Enterprise-Gateway für E-Mail-Verschlüsselung bei Zertificon. Derzeit Masterstudent in Künstlicher Intelligenz an der FAU Erlangen-Nürnberg.",
-    "fr": "Ingénieur logiciel avec une expérience backend : systèmes de paiement chez i2c, microservices pour la Careem Super App et une passerelle de chiffrement des e-mails pour les entreprises chez Zertificon. Actuellement étudiant en master d’intelligence artificielle à la FAU Erlangen-Nürnberg.",
-    "es": "Ingeniero de software con experiencia en backend: sistemas de pago en i2c, microservices para la Careem Super App y una pasarela empresarial de cifrado de correo electrónico en Zertificon. Actualmente cursa un máster en Inteligencia Artificial en la FAU Erlangen-Nürnberg.",
-    "it": "Software engineer con esperienza backend: sistemi di pagamento presso i2c, microservices per la Careem Super App e un gateway enterprise di cifratura email presso Zertificon. Attualmente studente magistrale in Intelligenza Artificiale alla FAU Erlangen-Nürnberg.",
-    "nl": "Software engineer met backend-ervaring: betaalsystemen bij i2c, microservices voor de Careem Super App en een enterprise-gateway voor e-mailversleuteling bij Zertificon. Momenteel masterstudent Kunstmatige Intelligentie aan de FAU Erlangen-Nürnberg.",
-    "tr": "Backend deneyimine sahip yazılım mühendisi: i2c'de ödeme sistemleri, Careem Super App için microservices ve Zertificon'da kurumsal e-posta şifreleme ağ geçidi. Şu anda FAU Erlangen-Nürnberg'de Yapay Zekâ yüksek lisans öğrencisi.",
-    "ar": "مهندس برمجيات ذو خبرة في الـ Backend: أنظمة الدفع في i2c، وMicroservices لتطبيق Careem Super App، وبوابة مؤسسية لتشفير البريد الإلكتروني في Zertificon. حاليًا طالب ماجستير في الذكاء الاصطناعي في جامعة FAU Erlangen-Nürnberg."
+    "en": "Software engineer with backend experience: payment systems at i2c, microservices for the Careem Super App and an enterprise email encryption gateway at Zertificon. Currently a Master's student in AI at FAU Erlangen-Nürnberg, and running a personal AI-assisted platform that turns specifications into tested, deployed web apps.",
+    "de": "Software Engineer mit Backend-Erfahrung: Zahlungssysteme bei i2c, Microservices für die Careem Super App und ein Enterprise-Gateway für E-Mail-Verschlüsselung bei Zertificon. Derzeit Masterstudent in Künstlicher Intelligenz an der FAU Erlangen-Nürnberg; betreibt außerdem eine eigene KI-gestützte Plattform, die aus Spezifikationen getestete, live geschaltete Web-Apps macht.",
+    "fr": "Ingénieur logiciel avec une expérience backend : systèmes de paiement chez i2c, microservices pour la Careem Super App et une passerelle de chiffrement des e-mails pour les entreprises chez Zertificon. Actuellement étudiant en master d’intelligence artificielle à la FAU Erlangen-Nürnberg ; il gère aussi sa propre plateforme assistée par IA qui transforme des spécifications en applications web testées et déployées.",
+    "es": "Ingeniero de software con experiencia en backend: sistemas de pago en i2c, microservices para la Careem Super App y una pasarela empresarial de cifrado de correo electrónico en Zertificon. Actualmente cursa un máster en Inteligencia Artificial en la FAU Erlangen-Nürnberg y gestiona su propia plataforma asistida por IA que convierte especificaciones en aplicaciones web probadas y desplegadas.",
+    "it": "Software engineer con esperienza backend: sistemi di pagamento presso i2c, microservices per la Careem Super App e un gateway enterprise di cifratura email presso Zertificon. Attualmente studente magistrale in Intelligenza Artificiale alla FAU Erlangen-Nürnberg; gestisce anche una propria piattaforma assistita dall’IA che trasforma specifiche in web app testate e pubblicate.",
+    "nl": "Software engineer met backend-ervaring: betaalsystemen bij i2c, microservices voor de Careem Super App en een enterprise-gateway voor e-mailversleuteling bij Zertificon. Momenteel masterstudent Kunstmatige Intelligentie aan de FAU Erlangen-Nürnberg, en beheert een eigen AI-ondersteund platform dat specificaties omzet in geteste, live gezette webapps.",
+    "tr": "Backend deneyimine sahip yazılım mühendisi: i2c'de ödeme sistemleri, Careem Super App için microservices ve Zertificon'da kurumsal e-posta şifreleme ağ geçidi. Şu anda FAU Erlangen-Nürnberg'de Yapay Zekâ yüksek lisans öğrencisi; ayrıca spesifikasyonları test edilmiş ve yayına alınmış web uygulamalarına dönüştüren, yapay zekâ destekli kendi platformunu işletiyor.",
+    "ar": "مهندس برمجيات ذو خبرة في الـ Backend: أنظمة الدفع في i2c، وMicroservices لتطبيق Careem Super App، وبوابة مؤسسية لتشفير البريد الإلكتروني في Zertificon. حاليًا طالب ماجستير في الذكاء الاصطناعي في جامعة FAU Erlangen-Nürnberg، ويدير منصة شخصية مدعومة بالذكاء الاصطناعي تحوّل المواصفات إلى تطبيقات ويب مختبرة ومنشورة."
+  },
+  "_cvCurrentWorkHelp": "The \"Current work\" entry of the two English CVs (cv-industry-en.pdf, cv-university-en.pdf; scripts/build-cv-focused.mjs). Real facts only (Hassan, 25 Dec 2026): he designs, specifies, reviews and operates; AI coding agents write the code. No GitHub, no private host or tool names. app is the one AI-built app the CVs list (the other AI-built sites stay on the website only).",
+  "cvCurrentWork": {
+    "title": "AI-assisted engineering platform (personal)",
+    "start": "2026-11",
+    "bullets": [
+      "Designed and operate a headless home server that turns written specifications into tested, deployed web apps with AI coding agents: I design, specify, review and operate; the agents write the code.",
+      "Task queue and scheduler, automated tests and release to Vercel and Supabase, and a wake-on-demand GPU worker for local LLM jobs.",
+      "Monitoring and alerting with Prometheus, Grafana and Loki, plus phone notifications; 20+ apps live."
+    ],
+    "app": {
+      "name": "MHC Tools",
+      "url": "https://mhc-tools.vercel.app",
+      "summary": "in-browser file conversion for 200+ format pairs and end-to-end encrypted device-to-device transfer, tested with a 21 GB file."
+    }
   },
   "cvShowEmail": false,
   "cvEmail": "",
