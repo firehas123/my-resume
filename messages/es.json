@@ -86,6 +86,38 @@
     "platforms": "Plataformas",
     "groups": {
       "Other": "Otros"
+    },
+    "types": {
+      "web": "Aplicación web",
+      "desktop": "Aplicación de escritorio",
+      "android": "Aplicación Android",
+      "console": "Consola",
+      "game": "Juego",
+      "data": "Datos e investigación",
+      "automation": "Automatización",
+      "guide": "Guía"
+    },
+    "builtLabel": "Construido:",
+    "projectPage": "Abrir la página del proyecto",
+    "howBuilt": "Cómo está construido",
+    "media": {
+      "browserAlt": "Captura de {title} en un navegador",
+      "windowAlt": "Captura de {title}: {windows}",
+      "terminalAlt": "Grabación de terminal de una sesión corta con {title}",
+      "layoutAlt": "Vista previa del diseño real de la pantalla de {title}",
+      "layoutPreview": "Vista previa del diseño",
+      "pagesAlt": "Páginas de {title}",
+      "figureAlt": "Gráfico de resultados de {title}, {value}",
+      "figureLabel": "Resultado",
+      "sliderAlt": "Imagen de antes y después de {title}",
+      "sliderLabel": "Comparar la imagen original y la procesada de {title}",
+      "sliderValue": "{percent} % de imagen procesada",
+      "before": "Original",
+      "after": "Procesada",
+      "stillsAlt": "Arte del juego del repositorio {title}",
+      "gameArt": "Arte del juego del repo",
+      "flowAlt": "Ilustración: {title} lleva datos de {source} a {target}",
+      "illustration": "Ilustración"
     }
   },
   "project": {

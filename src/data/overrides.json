@@ -1,5 +1,5 @@
 {
-  "_help": "Manual changes per GitHub repo name. Keys starting with _ are ignored. Fields (all optional): hide (true keeps the repo off the site; for a fork, also skipped by npm run sync), include (true always shows a fork, even without commits of my own; run npm run sync after changing it), title, summary, group (any tab name, e.g. 'Python' or 'C / C++'; always wins over the automatic group), demo (URL, or null to remove), featured (true/false), order (number, lower comes first), studio (shows 'by <studio>'), platforms (list: 'android', 'ios'; shown as marks, see scripts/lib/platforms.mjs), stores ({ appStore, googlePlay }: store page URLs, or null for none). Overrides always win over the synced data.",
+  "_help": "Manual changes per GitHub repo name. Keys starting with _ are ignored. Fields (all optional): hide (true keeps the repo off the site; for a fork, also skipped by npm run sync), include (true always shows a fork, even without commits of my own; run npm run sync after changing it), title, summary, group (any tab name, e.g. 'Python' or 'C / C++'; always wins over the automatic group), demo (URL, or null to remove), featured (true/false), order (number, lower comes first), studio (shows 'by <studio>'), platforms (list: 'android', 'ios'; shown as marks, see scripts/lib/platforms.mjs), stores ({ appStore, googlePlay }: store page URLs, or null for none). type (card type chip: web, desktop, android, console, game, data, automation, guide), built (one line 'what I built / learned', from the real code; per language like summary). Overrides always win over the synced data.",
   "_example-repo-name": {
     "title": "A nicer title",
     "summary": "One line about what it does.",
@@ -19,15 +19,29 @@
       "it": "Un gioco 2D originale con visuale dall’alto (titolo provvisorio): traccia le rotte per far atterrare gli aerei in sicurezza. Realizzato con Unity e C# per iPad, iPhone e Android. In sviluppo: gira su iPad, i test su Android arriveranno più avanti.",
       "nl": "Een eigen 2D-spel van bovenaf gezien (werktitel): teken vliegroutes om vliegtuigen veilig te laten landen. Gebouwd met Unity en C# voor iPad, iPhone en Android. In ontwikkeling: draait op de iPad, testen op Android volgt later.",
       "tr": "Özgün, yukarıdan bakışlı bir 2D oyun (çalışma adı): uçuş rotaları çizerek uçakları güvenle indirin. iPad, iPhone ve Android için Unity ve C# ile geliştiriliyor. Geliştirme aşamasında: iPad’de çalışıyor, Android testleri daha sonra yapılacak.",
-      "ar": "لعبة ثنائية الأبعاد أصلية بمنظور علوي (اسم مبدئي): ارسم مسارات الطيران لتهبط الطائرات بأمان. تُطوَّر باستخدام Unity وC#\u200e لأجهزة iPad وiPhone وAndroid. قيد التطوير: تعمل على iPad، واختبارها على Android لاحقًا."
+      "ar": "لعبة ثنائية الأبعاد أصلية بمنظور علوي (اسم مبدئي): ارسم مسارات الطيران لتهبط الطائرات بأمان. تُطوَّر باستخدام Unity وC#‎ لأجهزة iPad وiPhone وAndroid. قيد التطوير: تعمل على iPad، واختبارها على Android لاحقًا."
     },
     "group": "C#",
     "studio": "MHC Studio",
-    "platforms": ["android", "ios"],
+    "platforms": [
+      "android",
+      "ios"
+    ],
     "_stores": "Store links for the game. When the game is in a store, replace null with the store page URL (one line each); the link then appears on the project card and page. null = no link shown.",
     "stores": {
       "appStore": null,
       "googlePlay": null
+    },
+    "type": "game",
+    "built": {
+      "en": "Unity 6 and C#: flight paths drawn by touch, with eight map themes from island to spaceport.",
+      "de": "Unity 6 und C#: Flugrouten per Fingertipp gezeichnet, acht Kartenthemen von Insel bis Raumhafen.",
+      "fr": "Unity 6 et C# : trajectoires tracées au doigt, huit thèmes de cartes, de l’île au spatioport.",
+      "es": "Unity 6 y C#: rutas de vuelo dibujadas con el dedo y ocho temas de mapa, de isla a puerto espacial.",
+      "it": "Unity 6 e C#: rotte di volo disegnate col dito e otto temi di mappa, dall’isola allo spazioporto.",
+      "nl": "Unity 6 en C#: vliegroutes tekenen met je vinger, acht kaartthema’s van eiland tot ruimtehaven.",
+      "tr": "Unity 6 ve C#: uçuş rotaları parmakla çiziliyor; adadan uzay limanına sekiz harita teması.",
+      "ar": "Unity 6 وC#: مسارات طيران تُرسم باللمس، وثمانية أنماط خرائط من الجزيرة إلى الميناء الفضائي."
     }
   },
   "my-resume": {
@@ -41,7 +55,8 @@
       "tr": "Bu web sitesi: Next.js ve TypeScript, GitHub’dan senkronize edilen projeler, bir iletişim formu, kendi ziyaret istatistikleri, sekiz dil ve View Transitions ile animasyonlar.",
       "ar": "هذا الموقع: Next.js وTypeScript، ومشاريع تُزامَن من GitHub، ونموذج تواصل، وإحصاءات زيارات خاصة به، وثماني لغات، وحركة مبنية على View Transitions."
     },
-    "demo": "https://my-resume-pied-tau.vercel.app"
+    "demo": "https://my-resume-pied-tau.vercel.app",
+    "hide": true
   },
   "INFO-VIZ": {
     "summary": {
@@ -53,6 +68,17 @@
       "nl": "Een oefenapp voor een vak informatievisualisatie: meerkeuze- en programmeervragen over zes modules, met het importeren van vragen, voortgangsstatistieken en een licht en donker thema, opgeslagen in de browser.",
       "tr": "Bilgi Görselleştirme dersi için bir öz değerlendirme uygulaması: altı modülde çoktan seçmeli ve kodlama soruları, soru içe aktarma, ilerleme istatistikleri ve açık/koyu tema; her şey tarayıcıda saklanır.",
       "ar": "تطبيق للاختبار الذاتي في مقرر تصوير المعلومات: أسئلة اختيار من متعدد وأسئلة برمجة في ستة أقسام، مع استيراد الأسئلة وإحصاءات التقدم ووضع فاتح وداكن، وكل ذلك محفوظ في المتصفح."
+    },
+    "type": "web",
+    "built": {
+      "en": "Plain JavaScript modules for quizzes, coding tasks and question import; progress kept in localStorage.",
+      "de": "Module in reinem JavaScript für Quiz, Programmieraufgaben und Fragenimport; Fortschritt in localStorage.",
+      "fr": "Modules JavaScript natifs pour quiz, exercices de code et import de questions ; progression dans localStorage.",
+      "es": "Módulos de JavaScript puro para tests, ejercicios de código e importación de preguntas; progreso en localStorage.",
+      "it": "Moduli JavaScript puro per quiz, esercizi di codice e import di domande; progressi salvati in localStorage.",
+      "nl": "Modules in puur JavaScript voor quizzen, codeeropdrachten en vragenimport; voortgang in localStorage.",
+      "tr": "Test, kodlama görevleri ve soru içe aktarma için saf JavaScript modülleri; ilerleme localStorage’da.",
+      "ar": "وحدات JavaScript خالصة للاختبارات وتمارين البرمجة واستيراد الأسئلة؛ التقدّم محفوظ في localStorage."
     }
   },
   "Fintech-Lending-Application": {
@@ -65,6 +91,17 @@
       "nl": "Een platform voor leningaanvragen: een API met Express en MongoDB voor aanvragen en aanbiedingen, en een React-frontend (Vite) met een beheeromgeving.",
       "tr": "Bir kredi başvuru platformu: başvurular ve teklifler için Express ve MongoDB tabanlı bir API ile yönetici paneli olan React (Vite) ön yüzü.",
       "ar": "منصة لطلبات القروض: واجهة API مبنية بـ Express وMongoDB للطلبات والعروض، وواجهة أمامية بـ React (Vite) مع لوحة إدارة."
+    },
+    "type": "web",
+    "built": {
+      "en": "Express and Mongoose API (with Twilio); React, Vite and Material UI front end with Chart.js charts.",
+      "de": "Express- und Mongoose-API (mit Twilio); Frontend mit React, Vite und Material UI, Diagramme mit Chart.js.",
+      "fr": "API Express et Mongoose (avec Twilio) ; front-end React, Vite et Material UI avec graphiques Chart.js.",
+      "es": "API con Express y Mongoose (con Twilio); front end con React, Vite y Material UI y gráficos de Chart.js.",
+      "it": "API Express e Mongoose (con Twilio); front end React, Vite e Material UI con grafici Chart.js.",
+      "nl": "Express- en Mongoose-API (met Twilio); front-end met React, Vite en Material UI, grafieken met Chart.js.",
+      "tr": "Express ve Mongoose API (Twilio ile); React, Vite ve Material UI ön yüzü, Chart.js grafikleri.",
+      "ar": "واجهة API بـExpress وMongoose (مع Twilio)؛ واجهة أمامية بـReact وVite وMaterial UI مع رسوم Chart.js."
     }
   },
   "Dots-Game": {
@@ -78,7 +115,18 @@
       "tr": "Klasik Dots and Boxes (kutu kapmaca) oyunu, tarayıcıda; JavaScript ve jQuery ile geliştirildi.",
       "ar": "لعبة النقاط والمربعات (Dots and Boxes) الكلاسيكية في المتصفح، مبنية بـ JavaScript وjQuery."
     },
-    "demo": "https://bucolic-tapioca-cb6269.netlify.app/"
+    "demo": "https://bucolic-tapioca-cb6269.netlify.app/",
+    "type": "game",
+    "built": {
+      "en": "jQuery game logic: clickable lines, detection of completed boxes, two-player turns and scores.",
+      "de": "Spiellogik mit jQuery: klickbare Linien, Erkennen fertiger Kästchen, Züge und Punkte für zwei Spieler.",
+      "fr": "Logique de jeu en jQuery : lignes cliquables, détection des carrés fermés, tours et scores à deux joueurs.",
+      "es": "Lógica de juego con jQuery: líneas clicables, detección de cuadros completos, turnos y puntos para dos jugadores.",
+      "it": "Logica di gioco in jQuery: linee cliccabili, rilevamento dei quadrati chiusi, turni e punteggi per due giocatori.",
+      "nl": "Spellogica in jQuery: klikbare lijnen, herkennen van volle vakjes, beurten en scores voor twee spelers.",
+      "tr": "jQuery oyun mantığı: tıklanabilir çizgiler, tamamlanan kutuları algılama, iki oyunculu sıra ve puan.",
+      "ar": "منطق لعبة بـjQuery: خطوط قابلة للنقر، واكتشاف المربعات المكتملة، وأدوار ونقاط للاعبَين."
+    }
   },
   "Employee-Management-System": {
     "summary": {
@@ -90,6 +138,17 @@
       "nl": "Een consoleprogramma in C dat werknemersgegevens in bestanden beheert: tonen, toevoegen, wijzigen en verwijderen.",
       "tr": "Dosyalarda saklanan çalışan kayıtlarını yöneten C ile yazılmış bir konsol programı: listeleme, ekleme, değiştirme ve silme.",
       "ar": "برنامج سطر أوامر بلغة C يدير سجلات الموظفين المحفوظة في ملفات: العرض والإضافة والتعديل والحذف."
+    },
+    "type": "console",
+    "built": {
+      "en": "C program that keeps records in text files: login, add, modify and delete, with a change log.",
+      "de": "C-Programm, das Datensätze in Textdateien speichert: Login, Hinzufügen, Ändern und Löschen, mit Änderungsprotokoll.",
+      "fr": "Programme C qui stocke les fiches dans des fichiers texte : connexion, ajout, modification et suppression, avec journal.",
+      "es": "Programa en C que guarda los registros en archivos de texto: login, alta, cambios y bajas, con registro de cambios.",
+      "it": "Programma C che salva i record in file di testo: login, aggiunta, modifica ed eliminazione, con registro delle modifiche.",
+      "nl": "C-programma dat gegevens in tekstbestanden bewaart: inloggen, toevoegen, wijzigen en verwijderen, met wijzigingslog.",
+      "tr": "Kayıtları metin dosyalarında tutan C programı: giriş, ekleme, değiştirme ve silme, değişiklik günlüğüyle.",
+      "ar": "برنامج بلغة C يحفظ السجلات في ملفات نصية: دخول وإضافة وتعديل وحذف، مع سجل للتغييرات."
     }
   },
   "SLU": {
@@ -102,6 +161,17 @@
       "nl": "Een visuele, klikbare studiekaart ter voorbereiding op het tentamen Speech and Language Understanding, gepubliceerd met GitHub Pages.",
       "tr": "Speech and Language Understanding sınavına hazırlık için görsel, tıklanabilir bir çalışma haritası; GitHub Pages ile yayınlandı.",
       "ar": "خريطة دراسية مرئية وتفاعلية للتحضير لامتحان Speech and Language Understanding، منشورة عبر GitHub Pages."
+    },
+    "type": "web",
+    "built": {
+      "en": "One self-contained HTML page (about 1,200 lines) with clickable topics, hosted on GitHub Pages.",
+      "de": "Eine eigenständige HTML-Seite (rund 1.200 Zeilen) mit anklickbaren Themen, auf GitHub Pages.",
+      "fr": "Une seule page HTML autonome (environ 1 200 lignes) aux thèmes cliquables, hébergée sur GitHub Pages.",
+      "es": "Una sola página HTML autónoma (unas 1.200 líneas) con temas clicables, alojada en GitHub Pages.",
+      "it": "Una sola pagina HTML autonoma (circa 1.200 righe) con argomenti cliccabili, ospitata su GitHub Pages.",
+      "nl": "Eén zelfstandige HTML-pagina (zo’n 1.200 regels) met klikbare onderwerpen, gehost op GitHub Pages.",
+      "tr": "Tıklanabilir konulara sahip tek, bağımsız bir HTML sayfası (yaklaşık 1.200 satır), GitHub Pages’te.",
+      "ar": "صفحة HTML واحدة مستقلة (نحو 1200 سطر) بمواضيع قابلة للنقر، مستضافة على GitHub Pages."
     }
   },
   "Admin-Patient-GUI": {
@@ -114,6 +184,17 @@
       "nl": "Een desktopapp in Java (Maven) met aparte functies voor beheerder en patiënt, met een database die in Docker draait.",
       "tr": "Yönetici ve hasta için ayrı işlevleri olan, Docker’da çalışan bir veritabanına dayanan Java (Maven) masaüstü uygulaması.",
       "ar": "تطبيق سطح مكتب بلغة Java (Maven) بوظائف منفصلة للمسؤول والمريض، تعتمد على قاعدة بيانات تعمل في Docker."
+    },
+    "type": "desktop",
+    "built": {
+      "en": "Two Swing apps built with Maven, JDBC to MySQL: sign-up and login, add doctors, book appointments.",
+      "de": "Zwei Swing-Apps mit Maven, JDBC zu MySQL: Registrierung und Login, Ärzte anlegen, Termine buchen.",
+      "fr": "Deux applications Swing avec Maven, JDBC vers MySQL : inscription et connexion, ajout de médecins, prise de rendez-vous.",
+      "es": "Dos apps Swing con Maven y JDBC a MySQL: registro e inicio de sesión, alta de médicos y reserva de citas.",
+      "it": "Due app Swing con Maven, JDBC verso MySQL: registrazione e login, aggiunta di medici, prenotazione di visite.",
+      "nl": "Twee Swing-apps met Maven, JDBC naar MySQL: registreren en inloggen, artsen toevoegen, afspraken boeken.",
+      "tr": "Maven ile iki Swing uygulaması, MySQL’e JDBC: kayıt ve giriş, doktor ekleme, randevu alma.",
+      "ar": "تطبيقا Swing مبنيّان بـMaven ومتصلان بـMySQL عبر JDBC: تسجيل ودخول، وإضافة أطباء، وحجز مواعيد."
     }
   },
   "google-app-script-sheet-data-dumping": {
@@ -126,6 +207,17 @@
       "nl": "Een Google Apps Script dat gegevens ophaalt via een API met tokenauthenticatie en ze in het actieve Google Sheet zet.",
       "tr": "Belirteçle kimlik doğrulaması yapan bir API’den veri çekip etkin Google E-Tablosu’na yazan bir Google Apps Script.",
       "ar": "سكربت Google Apps Script يجلب البيانات من واجهة API بمصادقة رمزية (Token) ويكتبها في جدول Google Sheets النشط."
+    },
+    "type": "automation",
+    "built": {
+      "en": "UrlFetchApp call with Basic auth; the JSON is mapped to fixed columns and appended row by row.",
+      "de": "UrlFetchApp-Aufruf mit Basic Auth; das JSON wird festen Spalten zugeordnet und Zeile für Zeile angefügt.",
+      "fr": "Appel UrlFetchApp avec authentification Basic ; le JSON est réparti en colonnes fixes et ajouté ligne par ligne.",
+      "es": "Llamada UrlFetchApp con autenticación Basic; el JSON se asigna a columnas fijas y se añade fila a fila.",
+      "it": "Chiamata UrlFetchApp con autenticazione Basic; il JSON viene mappato su colonne fisse e aggiunto riga per riga.",
+      "nl": "UrlFetchApp-aanroep met Basic auth; de JSON wordt aan vaste kolommen gekoppeld en rij voor rij toegevoegd.",
+      "tr": "Basic kimlik doğrulamalı UrlFetchApp çağrısı; JSON sabit sütunlara eşleniyor ve satır satır ekleniyor.",
+      "ar": "استدعاء UrlFetchApp بمصادقة Basic؛ تُوزَّع بيانات JSON على أعمدة ثابتة وتُضاف صفًّا صفًّا."
     }
   },
   "MHC-Solutions": {
@@ -141,6 +233,17 @@
       "nl": "Onderzoekt het verband tussen luchtvervuiling en ademhalingsgezondheid in Californië, van het verzamelen en bewerken van data tot statistische modellering.",
       "tr": "Kaliforniya’da hava kirliliği ile solunum sağlığı arasındaki ilişkiyi inceler; verilerin çıkarılması ve dönüştürülmesinden istatistiksel modellemeye kadar.",
       "ar": "يدرس العلاقة بين تلوث الهواء وصحة الجهاز التنفسي في كاليفورنيا، من استخراج البيانات وتحويلها حتى النمذجة الإحصائية."
+    },
+    "type": "data",
+    "built": {
+      "en": "Python pipeline pulling EPA air-quality and CDC health data, pandas transforms, pytest tests, regression in a notebook.",
+      "de": "Python-Pipeline mit EPA-Luftdaten und CDC-Gesundheitsdaten, pandas-Transformationen, pytest-Tests, Regression im Notebook.",
+      "fr": "Pipeline Python : données d’air EPA et de santé CDC, transformations pandas, tests pytest, régression dans un notebook.",
+      "es": "Pipeline en Python con datos de aire de la EPA y de salud de los CDC, pandas, pruebas con pytest y regresión en un notebook.",
+      "it": "Pipeline Python con dati sull’aria EPA e sanitari CDC, trasformazioni pandas, test pytest, regressione in un notebook.",
+      "nl": "Python-pipeline met luchtdata van de EPA en gezondheidsdata van de CDC, pandas, pytest-tests en regressie in een notebook.",
+      "tr": "EPA hava kalitesi ve CDC sağlık verilerini çeken Python hattı; pandas dönüşümleri, pytest testleri, defterde regresyon.",
+      "ar": "خط معالجة بـPython يجلب بيانات الهواء من EPA والصحة من CDC، مع تحويلات pandas واختبارات pytest وانحدار في دفتر Jupyter."
     }
   },
   "JAVA-EDITOR-RUN": {
@@ -153,6 +256,17 @@
       "nl": "Java Editor Runner, een ontwikkelomgeving om Java-code te schrijven, te bewerken en uit te voeren.",
       "tr": "Java Editor Runner: Java kodu yazmak, düzenlemek ve çalıştırmak için bir geliştirme ortamı.",
       "ar": "Java Editor Runner، بيئة تطوير لكتابة شيفرة Java وتحريرها وتشغيلها."
+    },
+    "type": "desktop",
+    "built": {
+      "en": "Java Swing editor with tabs, syntax highlighting and a Run action that compiles and starts the code.",
+      "de": "Java-Swing-Editor mit Tabs, Syntaxhervorhebung und einer Run-Aktion, die den Code kompiliert und startet.",
+      "fr": "Éditeur Java Swing à onglets, avec coloration syntaxique et une action Run qui compile et lance le code.",
+      "es": "Editor en Java Swing con pestañas, resaltado de sintaxis y una acción Run que compila y ejecuta el código.",
+      "it": "Editor Java Swing a schede, con evidenziazione della sintassi e un’azione Run che compila e avvia il codice.",
+      "nl": "Java Swing-editor met tabbladen, syntaxiskleuring en een Run-actie die de code compileert en start.",
+      "tr": "Sekmeli Java Swing düzenleyici; sözdizimi vurgulama ve kodu derleyip başlatan bir Run eylemi.",
+      "ar": "محرّر Java Swing بعلامات تبويب وتلوين للصياغة وأمر Run يترجم الشيفرة ويشغّلها."
     }
   },
   "Medizintechnik-II-Final-Project": {
@@ -165,6 +279,17 @@
       "nl": "Code en documentatie van een project dat verschillende technieken voor beeldbewerking implementeert en evalueert.",
       "tr": "Çeşitli görüntü işleme tekniklerini uygulayan ve değerlendiren bir projenin kodu ve dokümantasyonu.",
       "ar": "الشيفرة والتوثيق لمشروع يطبّق عدة تقنيات لمعالجة الصور ويقيّمها."
+    },
+    "type": "data",
+    "built": {
+      "en": "ImageJ macros for blur, Sobel/Prewitt/Scharr/Canny edges, thresholding and illumination correction; LaTeX report.",
+      "de": "ImageJ-Makros für Weichzeichnen, Sobel-/Prewitt-/Scharr-/Canny-Kanten, Schwellwerte und Beleuchtungskorrektur; Bericht in LaTeX.",
+      "fr": "Macros ImageJ : flou, contours Sobel/Prewitt/Scharr/Canny, seuillage et correction d’éclairage ; rapport en LaTeX.",
+      "es": "Macros de ImageJ para desenfoque, bordes Sobel/Prewitt/Scharr/Canny, umbralización y corrección de iluminación; informe en LaTeX.",
+      "it": "Macro ImageJ per sfocatura, bordi Sobel/Prewitt/Scharr/Canny, soglie e correzione dell’illuminazione; relazione in LaTeX.",
+      "nl": "ImageJ-macro’s voor vervagen, Sobel/Prewitt/Scharr/Canny-randen, drempelwaarden en belichtingscorrectie; verslag in LaTeX.",
+      "tr": "Bulanıklaştırma, Sobel/Prewitt/Scharr/Canny kenarları, eşikleme ve aydınlatma düzeltmesi için ImageJ makroları; LaTeX rapor.",
+      "ar": "وحدات ماكرو في ImageJ للتمويه وكشف الحواف (Sobel وPrewitt وScharr وCanny) والعتبة وتصحيح الإضاءة؛ تقرير بـLaTeX."
     }
   },
   "E-Commerce-Clothing": {
@@ -177,6 +302,17 @@
       "nl": "Chic Threads, een full-stack kledingwinkel op de MERN-stack waar gebruikers producten bekijken, kiezen en kopen.",
       "tr": "Chic Threads: MERN yığını üzerine kurulu, kullanıcıların ürünlere göz atıp seçtiği ve satın aldığı full-stack bir giyim mağazası.",
       "ar": "Chic Threads، متجر ملابس متكامل (Full-Stack) مبني على MERN، يتصفح فيه المستخدمون المنتجات ويختارونها ويشترونها."
+    },
+    "type": "web",
+    "built": {
+      "en": "Three parts: React/Redux shop, React admin with charts, Express/MongoDB API with JWT login and Stripe checkout.",
+      "de": "Drei Teile: Shop mit React/Redux, Admin mit Diagrammen, Express/MongoDB-API mit JWT-Login und Stripe-Bezahlung.",
+      "fr": "Trois parties : boutique React/Redux, admin React avec graphiques, API Express/MongoDB avec connexion JWT et paiement Stripe.",
+      "es": "Tres partes: tienda con React/Redux, panel de administración con gráficos y API Express/MongoDB con login JWT y pago con Stripe.",
+      "it": "Tre parti: negozio React/Redux, admin React con grafici, API Express/MongoDB con login JWT e pagamento Stripe.",
+      "nl": "Drie delen: winkel in React/Redux, beheer met grafieken, Express/MongoDB-API met JWT-login en betalen via Stripe.",
+      "tr": "Üç bölüm: React/Redux mağaza, grafikli React yönetim paneli, JWT girişli ve Stripe ödemeli Express/MongoDB API.",
+      "ar": "ثلاثة أجزاء: متجر React/Redux، ولوحة إدارة برسوم بيانية، وواجهة API بـExpress وMongoDB مع دخول JWT ودفع Stripe."
     }
   },
   "my-tralive-netlifyapp": {
@@ -189,6 +325,17 @@
       "nl": "Tralive, een webapp met hulpmiddelen en informatie om reizen te plannen en ervan te genieten.",
       "tr": "Tralive: seyahat planlamak ve keyfini çıkarmak için araçlar ve kaynaklar sunan bir web uygulaması.",
       "ar": "Tralive، تطبيق ويب يقدم أدوات وموارد لتخطيط الرحلات والاستمتاع بها."
+    },
+    "type": "web",
+    "built": {
+      "en": "React single-page app styled with Bootstrap, built and deployed on Netlify.",
+      "de": "React-Single-Page-App mit Bootstrap-Styling, gebaut und veröffentlicht auf Netlify.",
+      "fr": "Application monopage React stylée avec Bootstrap, compilée et publiée sur Netlify.",
+      "es": "Aplicación de una sola página en React con Bootstrap, compilada y publicada en Netlify.",
+      "it": "App a pagina singola in React con Bootstrap, compilata e pubblicata su Netlify.",
+      "nl": "Single-page-app in React met Bootstrap, gebouwd en gepubliceerd op Netlify.",
+      "tr": "Bootstrap ile biçimlendirilmiş tek sayfalık React uygulaması; Netlify’da derlenip yayımlandı.",
+      "ar": "تطبيق React من صفحة واحدة بتنسيق Bootstrap، مبنيّ ومنشور على Netlify."
     }
   },
   "Hockey-proj-JSP": {
@@ -201,6 +348,17 @@
       "nl": "Een beheersysteem voor hockey in JavaServer Pages (JSP) voor speler- en wedstrijdgegevens.",
       "tr": "Oyuncu ve maç verileri için JavaServer Pages (JSP) ile geliştirilmiş bir hokey yönetim sistemi.",
       "ar": "نظام لإدارة الهوكي مبني بـ JavaServer Pages (JSP) لبيانات اللاعبين والمباريات."
+    },
+    "type": "web",
+    "built": {
+      "en": "JSP pages on Tomcat with JDBC to MySQL: list a team’s players, then edit and update them.",
+      "de": "JSP-Seiten auf Tomcat mit JDBC zu MySQL: Spieler eines Teams anzeigen, bearbeiten und speichern.",
+      "fr": "Pages JSP sur Tomcat avec JDBC vers MySQL : lister les joueurs d’une équipe, les modifier et les enregistrer.",
+      "es": "Páginas JSP en Tomcat con JDBC a MySQL: listar los jugadores de un equipo, editarlos y guardarlos.",
+      "it": "Pagine JSP su Tomcat con JDBC verso MySQL: elenco dei giocatori di una squadra, modifica e salvataggio.",
+      "nl": "JSP-pagina’s op Tomcat met JDBC naar MySQL: spelers van een team tonen, bewerken en opslaan.",
+      "tr": "Tomcat üzerinde MySQL’e JDBC ile bağlanan JSP sayfaları: takım oyuncularını listeleme, düzenleme, kaydetme.",
+      "ar": "صفحات JSP على Tomcat متصلة بـMySQL عبر JDBC: عرض لاعبي الفريق ثم تعديلهم وحفظهم."
     }
   },
   "GitHub-Essentials-Guide": {
@@ -213,6 +371,17 @@
       "nl": "Een interactieve gids voor GitHub met stapsgewijze uitleg van de basishandelingen.",
       "tr": "Temel işlemler için adım adım talimatlar içeren etkileşimli bir GitHub rehberi.",
       "ar": "دليل تفاعلي إلى GitHub مع تعليمات خطوة بخطوة للعمليات الأساسية."
+    },
+    "type": "guide",
+    "built": {
+      "en": "One HTML page: create a repo, commit, push and view history, each step with real screenshots.",
+      "de": "Eine HTML-Seite: Repository anlegen, Commit, Push und Verlauf, jeder Schritt mit echten Screenshots.",
+      "fr": "Une page HTML : créer un dépôt, commit, push et historique, chaque étape avec de vraies captures.",
+      "es": "Una página HTML: crear un repositorio, commit, push e historial, cada paso con capturas reales.",
+      "it": "Una pagina HTML: creare un repository, commit, push e cronologia, ogni passo con screenshot reali.",
+      "nl": "Eén HTML-pagina: repository maken, commit, push en geschiedenis, elke stap met echte screenshots.",
+      "tr": "Tek HTML sayfası: depo oluşturma, commit, push ve geçmiş; her adım gerçek ekran görüntüleriyle.",
+      "ar": "صفحة HTML واحدة: إنشاء مستودع وcommit وpush وعرض السجل، وكل خطوة بلقطات شاشة حقيقية."
     }
   },
   "UnitConverter": {
@@ -225,6 +394,17 @@
       "nl": "Een eenhedenomrekenaar in Java voor lengte, gewicht, temperatuur en meer.",
       "tr": "Uzunluk, ağırlık, sıcaklık ve daha fazlası için Java ile yazılmış bir birim dönüştürücü.",
       "ar": "محوّل وحدات بلغة Java للطول والوزن ودرجة الحرارة وغيرها."
+    },
+    "type": "android",
+    "built": {
+      "en": "Android app in Java: one ConstraintLayout screen that converts kilograms to pounds.",
+      "de": "Android-App in Java: ein ConstraintLayout-Bildschirm, der Kilogramm in Pfund umrechnet.",
+      "fr": "Application Android en Java : un écran ConstraintLayout qui convertit les kilogrammes en livres.",
+      "es": "App Android en Java: una pantalla con ConstraintLayout que convierte kilogramos en libras.",
+      "it": "App Android in Java: una schermata ConstraintLayout che converte chilogrammi in libbre.",
+      "nl": "Android-app in Java: één ConstraintLayout-scherm dat kilogram omrekent naar pond.",
+      "tr": "Java ile Android uygulaması: kilogramı librey çeviren tek bir ConstraintLayout ekranı.",
+      "ar": "تطبيق Android بلغة Java: شاشة واحدة بـConstraintLayout تحوّل الكيلوغرام إلى رطل."
     }
   },
   "Advanced-Account-Management-System": {
@@ -237,6 +417,17 @@
       "nl": "Een C++-applicatie voor het beheren van accounts.",
       "tr": "Hesap yönetimi işlemleri için bir C++ uygulaması.",
       "ar": "تطبيق بلغة C++ لعمليات إدارة الحسابات."
+    },
+    "type": "console",
+    "built": {
+      "en": "Object-oriented C++ (customer, account and transaction classes) behind a menu-driven console.",
+      "de": "Objektorientiertes C++ (Klassen für Kunden, Konten und Buchungen) hinter einem Konsolenmenü.",
+      "fr": "C++ orienté objet (classes client, compte et mouvement) derrière un menu en console.",
+      "es": "C++ orientado a objetos (clases de cliente, cuenta y movimiento) tras un menú de consola.",
+      "it": "C++ a oggetti (classi per cliente, conto e movimento) dietro un menu da console.",
+      "nl": "Objectgeoriënteerd C++ (klassen voor klant, rekening en boeking) achter een consolemenu.",
+      "tr": "Menü tabanlı konsolun arkasında nesne yönelimli C++ (müşteri, hesap ve hareket sınıfları).",
+      "ar": "لغة C++ كائنية (أصناف للعميل والحساب والحركة) خلف قائمة في الطرفية."
     }
   },
   "keyLogger": {
@@ -249,7 +440,8 @@
       "nl": "Een keylogger in Java die toetsaanslagen vastlegt, geschreven voor educatieve doeleinden om te laten zien hoe keylogging werkt.",
       "tr": "Tuş vuruşlarını kaydeden, keylogging’in nasıl çalıştığını göstermek amacıyla eğitim için yazılmış bir Java keylogger’ı.",
       "ar": "برنامج Keylogger بلغة Java يسجل ضغطات المفاتيح، كُتب لأغراض تعليمية لشرح طريقة عمل تسجيل المفاتيح."
-    }
+    },
+    "hide": true
   },
   "Chat-Java": {
     "summary": {
@@ -261,6 +453,17 @@
       "nl": "Een realtime chatapplicatie in Java, gebouwd op de netwerkfuncties van Java.",
       "tr": "Java’nın ağ özellikleri üzerine kurulu, gerçek zamanlı bir Java sohbet uygulaması.",
       "ar": "تطبيق محادثة فورية بلغة Java، مبني على إمكانات الشبكات في Java."
+    },
+    "type": "desktop",
+    "built": {
+      "en": "Java socket server that relays every message to all connected Swing clients.",
+      "de": "Java-Socket-Server, der jede Nachricht an alle verbundenen Swing-Clients weiterleitet.",
+      "fr": "Serveur Java à sockets qui relaie chaque message vers tous les clients Swing connectés.",
+      "es": "Servidor de sockets en Java que reenvía cada mensaje a todos los clientes Swing conectados.",
+      "it": "Server Java a socket che inoltra ogni messaggio a tutti i client Swing collegati.",
+      "nl": "Java-socketserver die elk bericht doorstuurt naar alle verbonden Swing-clients.",
+      "tr": "Her mesajı bağlı tüm Swing istemcilerine ileten Java soket sunucusu.",
+      "ar": "خادم مقابس بـJava يمرّر كل رسالة إلى جميع عملاء Swing المتصلين."
     }
   },
   "Comprehensive-C-MCQ-Platform-for-Educational-Assessment": {
@@ -273,6 +476,17 @@
       "nl": "Een platform voor meerkeuzetoetsen in C++: docenten maken, nemen en beoordelen toetsen in de console of importeren vragen uit externe bestanden.",
       "tr": "C++ ile çoktan seçmeli sınav platformu: eğitmenler konsolda sınav oluşturur, uygular ve puanlar ya da soruları harici dosyalardan içe aktarır.",
       "ar": "منصة اختبارات اختيار من متعدد بلغة C++: ينشئ المعلمون الاختبارات ويجرونها ويصححونها في سطر الأوامر، أو يستوردون الأسئلة من ملفات خارجية."
+    },
+    "type": "console",
+    "built": {
+      "en": "C++ console quiz: questions loaded from text files, answers scored, results saved per class.",
+      "de": "C++-Konsolenquiz: Fragen aus Textdateien, Antworten bewertet, Ergebnisse pro Klasse gespeichert.",
+      "fr": "Quiz C++ en console : questions lues depuis des fichiers texte, réponses notées, résultats enregistrés par classe.",
+      "es": "Test en consola en C++: preguntas desde archivos de texto, respuestas puntuadas, resultados guardados por clase.",
+      "it": "Quiz C++ da console: domande da file di testo, risposte valutate, risultati salvati per classe.",
+      "nl": "C++-consolequiz: vragen uit tekstbestanden, antwoorden beoordeeld, resultaten per klas opgeslagen.",
+      "tr": "C++ konsol testi: sorular metin dosyalarından, cevaplar puanlanıyor, sonuçlar sınıf bazında kaydediliyor.",
+      "ar": "اختبار في الطرفية بـC++: أسئلة من ملفات نصية، وتصحيح للإجابات، وحفظ النتائج لكل صف."
     }
   },
   "Dynamic-Country-Explorer": {
@@ -285,6 +499,17 @@
       "nl": "Eén dynamische webpagina om de regio’s van de wereld te verkennen en details over hun landen op te zoeken.",
       "tr": "Dünyanın bölgelerini keşfetmek ve ülkeleri hakkında ayrıntılı bilgi almak için tek sayfalık dinamik bir web sayfası.",
       "ar": "صفحة ويب تفاعلية واحدة لاستكشاف مناطق العالم والاطلاع على تفاصيل دولها."
+    },
+    "type": "web",
+    "built": {
+      "en": "Vanilla JavaScript that fetches the countries of a region from a REST API and builds the results on the page.",
+      "de": "Reines JavaScript, das die Länder einer Region über eine REST-API lädt und die Ergebnisse auf der Seite aufbaut.",
+      "fr": "JavaScript natif qui récupère les pays d’une région via une API REST et construit les résultats dans la page.",
+      "es": "JavaScript puro que obtiene los países de una región desde una API REST y muestra los resultados en la página.",
+      "it": "JavaScript puro che recupera i paesi di una regione da un’API REST e costruisce i risultati nella pagina.",
+      "nl": "Puur JavaScript dat de landen van een regio via een REST-API ophaalt en de resultaten op de pagina zet.",
+      "tr": "Bir bölgenin ülkelerini REST API’den çekip sonuçları sayfada oluşturan saf JavaScript.",
+      "ar": "JavaScript خالص يجلب دول المنطقة من واجهة REST ويبني النتائج في الصفحة."
     }
   }
 }

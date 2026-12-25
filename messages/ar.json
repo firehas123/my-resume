@@ -86,6 +86,38 @@
     "platforms": "المنصات",
     "groups": {
       "Other": "أخرى"
+    },
+    "types": {
+      "web": "تطبيق ويب",
+      "desktop": "تطبيق سطح المكتب",
+      "android": "تطبيق Android",
+      "console": "طرفية",
+      "game": "لعبة",
+      "data": "بيانات وبحث",
+      "automation": "أتمتة",
+      "guide": "دليل"
+    },
+    "builtLabel": "ما بنيته:",
+    "projectPage": "افتح صفحة المشروع",
+    "howBuilt": "كيف بُني",
+    "media": {
+      "browserAlt": "لقطة شاشة لـ{title} في متصفح",
+      "windowAlt": "لقطة شاشة لـ{title}: {windows}",
+      "terminalAlt": "تسجيل طرفية لجلسة قصيرة مع {title}",
+      "layoutAlt": "معاينة لتخطيط الشاشة الحقيقي في {title}",
+      "layoutPreview": "معاينة التخطيط",
+      "pagesAlt": "صفحات {title}",
+      "figureAlt": "رسم النتائج في {title}، {value}",
+      "figureLabel": "النتيجة",
+      "sliderAlt": "صورة قبل وبعد في {title}",
+      "sliderLabel": "قارن الصورة الأصلية والصورة المعالجة في {title}",
+      "sliderValue": "{percent}% من الصورة المعالجة",
+      "before": "الأصل",
+      "after": "بعد المعالجة",
+      "stillsAlt": "رسوم اللعبة من مستودع {title}",
+      "gameArt": "رسوم اللعبة من المستودع",
+      "flowAlt": "رسم توضيحي: ينقل {title} البيانات من {source} إلى {target}",
+      "illustration": "رسم توضيحي"
     }
   },
   "project": {

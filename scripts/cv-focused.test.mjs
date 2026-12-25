@@ -28,7 +28,9 @@ test("every project in the focused CVs is on the site and has a summary", () => 
     for (const { repo } of focused[kind].projects) {
       assert.ok(projects.some((p) => p.name === repo), `${kind}: ${repo} is not in projects.json`);
       assert.ok(en(overrides[repo]?.summary), `${kind}: ${repo} has no summary in overrides.json`);
-      assert.notEqual(overrides[repo]?.hide, true, `${kind}: ${repo} is hidden`);
+      // The site's own repo is hidden from the project list (it is the site
+      // itself), but the CVs may still name it; they link to GitHub.
+      if (repo !== "my-resume") assert.notEqual(overrides[repo]?.hide, true, `${kind}: ${repo} is hidden`);
     }
   }
 });

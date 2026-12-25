@@ -112,9 +112,10 @@
   box-shadow: var(--lift-shadow);
 }
 
+/* The same height on every card, whatever the media (no layout shift). */
 .media {
   position: relative;
-  height: 240px;
+  height: 280px;
   background: var(--media-bg);
 }
 
@@ -130,10 +131,18 @@
   padding: 32px;
 }
 
-.language {
-  font-size: 15px;
-  font-weight: 700;
+/* Type chip ("Web app", "Console", ...): neutral pill, accent text. */
+.type {
+  align-self: flex-start;
+  padding: 3px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
   color: var(--accent);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.6;
 }
 
 .title {
@@ -156,6 +165,23 @@
 .summary {
   font-size: 17px;
   color: var(--muted);
+  /* Short on the card; the full text is on the project page. */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+
+/* "What I built / learned", from the real code. */
+.built {
+  font-size: 16px;
+  color: var(--text-2);
+}
+
+.builtLabel {
+  font-weight: 700;
+  color: var(--text);
 }
 
 /* Small, non-interactive language labels. */
@@ -193,12 +219,80 @@
   padding-top: 8px;
 }
 
-.links a {
+.links a,
+.detailsToggle {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   font-size: 17px;
   font-weight: 700;
+}
+
+/* "Details" opens the flow diagram inside the card. */
+.detailsToggle {
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.chevron {
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform var(--dur-quick) var(--ease-out);
+}
+
+.detailsToggle[aria-expanded="true"] .chevron {
+  margin-top: 4px;
+  transform: rotate(-135deg);
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.details[hidden] {
+  display: none;
+}
+
+.details a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+}
+
+.detailsDiagram {
+  align-self: stretch;
+  margin: 0;
+  padding: 16px 12px;
+  border-radius: 16px;
+  background: var(--media-bg);
+}
+
+/* The diagram scales with its width; keep it at a readable size on wide cards. */
+.detailsDiagram > :not(.detailsTitle) {
+  max-width: 320px;
+  margin-inline: auto;
+}
+
+.detailsTitle {
+  margin-bottom: 8px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
 .footer {
@@ -241,6 +335,10 @@
 }
 
 @media (max-width: 640px) {
+  .media {
+    height: 240px;
+  }
+
   .inner {
     padding-block: 80px;
   }

@@ -5,11 +5,13 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { motion, useReducedMotion } from "motion/react";
-import { useState, useSyncExternalStore, ViewTransition } from "react";
+import { useId, useState, useSyncExternalStore, ViewTransition } from "react";
 import { TiltCard } from "@/components/motion/TiltCard";
 import { ProjectTile } from "@/components/ui/ProjectTile";
 import { ProjectDiagram } from "@/components/projects/ProjectDiagram";
+import { ProjectMedia } from "@/components/projects/ProjectMedia";
 import type { Diagram } from "@/lib/diagrams";
+import type { ProjectMedia as Media } from "@/lib/projectMedia";
 import { PlatformMarks, type PlatformMark } from "@/components/ui/PlatformMarks";
 import { Reveal } from "@/components/ui/Reveal";
 import styles from "./Projects.module.css";
@@ -26,7 +28,11 @@ export type ProjectCardData = {
   codeUrl: string;
   demoUrl: string | null;
   image: string | null;
-  diagram: Diagram | null; // flow diagram, shown when there is no screenshot
+  media: Media | null; // real captures (npm run capture); wins over `image`
+  diagram: Diagram | null; // flow diagram: in "Details", or the media when nothing was captured
+  type: string | null; // card type chip, e.g. "web" (see PROJECT_TYPES)
+  built: string; // one line "what I built / learned"; may be ""
+  builtInEnglish: boolean;
   studio: string | null; // shown as "by <studio>"
   platforms: PlatformMark[];
   stores: { id: string; name: string; url: string }[];
@@ -159,13 +165,19 @@ export function ProjectTabs({ projects, groups, heading, githubUrl }: ProjectTab
 function ProjectCard({ project }: { project: ProjectCardData }) {
   const t = useTranslations("projects");
   const tCommon = useTranslations("common");
-  const groupName = useGroupName();
+  const [open, setOpen] = useState(false);
+  const detailsId = useId();
+  // The flow diagram is the media only when nothing could be captured;
+  // otherwise it moves into "Details".
+  const diagramInDetails = Boolean((project.media || project.image) && project.diagram);
   return (
     <TiltCard className={styles.card}>
-      {/* Shared with the project page: the image grows into its hero image. */}
+      {/* Shared with the project page: the media grows into its hero. */}
       <ViewTransition name={`project-media-${project.slug}`} share="morph" default="none">
         <div className={styles.media} data-print="hide">
-          {project.image ? (
+          {project.media ? (
+            <ProjectMedia media={project.media} title={project.title} />
+          ) : project.image ? (
             <Image src={project.image} alt="" fill sizes="(max-width: 960px) 100vw, 540px" className={styles.mediaImage} />
           ) : project.diagram ? (
             <ProjectDiagram diagram={project.diagram} name={project.title} variant="card" />
@@ -175,7 +187,7 @@ function ProjectCard({ project }: { project: ProjectCardData }) {
         </div>
       </ViewTransition>
       <div className={styles.body}>
-        <p className={styles.language}>{groupName(project.group)}</p>
+        {project.type && <p className={styles.type}>{t(`types.${project.type}`)}</p>}
         <ViewTransition name={`project-title-${project.slug}`} share="morph" default="none">
           {/* Repo names keep their own direction, also in right-to-left languages. */}
           <h3 className={styles.title} dir="auto">
@@ -187,6 +199,12 @@ function ProjectCard({ project }: { project: ProjectCardData }) {
           <p className={styles.summary}>
             <span lang={project.summaryInEnglish ? "en" : undefined}>{project.summary}</span>
             {project.summaryInEnglish && <span className="lang-note">{tCommon("inEnglish")}</span>}
+          </p>
+        )}
+        {project.built && (
+          <p className={styles.built}>
+            <span className={styles.builtLabel}>{t("builtLabel")}</span>{" "}
+            <span lang={project.builtInEnglish ? "en" : undefined}>{project.built}</span>
           </p>
         )}
         {(project.isFork || project.languages.length > 0) && (
@@ -201,14 +219,6 @@ function ProjectCard({ project }: { project: ProjectCardData }) {
         )}
         <PlatformMarks platforms={project.platforms} label={t("platforms")} />
         <div className={styles.links}>
-          <Link href={{ pathname: "/projects/[slug]", params: { slug: project.slug } }} className="u-link">
-            {t("details")}
-            <span className="visually-hidden"> {t("detailsHidden", { title: project.title })}</span>
-          </Link>
-          <a href={project.codeUrl} className="u-link" target="_blank" rel="noopener noreferrer">
-            {t("code")}
-            <span className="visually-hidden"> {t("codeHidden", { title: project.title })}</span>
-          </a>
           {project.demoUrl && (
             <a href={project.demoUrl} className="u-link" target="_blank" rel="noopener noreferrer">
               {t("liveDemo")}
@@ -221,7 +231,37 @@ function ProjectCard({ project }: { project: ProjectCardData }) {
               <span className="visually-hidden"> {t("storeHidden", { title: project.title })}</span>
             </a>
           ))}
+          <a href={project.codeUrl} className="u-link" target="_blank" rel="noopener noreferrer">
+            {t("code")}
+            <span className="visually-hidden"> {t("codeHidden", { title: project.title })}</span>
+          </a>
+          {diagramInDetails ? (
+            <button type="button" className={`u-link ${styles.detailsToggle}`} aria-expanded={open} aria-controls={detailsId} onClick={() => setOpen((v) => !v)}>
+              {t("details")}
+              <span className="visually-hidden"> {t("detailsHidden", { title: project.title })}</span>
+              <span className={styles.chevron} aria-hidden="true" />
+            </button>
+          ) : (
+            <Link href={{ pathname: "/projects/[slug]", params: { slug: project.slug } }} className="u-link">
+              {t("details")}
+              <span className="visually-hidden"> {t("detailsHidden", { title: project.title })}</span>
+            </Link>
+          )}
         </div>
+        {diagramInDetails && (
+          <div id={detailsId} className={styles.details} hidden={!open}>
+            {open && project.diagram && (
+              <figure className={styles.detailsDiagram}>
+                <figcaption className={styles.detailsTitle}>{t("howBuilt")}</figcaption>
+                <ProjectDiagram diagram={project.diagram} name={project.title} />
+              </figure>
+            )}
+            <Link href={{ pathname: "/projects/[slug]", params: { slug: project.slug } }} className="u-link">
+              {t("projectPage")}
+              <span className="visually-hidden"> {t("detailsHidden", { title: project.title })}</span>
+            </Link>
+          </div>
+        )}
       </div>
     </TiltCard>
   );

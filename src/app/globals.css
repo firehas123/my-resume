@@ -10,7 +10,7 @@
 :root {
   /* The two accents. Changing either one is a one-line change here. */
   --accent-bright: #5be3a8; /* dark theme and the black bands (mint green) */
-  --accent-deep: #0b7a54; /* light theme (deep green) */
+  --accent-deep: #076646; /* light theme (deep green, 6.5:1 on the paper background) */
 
   /* Layout */
   --container: 1184px; /* 74rem page width + gutters */
@@ -68,8 +68,9 @@
 :root[data-theme="dark"],
 .band-dark {
   color-scheme: dark;
-  --bg: #000000;
-  --bg-alt: #0a0a0c;
+  /* Near-black instead of pure black: less glare on phone OLED screens. */
+  --bg: #0a0a0b;
+  --bg-alt: #111114;
   --card: #141417;
   --card-border: transparent;
   --text: #f4f4f5;
@@ -82,7 +83,7 @@
   --btn-bg: #f4f4f5;
   --btn-text: #000000;
   --btn-outline: #3f3f46;
-  --header-bg: color-mix(in srgb, #0a0a0c 78%, transparent);
+  --header-bg: color-mix(in srgb, #0a0a0b 78%, transparent);
   --pill-bg: #17171b;
   --pill-border: transparent;
   --track-bg: #141417;
@@ -106,6 +107,15 @@
   --stack-testing: #94a3b8;
   --stack-ai: #f472b6;
   --stack-lang: #22d3ee;
+  /* Frames around project captures (browser, window, phone, terminal). */
+  --frame-bar: #232329;
+  --frame-dot: #4a4a52;
+  --frame-address: #2e2e35;
+  --device: #050506;
+  --device-ring: #3a3a42;
+  --terminal-bg: #0d0d10; /* same as the background baked into the terminal SVGs */
+  --badge-bg: rgb(10 10 11 / 0.82);
+  --badge-text: #f4f4f5;
 }
 
 :root[data-theme="light"] {
@@ -130,13 +140,21 @@
   --track-bg: #e9e9ec;
   --media-bg: #ededf0;
   --error: #b42318;
-  --success: #0b7a54;
+  --success: #076646;
   --logo-chip: #ffffff;
   --logo-chip-text: #0b0b0d;
   --ring: 0 0 0 1px rgb(11 11 13 / 0.07);
   --card-shadow: var(--ring), 0 1px 2px rgb(11 11 13 / 0.05), 0 2px 6px -2px rgb(11 11 13 / 0.05);
   --lift-shadow: var(--ring), 0 2px 4px -1px rgb(11 11 13 / 0.05), 0 12px 28px -10px rgb(11 11 13 / 0.16);
   --float-shadow: var(--ring), 0 4px 8px -2px rgb(11 11 13 / 0.06), 0 28px 64px -20px rgb(11 11 13 / 0.28);
+  --frame-bar: #f4f4f6;
+  --frame-dot: #c9c9d0;
+  --frame-address: #e4e4e9;
+  --device: #0b0b0d;
+  --device-ring: #0b0b0d;
+  --terminal-bg: #0d0d10;
+  --badge-bg: rgb(11 11 13 / 0.82);
+  --badge-text: #ffffff;
   /* Tech stack groups, the same colours as in the CV (scripts/lib/stack.mjs). */
   --stack-java: #c2410c;
   --stack-data: #047857;
@@ -149,15 +167,16 @@
 
 /* Fixed backgrounds, readable inside bands (which redefine --bg). */
 :root {
-  --band-black: #000000; /* the black band (footer, the contact card) */
-  --page-bg: #000000;
-  --page-bg-alt: #0a0a0c;
-  --band-dark-bg: #0a0a0c; /* About */
+  --band-black: #0a0a0b; /* the black band (footer, the contact card) */
+  --page-bg: #0a0a0b;
+  --page-bg-alt: #111114;
+  --band-dark-bg: #111114; /* About */
   --band-light-bg: #f1f2f4;
 }
 
 :root[data-theme="light"] {
   --band-black: #0a0a0c;
+  --band-dark-bg: #0a0a0c;
   --page-bg: #f7f7f8;
   --page-bg-alt: #efeff1;
 }
@@ -765,7 +784,7 @@ html.theme-switching::view-transition-new(root) {
     --text: #000000;
     --muted: #3f3f46;
     --line: #d4d4d8;
-    --accent: #0b7a54;
+    --accent: #076646;
     --page-bg: #ffffff;
     --page-bg-alt: #ffffff;
     --band-black: #ffffff;

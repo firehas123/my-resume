@@ -86,6 +86,38 @@
     "platforms": "Platformlar",
     "groups": {
       "Other": "Diğer"
+    },
+    "types": {
+      "web": "Web uygulaması",
+      "desktop": "Masaüstü uygulaması",
+      "android": "Android uygulaması",
+      "console": "Konsol",
+      "game": "Oyun",
+      "data": "Veri ve araştırma",
+      "automation": "Otomasyon",
+      "guide": "Rehber"
+    },
+    "builtLabel": "Yapılan:",
+    "projectPage": "Proje sayfasını aç",
+    "howBuilt": "Nasıl yapıldı",
+    "media": {
+      "browserAlt": "{title} uygulamasının tarayıcıda ekran görüntüsü",
+      "windowAlt": "{title} ekran görüntüsü: {windows}",
+      "terminalAlt": "{title} ile kısa bir oturumun terminal kaydı",
+      "layoutAlt": "{title} uygulamasının gerçek ekran düzeninin önizlemesi",
+      "layoutPreview": "Düzen önizlemesi",
+      "pagesAlt": "{title} sayfaları",
+      "figureAlt": "{title} sonuç grafiği, {value}",
+      "figureLabel": "Sonuç",
+      "sliderAlt": "{title} için önce ve sonra görüntüsü",
+      "sliderLabel": "{title} için orijinal ve işlenmiş görüntüyü karşılaştır",
+      "sliderValue": "%{percent} işlenmiş görüntü",
+      "before": "Orijinal",
+      "after": "İşlenmiş",
+      "stillsAlt": "{title} deposundan oyun görselleri",
+      "gameArt": "Depodan oyun görseli",
+      "flowAlt": "Çizim: {title}, verileri {source} kaynağından {target} sayfasına taşır",
+      "illustration": "Çizim"
     }
   },
   "project": {

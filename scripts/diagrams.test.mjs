@@ -17,9 +17,10 @@ const roles = Object.keys(read("messages/en.json").diagram.roles);
 // The repos the site shows: public, not hidden.
 const shown = projects.filter((repo) => overrides[repo.name]?.hide !== true).map((repo) => repo.name);
 
-test("every project on the site has a diagram, and every diagram belongs to one", () => {
+test("every project on the site has a diagram, and every diagram belongs to a synced repo", () => {
   assert.deepEqual(shown.filter((name) => !diagrams[name]), []);
-  assert.deepEqual(Object.keys(diagrams).filter((name) => !shown.includes(name)), []);
+  // Hidden repos may keep their diagram, so un-hiding them needs no new work.
+  assert.deepEqual(Object.keys(diagrams).filter((name) => !projects.some((repo) => repo.name === name)), []);
 });
 
 test("every diagram is valid", () => {
