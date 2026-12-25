@@ -1,6 +1,7 @@
 /* "How I build with AI" (home): on the soft accent tint. */
 .build {
   background: color-mix(in srgb, var(--accent-soft) 38%, var(--bg));
+  border-block: 1px solid var(--line);
 }
 
 .inner {
@@ -25,6 +26,16 @@
 
 .more {
   align-self: flex-start;
+}
+
+/* Wide screens: the text on the start side, the compact diagram beside it. */
+@media (min-width: 900px) {
+  .inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 380px);
+    align-items: center;
+    gap: var(--s7);
+  }
 }
 
 @media print {

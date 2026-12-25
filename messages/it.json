@@ -392,7 +392,7 @@
     "metaTitle": "Progetti fatti con l’IA",
     "eyebrow": "Vibe coding",
     "title": "Progetti fatti <accent>con l’IA.</accent>",
-    "lead": "Progettati, specificati, revisionati e gestiti da me. Il codice è scritto da agenti di programmazione IA (Claude Code).",
+    "lead": "Progettati, specificati, verificati e gestiti da me. Il codice è scritto da agenti di programmazione IA (Claude Code) che girano sul mio computer headless.",
     "honest": "Non scrivo questo codice a mano. La mia parte è il prodotto e il processo attorno: decidere cosa costruire, scrivere specifiche e regole, revisionare ciò che consegnano gli agenti e gestire i siti e i rilasci.",
     "numbers": {
       "sites": "siti pubblici online",
@@ -402,72 +402,98 @@
     "countedOn": "Contati il {date}; ogni sito elencato ha risposto quel giorno.",
     "archEyebrow": "Architettura",
     "archTitle": "Come è collegato.",
-    "archLead": "Da un’idea a un’app online, e ritorno. Scorri i passi o tocca un riquadro.",
+    "archLead": "Da un’attività sul mio telefono a un sito online. Scorri i passaggi o tocca un riquadro.",
     "prevStep": "Passaggio precedente",
     "nextStep": "Passaggio successivo",
     "diagramLabel": "Schema dell’architettura. Scegli un riquadro per leggere cosa fa.",
     "open": "Apri {name}",
     "stack": "Realizzato con",
+    "edges": {
+      "task": "attività",
+      "pickUp": "preleva",
+      "deploy": "pubblica",
+      "aiJobs": "lavori IA",
+      "wakes": "accende"
+    },
     "nodes": {
-      "idea": {
-        "label": "Idea",
-        "title": "Idea",
-        "text": "Tutto parte da qualcosa da costruire o correggere, scritto in parole semplici insieme alle regole da rispettare."
+      "phone": {
+        "label": "Il mio telefono",
+        "title": "Il mio telefono",
+        "text": "Descrivo un’attività in una chat sul telefono: cosa costruire o correggere e quali regole seguire. Viene salvata come breve file Markdown. Risultati, link e stato tornano sul telefono."
       },
-      "spec": {
-        "label": "Specifica",
-        "title": "Specifica",
-        "text": "L’idea diventa una specifica scritta: per chi è, le schermate, i dati e quando è finita."
+      "inbox": {
+        "label": "Casella attività",
+        "title": "Casella delle attività",
+        "text": "Una coda privata di file di attività. Fa da coda: le attività aspettano lì finché il computer headless non le preleva, e ogni risultato viene riscritto lì."
       },
-      "plan": {
-        "label": "Piano",
-        "title": "Piano",
-        "text": "Il lavoro viene diviso in piccoli passi che si possono costruire e verificare uno alla volta."
+      "server": {
+        "label": "Computer headless",
+        "title": "Computer headless",
+        "text": "Un piccolo mini PC con Ubuntu acceso giorno e notte. Fa girare il watcher, gli agenti di programmazione, gli strumenti privati e il monitoraggio."
       },
-      "agent": {
-        "label": "Agente IA",
-        "title": "Agente di programmazione IA",
-        "text": "Un agente di programmazione IA scrive il codice e i test di ogni passo, seguendo la specifica e le regole di casa."
+      "watcher": {
+        "label": "Watcher",
+        "title": "Watcher",
+        "text": "Un piccolo programma che controlla la casella, avvia un’attività alla volta e tiene traccia di nuovi tentativi, risultati e limiti di utilizzo."
       },
-      "tests": {
-        "label": "Test automatici",
-        "title": "Test automatici",
-        "text": "Test unitari, nel browser e di accessibilità girano a ogni modifica. Un test fallito ferma il lavoro."
+      "claude": {
+        "label": "Agente di codice",
+        "title": "Sessioni Claude Code",
+        "text": "Ogni attività gira in una propria sessione Claude Code. L’agente legge la specifica, scrive codice e test, esegue i controlli e rilascia il lavoro."
       },
-      "review": {
-        "label": "Revisione",
-        "title": "Revisione",
-        "text": "Controllo ciò che l’agente ha consegnato: funziona, si legge bene, rispetta il design?"
-      },
-      "build": {
-        "label": "Build",
-        "title": "Build di produzione",
-        "text": "Viene creata una build di produzione, verificata ancora una volta prima di pubblicare qualsiasi cosa."
-      },
-      "deploy": {
-        "label": "Deploy",
-        "title": "Deploy",
-        "text": "Il lavoro approvato va online automaticamente, su piani di hosting gratuiti."
-      },
-      "live": {
+      "apps": {
         "label": "App online",
-        "title": "App online",
-        "text": "Il sito pubblico che chiunque può aprire. Dati e accessi sono conservati nell’UE."
+        "title": "App online (Vercel + Supabase)",
+        "text": "Vercel costruisce ogni sito dal suo branch main con il piano gratuito. Dati e accessi stanno su Supabase, ospitato nell’UE."
+      },
+      "hub": {
+        "label": "Hub",
+        "title": "Hub",
+        "text": "Una pagina iniziale privata con ogni link e un controllo di stato in tempo reale per ogni sito e strumento."
       },
       "monitoring": {
         "label": "Monitoraggio",
-        "title": "Monitoraggio",
-        "text": "Controlli automatici verificano che ogni sito sia raggiungibile e funzioni, con un avviso quando qualcosa si guasta."
+        "title": "Monitoraggio (Grafana, Prometheus, Loki)",
+        "text": "Dashboard per i server, i siti, l’esecuzione delle attività e la coda IA, con avvisi quando qualcosa si guasta."
       },
-      "feedback": {
-        "label": "Feedback",
-        "title": "Feedback",
-        "text": "Ciò che noto io e ciò che segnalano i visitatori diventa la prossima idea o correzione."
+      "collectors": {
+        "label": "Raccoglitori",
+        "title": "Raccoglitori",
+        "text": "Lavori pianificati che raccolgono dati pubblici per gli strumenti: notizie, classifiche di campionato, bandi pubblici e dati di mercato."
       },
-      "rules": {
-        "label": "Lezioni",
-        "title": "Gli errori diventano regole",
-        "text": "Ogni errore viene scritto come regola, così gli agenti lo evitano la volta successiva. Poi il ciclo ricomincia."
+      "gateway": {
+        "label": "Gateway IA",
+        "title": "Gateway e coda IA",
+        "text": "L’unico servizio raggiungibile da internet. Le app mandano qui le richieste di IA, che aspettano in un’unica coda finché il PC con GPU è acceso."
+      },
+      "pc": {
+        "label": "PC con GPU",
+        "title": "PC desktop con GPU",
+        "text": "Fa girare i modelli di IA locali. Il computer headless lo accende con Wake-on-LAN quando aspettano abbastanza lavori, quando un lavoro aspetta da un giorno o quando qualcuno tocca un pulsante IA. Mai accensioni automatiche di notte."
+      },
+      "tailnet": {
+        "label": "Rete privata",
+        "title": "Rete privata Tailscale",
+        "text": "Unisce il computer headless, il PC con GPU e il mio telefono in un’unica rete privata. Gli strumenti privati sono raggiungibili solo al suo interno."
+      }
+    },
+    "howTitle": "Come funziona",
+    "steps": {
+      "describe": {
+        "title": "Descrivere",
+        "text": "Scrivo l’attività: cosa costruire, la specifica da seguire e le regole da rispettare (design, privacy, solo piani gratuiti)."
+      },
+      "build": {
+        "title": "Costruire",
+        "text": "Il watcher avvia una sessione Claude Code sul computer headless. L’agente scrive il codice e i test."
+      },
+      "check": {
+        "title": "Verificare",
+        "text": "Test, build di produzione e controlli nel browser girano prima di qualsiasi rilascio. Verifico il risultato e correggo la rotta con l’attività successiva."
+      },
+      "release": {
+        "title": "Rilasciare e gestire",
+        "text": "L’agente fa il merge in main e Vercel pubblica. Poi il monitoraggio sorveglia ogni sito e servizio, e l’Hub mostra lo stato a colpo d’occhio."
       }
     },
     "sitesTitle": "Online e gratis.",
@@ -476,34 +502,7 @@
   "build": {
     "title": "Come costruisco con l’IA.",
     "lead": "Progetto, specifico e revisiono le app; il codice lo scrivono agenti di programmazione IA. Ogni modifica supera test automatici prima di andare online, e la responsabilità di ciò che esce resta mia.",
-    "label": "Dall’idea all’app online in sei passi",
-    "more": "Vedi l’architettura completa",
-    "steps": {
-      "idea": {
-        "name": "Idea",
-        "text": "Cosa costruire, in parole semplici."
-      },
-      "plan": {
-        "name": "Piano",
-        "text": "Una specifica in piccoli passi."
-      },
-      "agent": {
-        "name": "Agente IA",
-        "text": "Scrive il codice e i test."
-      },
-      "tests": {
-        "name": "Test automatici",
-        "text": "Ogni modifica viene verificata."
-      },
-      "live": {
-        "name": "App online",
-        "text": "Pubblicata su hosting gratuito."
-      },
-      "monitoring": {
-        "name": "Monitoraggio",
-        "text": "Un avviso se qualcosa si guasta."
-      }
-    }
+    "more": "Vedi l’architettura completa"
   },
   "work": {
     "title": "Lavori scelti.",

@@ -1,12 +1,15 @@
 .skills {
+  /* Band rhythm (same in both themes): bg, alt band, bg, ... each alt band
+     edged by a hairline. See the list in globals.css. */
   background: var(--bg-alt);
+  border-block: 1px solid var(--line);
 }
 
 .inner {
   display: flex;
   flex-direction: column;
   gap: 48px;
-  padding-block: 112px 96px;
+  padding-block: var(--section);
 }
 
 .cloud {
@@ -105,10 +108,6 @@
 }
 
 @media (max-width: 640px) {
-  .inner {
-    padding-block: 80px 72px;
-  }
-
   .cloud {
     gap: 20px 10px;
   }

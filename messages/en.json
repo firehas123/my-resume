@@ -392,7 +392,7 @@
     "metaTitle": "AI-built projects",
     "eyebrow": "Vibe coding",
     "title": "AI-built <accent>projects.</accent>",
-    "lead": "Designed, specified, reviewed and operated by me. The code is written by AI coding agents (Claude Code).",
+    "lead": "Designed, specified, reviewed and operated by me. The code is written by AI coding agents (Claude Code) running on my own headless computer.",
     "honest": "I do not write this code by hand. My part is the product and the process around it: deciding what to build, writing the specifications and rules, reviewing what the agents deliver, and running the sites and releases.",
     "numbers": {
       "sites": "public sites live",
@@ -402,72 +402,98 @@
     "countedOn": "Counted on {date}; every listed site answered that day.",
     "archEyebrow": "Architecture",
     "archTitle": "How it is wired.",
-    "archLead": "From an idea to a live app, and back. Step through it, or tap a box.",
+    "archLead": "From a task on my phone to a live site. Step through it, or tap a box.",
     "prevStep": "Previous step",
     "nextStep": "Next step",
     "diagramLabel": "Architecture diagram. Choose a box to read what it does.",
     "open": "Open {name}",
     "stack": "Built with",
+    "edges": {
+      "task": "task",
+      "pickUp": "picks up",
+      "deploy": "deploys",
+      "aiJobs": "AI jobs",
+      "wakes": "wakes"
+    },
     "nodes": {
-      "idea": {
-        "label": "Idea",
-        "title": "Idea",
-        "text": "Everything starts with something to build or fix, written down in plain words together with the rules it must follow."
+      "phone": {
+        "label": "My phone",
+        "title": "My phone",
+        "text": "I describe a task in a chat on my phone: what to build or fix and the rules it must follow. It is saved as a short Markdown file. Results, links and status come back to the phone."
       },
-      "spec": {
-        "label": "Specification",
-        "title": "Specification",
-        "text": "The idea becomes a written spec: who it is for, the screens, the data and what counts as done."
+      "inbox": {
+        "label": "Task inbox",
+        "title": "Task inbox",
+        "text": "A private queue of task files. It works as the queue: tasks wait there until the headless computer picks them up, and each result is written back to it."
       },
-      "plan": {
-        "label": "Plan",
-        "title": "Plan",
-        "text": "The work is split into small steps that can each be built and checked on their own."
+      "server": {
+        "label": "Headless computer",
+        "title": "Headless computer",
+        "text": "A small mini PC running Ubuntu around the clock. It runs the watcher, the coding agents, the private tools and the monitoring."
       },
-      "agent": {
-        "label": "AI coding agent",
-        "title": "AI coding agent",
-        "text": "An AI coding agent writes the code and the tests for each step, following the spec and the house rules."
+      "watcher": {
+        "label": "Watcher",
+        "title": "Watcher",
+        "text": "A small program that checks the inbox, starts one task at a time and keeps track of retries, results and usage limits."
       },
-      "tests": {
-        "label": "Automated tests",
-        "title": "Automated tests",
-        "text": "Unit, browser and accessibility tests run on every change. A failing test stops the work."
+      "claude": {
+        "label": "Coding agent",
+        "title": "Claude Code sessions",
+        "text": "Each task runs in its own Claude Code session. The agent reads the specification, writes the code and the tests, runs the checks and releases the work."
       },
-      "review": {
-        "label": "Review",
-        "title": "Review",
-        "text": "I check what the agent delivered: does it work, does it read well, does it match the design?"
+      "apps": {
+        "label": "Live apps",
+        "title": "Live apps (Vercel + Supabase)",
+        "text": "Vercel builds every site from its main branch on the free plan. Data and logins live in Supabase, hosted in the EU."
       },
-      "build": {
-        "label": "Build",
-        "title": "Production build",
-        "text": "A production build is made and checked once more before anything is released."
-      },
-      "deploy": {
-        "label": "Deploy",
-        "title": "Deploy",
-        "text": "Released work goes live automatically on free hosting plans."
-      },
-      "live": {
-        "label": "Live app",
-        "title": "Live app",
-        "text": "The public site that anyone can open. Data and logins are stored in the EU."
+      "hub": {
+        "label": "Hub",
+        "title": "Hub",
+        "text": "One private start page with every link and a live status check for each site and tool."
       },
       "monitoring": {
         "label": "Monitoring",
-        "title": "Monitoring",
-        "text": "Automatic checks make sure each site is up and working, with an alert when something fails."
+        "title": "Monitoring (Grafana, Prometheus, Loki)",
+        "text": "Dashboards for the servers, the sites, the task runs and the AI queue, with alerts when something fails."
       },
-      "feedback": {
-        "label": "Feedback",
-        "title": "Feedback",
-        "text": "What I notice and what visitors report becomes the next idea or fix."
+      "collectors": {
+        "label": "Collectors",
+        "title": "Collectors",
+        "text": "Scheduled jobs that gather public data for the tools: news feeds, league tables, public tenders and market data."
       },
-      "rules": {
-        "label": "Lessons",
-        "title": "Lessons become rules",
-        "text": "Every mistake is written down as a rule, so the agents avoid it next time. Then the loop starts again."
+      "gateway": {
+        "label": "AI gateway & queue",
+        "title": "AI gateway and queue",
+        "text": "The only service reachable from the internet. Apps send their AI requests here, and they wait in one queue until the GPU PC is on."
+      },
+      "pc": {
+        "label": "Desktop GPU PC",
+        "title": "Desktop GPU PC",
+        "text": "Runs the local AI models. The headless computer wakes it with Wake-on-LAN when enough jobs are waiting, when a job has waited a day, or when someone taps an AI button. Automatic wake-ups never happen at night."
+      },
+      "tailnet": {
+        "label": "Private network",
+        "title": "Tailscale private network",
+        "text": "Joins the headless computer, the GPU PC and my phone in one private network. The private tools can only be reached inside it."
+      }
+    },
+    "howTitle": "How it works",
+    "steps": {
+      "describe": {
+        "title": "Describe",
+        "text": "I write the task: what to build, the specification it follows and the rules it must keep (design, privacy, free plans only)."
+      },
+      "build": {
+        "title": "Build",
+        "text": "The watcher starts a Claude Code session on the headless computer. The agent writes the code and the tests."
+      },
+      "check": {
+        "title": "Check",
+        "text": "Tests, a production build and browser checks run before anything ships. I review the result and correct the course with the next task."
+      },
+      "release": {
+        "title": "Release and run",
+        "text": "The agent merges to main and Vercel deploys. Monitoring then watches every site and service, and the Hub shows the status at a glance."
       }
     },
     "sitesTitle": "Live and free.",
@@ -476,34 +502,7 @@
   "build": {
     "title": "How I build with AI.",
     "lead": "I design, specify and review the apps; AI coding agents write the code. Every change passes automated tests before it goes live, and I stay responsible for what ships.",
-    "label": "From idea to live app in six steps",
-    "more": "See the full architecture",
-    "steps": {
-      "idea": {
-        "name": "Idea",
-        "text": "What to build, in plain words."
-      },
-      "plan": {
-        "name": "Plan",
-        "text": "A written spec in small steps."
-      },
-      "agent": {
-        "name": "AI coding agent",
-        "text": "Writes the code and the tests."
-      },
-      "tests": {
-        "name": "Automated tests",
-        "text": "Every change is checked."
-      },
-      "live": {
-        "name": "Live app",
-        "text": "Released on free hosting."
-      },
-      "monitoring": {
-        "name": "Monitoring",
-        "text": "An alert if something breaks."
-      }
-    }
+    "more": "See the full architecture"
   },
   "work": {
     "title": "Selected work.",

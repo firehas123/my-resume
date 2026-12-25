@@ -1,7 +1,8 @@
 /* The closing "Get in touch." card (design v3): ink in both themes, on the
    page background, with a soft accent light in one corner. */
 .contact {
-  background: var(--page-bg);
+  background: var(--page-bg-alt);
+  border-top: 1px solid var(--line);
   padding-block: var(--s7) var(--section);
 }
 

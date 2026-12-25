@@ -23,7 +23,7 @@ export async function About() {
     <section
       id="about"
       className={`band-dark blend-top ${styles.about}`}
-      style={{ "--blend-from": "var(--page-bg)" } as React.CSSProperties}
+      style={{ "--blend-from": "var(--page-bg-alt)" } as React.CSSProperties}
       aria-labelledby="about-title"
     >
       <ParallaxPhoto className={styles.photo}>

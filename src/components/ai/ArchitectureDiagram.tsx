@@ -6,93 +6,85 @@ import { ArrowLeftIcon, ArrowRightIcon } from "@/components/ui/icons";
 import styles from "./ArchitectureDiagram.module.css";
 
 // How my AI-built projects are made, as one tall diagram that fits a phone:
-// twelve general steps from an idea to a live app and back (a loop), laid out
-// as a snake of two columns.
+// phone -> task inbox -> headless computer (watcher, coding agent) -> live apps,
+// plus the headless computer's own services and the GPU PC for local AI.
 //
 // - Every box is a button: tap (or Enter/Space) shows its explanation in the
-//   panel. The panel's arrows step through all 12 steps in order.
+//   panel. The panel's arrows step through all 12 parts in order.
 // - Small dots flow along the arrows (CSS only: a dotted stroke whose offset
 //   moves). The lines of the selected step are highlighted. The flow pauses
 //   while the diagram is off screen and is switched off with "reduce motion".
 //
-// The texts live in messages -> aiProjects.nodes. On purpose this is the
-// general process only: no names of tools or services, no machines, networks,
-// host names, addresses or ports.
+// - `compact` (home page): the same drawing and flowing dots, smaller, without
+//   the panel and not clickable; a link next to it opens the full view.
+//
+// The texts live in messages -> aiProjects.nodes. On purpose there are no
+// host names, addresses or ports anywhere.
 
-/** The 12 steps in order (the panel's arrows and the flow follow it). */
-const ORDER = ["idea", "spec", "plan", "agent", "tests", "review", "build", "deploy", "live", "monitoring", "feedback", "rules"] as const;
-type NodeId = (typeof ORDER)[number];
+/** The boxes: position and size in SVG units (viewBox 360 x 656). */
+const NODES = {
+  phone: { x: 110, y: 8, w: 140, h: 48 },
+  inbox: { x: 12, y: 100, w: 156, h: 56 },
+  apps: { x: 192, y: 100, w: 156, h: 56, sub: "Vercel · Supabase" },
+  watcher: { x: 32, y: 258, w: 136, h: 56 },
+  claude: { x: 192, y: 258, w: 136, h: 56, sub: "Claude Code" },
+  hub: { x: 32, y: 340, w: 90, h: 50 },
+  monitoring: { x: 132, y: 340, w: 96, h: 50 },
+  collectors: { x: 238, y: 340, w: 90, h: 50 },
+  gateway: { x: 32, y: 414, w: 296, h: 50 },
+  pc: { x: 84, y: 552, w: 192, h: 56, sub: "GPU · Wake-on-LAN" },
+} as const;
 
-// Box size and the snake layout (SVG units, viewBox 360 x 576): two steps per
-// row, rows alternate left->right and right->left, joined on the outer side.
-const W = 136;
-const H = 52;
-const LEFT = 32;
-const RIGHT = 192;
-const ROW = 98;
-const TOP = 16;
+type NodeId = keyof typeof NODES | "server" | "tailnet";
+/** The order of the 12 steps (the panel's arrows follow it). */
+const ORDER: NodeId[] = ["phone", "inbox", "watcher", "claude", "apps", "server", "hub", "monitoring", "collectors", "gateway", "pc", "tailnet"];
 
-/** Position of each box: row r, left or right column. */
-const NODES = Object.fromEntries(
-  ORDER.map((id, i) => {
-    const row = Math.floor(i / 2);
-    // Even rows run left -> right, odd rows right -> left.
-    const first = i % 2 === 0;
-    const onLeft = row % 2 === 0 ? first : !first;
-    return [id, { x: onLeft ? LEFT : RIGHT, y: TOP + row * ROW, w: W, h: H }];
-  }),
-) as Record<NodeId, { x: number; y: number; w: number; h: number }>;
-
-type Edge = { d: string; from: NodeId; to: NodeId; tip: [number, number, number]; dashed?: boolean };
-
-/** The lines between neighbouring steps, drawn in the direction the work
- *  flows (the dots follow it), plus the dashed loop from the last step back
- *  to the first. `tip` is the arrow head: x, y and angle (0 = right, 90 = down). */
-const EDGES: Edge[] = ORDER.slice(0, -1).map((from, i) => {
-  const to = ORDER[i + 1];
-  const a = NODES[from];
-  const b = NODES[to];
-  if (a.y === b.y) {
-    // Same row: across, from one box's side to the other's.
-    const y = a.y + H / 2;
-    const rightwards = b.x > a.x;
-    const x1 = rightwards ? a.x + W : a.x;
-    const x2 = rightwards ? b.x - 2 : b.x + W + 2;
-    return { d: `M${x1} ${y} L${x2} ${y}`, from, to, tip: [x2, y, rightwards ? 0 : 180] };
-  }
-  // Next row: straight down in the same column.
-  const x = a.x + W / 2;
-  return { d: `M${x} ${a.y + H} L${x} ${b.y - 2}`, from, to, tip: [x, b.y - 2, 90] };
-});
-{
-  // The loop: from the last box's outer side, up the margin, into the first box.
-  const last = NODES.rules;
-  const first = NODES.idea;
-  const y1 = last.y + H / 2;
-  const y2 = first.y + H / 2;
-  EDGES.push({ d: `M${last.x} ${y1} L14 ${y1} L14 ${y2} L${first.x - 2} ${y2}`, from: "rules", to: "idea", tip: [first.x - 2, y2, 0], dashed: true });
-}
+/** The lines, each joining two boxes; `label` is a key in aiProjects.edges.
+ *  Each path is drawn in the direction the work flows (the dots follow it). */
+const EDGES: { d: string; from: NodeId; to: NodeId; label?: string; lx?: number; ly?: number; dashed?: boolean }[] = [
+  { d: "M150 56 C150 78 90 76 90 98", from: "phone", to: "inbox", label: "task", lx: 128, ly: 86 },
+  { d: "M90 156 L90 256", from: "inbox", to: "watcher", label: "pickUp", lx: 98, ly: 175 },
+  { d: "M168 286 L190 286", from: "watcher", to: "claude" },
+  { d: "M230 256 L230 158", from: "claude", to: "apps", label: "deploy", lx: 238, ly: 240 },
+  { d: "M335 158 L335 439 L330 439", from: "apps", to: "gateway", label: "aiJobs", lx: 328, ly: 176, dashed: true },
+  { d: "M180 464 L180 550", from: "gateway", to: "pc", label: "wakes", lx: 188, ly: 512, dashed: true },
+];
 
 const key = (from: NodeId, to: NodeId) => `${from}-${to}`;
 
-/** Which lines light up for a step: the ones going in and out of its box. */
+/** Which lines light up for each step: the ones going in and out of a box;
+ *  for the two regions, the lines that run inside them. */
+const ACTIVE_EDGES: Partial<Record<NodeId, string[]>> = {
+  server: ["watcher-claude"],
+  tailnet: ["inbox-watcher", "gateway-pc"],
+};
 function activeEdges(step: NodeId): string[] {
-  return EDGES.filter((e) => e.from === step || e.to === step).map((e) => key(e.from, e.to));
+  return ACTIVE_EDGES[step] ?? EDGES.filter((e) => e.from === step || e.to === step).map((e) => key(e.from, e.to));
 }
+
+/** Where each line ends, for its arrow tip (direction in degrees: 0 = right, 90 = down). */
+const TIPS: Record<string, [number, number, number]> = {
+  "phone-inbox": [90, 98, 90],
+  "inbox-watcher": [90, 256, 90],
+  "watcher-claude": [190, 286, 0],
+  "claude-apps": [230, 158, -90],
+  "apps-gateway": [330, 439, 180],
+  "gateway-pc": [180, 550, 90],
+};
 
 function Tip({ at }: { at: [number, number, number] }) {
   const [x, y, angle] = at;
   return <path d="M-6 -5 L0 0 L-6 5" transform={`translate(${x} ${y}) rotate(${angle})`} fill="none" />;
 }
 
-// Long translated labels (e.g. "Agente di programmazione IA") shrink to fit their box; 14px at most.
+// Long translated labels (e.g. "Monitorización") shrink to fit their box; 14px at most.
 function labelSize(text: string, boxWidth: number) {
   return Math.min(14, (boxWidth - 14) / (text.length * 0.58));
 }
 
-export function ArchitectureDiagram() {
+export function ArchitectureDiagram({ compact = false }: { compact?: boolean }) {
   const t = useTranslations("aiProjects");
-  const [selected, setSelected] = useState<NodeId>("idea");
+  const [selected, setSelected] = useState<NodeId>("phone");
   const svgRef = useRef<SVGSVGElement>(null);
   // The dots only move while the diagram is on screen.
   const [onScreen, setOnScreen] = useState(false);
@@ -106,57 +98,67 @@ export function ArchitectureDiagram() {
   }, []);
 
   // Keyboard: Enter or Space acts like a tap (the boxes are SVG, not <button>).
-  const press = (id: NodeId) => ({
-    role: "button",
-    tabIndex: 0,
-    "aria-pressed": selected === id,
-    onClick: () => setSelected(id),
-    onKeyDown: (event: React.KeyboardEvent) => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        setSelected(id);
-      }
-    },
-  });
+  // In the compact view the boxes are only a picture (not focusable).
+  const press = (id: NodeId) =>
+    compact
+      ? {}
+      : {
+          role: "button",
+          tabIndex: 0,
+          "aria-pressed": selected === id,
+          onClick: () => setSelected(id),
+          onKeyDown: (event: React.KeyboardEvent) => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              setSelected(id);
+            }
+          },
+        };
 
   const index = ORDER.indexOf(selected);
-  // Step forward or back through the 12 steps, wrapping at both ends.
+  // Step forward or back through the 12 parts, wrapping at both ends.
   const go = (delta: number) => setSelected(ORDER[(index + delta + ORDER.length) % ORDER.length]);
-  const active = (id: NodeId) => (selected === id ? styles.active : "");
-  const lit = activeEdges(selected);
+  const active = (id: NodeId) => (!compact && selected === id ? styles.active : "");
+  // Compact: no step is selected, every line flows the same.
+  const lit = compact ? [] : activeEdges(selected);
 
   return (
-    <div className={styles.layout}>
+    <div className={`${styles.layout} ${compact ? styles.compact : ""}`}>
       {/* The explanation of the selected box; read out when it changes. */}
-      <div className={styles.panel}>
-        <div className={styles.panelBar}>
-          <p className={styles.panelKicker}>
-            {index + 1} / {ORDER.length}
-          </p>
-          <div className={styles.stepButtons}>
-            <button type="button" className={styles.stepButton} onClick={() => go(-1)} aria-label={t("prevStep")}>
-              <ArrowLeftIcon size={18} />
-            </button>
-            <button type="button" className={styles.stepButton} onClick={() => go(1)} aria-label={t("nextStep")}>
-              <ArrowRightIcon size={18} />
-            </button>
+      {!compact && (
+        <div className={styles.panel}>
+          <div className={styles.panelBar}>
+            <p className={styles.panelKicker}>
+              {index + 1} / {ORDER.length}
+            </p>
+            <div className={styles.stepButtons}>
+              <button type="button" className={styles.stepButton} onClick={() => go(-1)} aria-label={t("prevStep")}>
+                <ArrowLeftIcon size={18} />
+              </button>
+              <button type="button" className={styles.stepButton} onClick={() => go(1)} aria-label={t("nextStep")}>
+                <ArrowRightIcon size={18} />
+              </button>
+            </div>
+          </div>
+          <div aria-live="polite">
+            <h3 className={styles.panelTitle}>{t(`nodes.${selected}.title`)}</h3>
+            <p className={styles.panelText}>{t(`nodes.${selected}.text`)}</p>
           </div>
         </div>
-        <div aria-live="polite">
-          <h3 className={styles.panelTitle}>{t(`nodes.${selected}.title`)}</h3>
-          <p className={styles.panelText}>{t(`nodes.${selected}.text`)}</p>
-        </div>
-      </div>
+      )}
 
       {/* direction="ltr": the drawing has a fixed layout; Arabic labels still read right to left. */}
       <svg
         ref={svgRef}
-        viewBox="0 0 360 576"
+        viewBox="0 0 360 656"
         className={`${styles.svg} ${onScreen ? "" : styles.paused}`}
-        role="group"
-        aria-label={t("diagramLabel")}
+        role={compact ? "img" : "group"}
+        aria-label={compact ? t("archTitle") : t("diagramLabel")}
         direction="ltr"
       >
+        {/* Background of the headless computer box, under the lines. */}
+        <rect x={18} y={220} width={324} height={260} rx={18} className={styles.serverFill} aria-hidden="true" />
+
         {EDGES.map((edge) => {
           const id = key(edge.from, edge.to);
           return (
@@ -164,24 +166,47 @@ export function ArchitectureDiagram() {
               <path d={edge.d} fill="none" className={styles.line} />
               {/* The flowing dots: the same path, drawn as a moving dotted stroke. */}
               <path d={edge.d} fill="none" className={styles.flow} />
-              <Tip at={edge.tip} />
+              <Tip at={TIPS[id]} />
+              {edge.label && (
+                <text x={edge.lx} y={edge.ly} className={styles.edgeLabel} textAnchor={edge.from === "apps" ? "end" : "start"}>
+                  {t(`edges.${edge.label}`)}
+                </text>
+              )}
             </g>
           );
         })}
 
-        {ORDER.map((id, i) => {
+        {/* The private network (dashed) and the headless computer inside it: also buttons. */}
+        <g className={`${styles.region} ${styles.tailnet} ${active("tailnet")}`} {...press("tailnet")} aria-label={compact ? undefined : t("nodes.tailnet.title")}>
+          <rect x={4} y={184} width={352} height={464} rx={22} />
+          <text x={20} y={206} className={styles.regionLabel}>
+            {t("nodes.tailnet.label")}
+          </text>
+        </g>
+        <g className={`${styles.region} ${styles.server} ${active("server")}`} {...press("server")} aria-label={compact ? undefined : t("nodes.server.title")}>
+          <rect x={18} y={220} width={324} height={260} rx={18} />
+          <text x={32} y={244} className={styles.regionLabel}>
+            {t("nodes.server.label")}
+          </text>
+        </g>
+
+        {(Object.keys(NODES) as (keyof typeof NODES)[]).map((id) => {
           const n = NODES[id];
-          const label = t(`nodes.${id}.label`);
+          const sub = "sub" in n ? n.sub : undefined;
+          const cx = n.x + n.w / 2;
           return (
-            <g key={id} className={`${styles.node} ${active(id)}`} {...press(id)} aria-label={`${i + 1} ${label}`}>
+            // No aria-label: the box is named by its own visible text (label and tool line).
+            <g key={id} className={`${styles.node} ${active(id)}`} {...press(id)}>
               <rect x={n.x} y={n.y} width={n.w} height={n.h} rx={12} />
-              {/* The step number, small, in the box's top corner. */}
-              <text x={n.x + 10} y={n.y + 14} className={styles.sub} aria-hidden="true">
-                {i + 1}
+              <text x={cx} y={n.y + n.h / 2 + (sub ? -6 : 1)} className={styles.label} style={{ fontSize: labelSize(t(`nodes.${id}.label`), n.w) }} textAnchor="middle" dominantBaseline="middle">
+                {t(`nodes.${id}.label`)}
               </text>
-              <text x={n.x + n.w / 2} y={n.y + n.h / 2 + 3} className={styles.label} style={{ fontSize: labelSize(label, n.w) }} textAnchor="middle" dominantBaseline="middle">
-                {label}
-              </text>
+              {/* A small second line: the tool behind the box. */}
+              {sub && (
+                <text x={cx} y={n.y + n.h / 2 + 13} className={styles.sub} textAnchor="middle" dominantBaseline="middle">
+                  {sub}
+                </text>
+              )}
             </g>
           );
         })}

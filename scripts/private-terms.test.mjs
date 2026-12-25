@@ -6,7 +6,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
-import { allowedTexts, findPrivateTerms, pageText } from "./lib/private-terms.mjs";
+import { allowedTexts, DIAGRAM_KEYS, findPrivateTerms, pageText } from "./lib/private-terms.mjs";
 
 const root = new URL("..", import.meta.url).pathname;
 const profile = JSON.parse(readFileSync(join(root, "src/data/profile.json"), "utf8"));
@@ -30,7 +30,11 @@ function check(paths, read = (p) => readFileSync(p, "utf8")) {
 
 test("the checker finds the terms and lets job bullets through", () => {
   assert.ok(findPrivateTerms("see gkm.tail02df7c.ts.net:8451").length >= 2);
-  assert.ok(findPrivateTerms("the MHC Hub").length === 1);
+  assert.ok(findPrivateTerms("open https://x.tail02df7c.ts.net/").length >= 1);
+  assert.ok(findPrivateTerms("runs on the GEEKOM").length === 1);
+  assert.ok(findPrivateTerms("the Markets Lab and the news map").length === 2);
+  // The architecture diagram's own node names are allowed.
+  assert.deepEqual(findPrivateTerms("Task inbox, Watcher, Hub, Monitoring, Collectors, Private network, Desktop GPU PC, Headless computer"), []);
   assert.deepEqual(findPrivateTerms("on GitHub"), []);
   assert.ok(findPrivateTerms("my Grafana dashboards at home").length === 1);
   assert.deepEqual(findPrivateTerms("<li>Grafana</li> Docker, Grafana, Kibana"), []);
@@ -46,6 +50,18 @@ test("texts in all languages and the site data are clean", () => {
     // projects.json is generated (npm run sync); fixes go in overrides.json.
     ...files(join(root, "src/data"), (p) => p.endsWith(".json")),
   ]);
+});
+
+test("the architecture diagram never mentions GitHub (all languages)", () => {
+  const found = [];
+  for (const path of files(join(root, "messages"), (p) => p.endsWith(".json"))) {
+    const ai = JSON.parse(readFileSync(path, "utf8")).aiProjects ?? {};
+    const text = JSON.stringify(DIAGRAM_KEYS.map((k) => ai[k]));
+    if (/github/i.test(text)) found.push(path.replace(root, ""));
+  }
+  const component = readFileSync(join(root, "src/components/ai/ArchitectureDiagram.tsx"), "utf8");
+  if (/github/i.test(component)) found.push("ArchitectureDiagram.tsx");
+  assert.deepEqual(found, [], `GitHub in the diagram: ${found.join(", ")}`);
 });
 
 test("the CV PDFs are clean", (t) => {
