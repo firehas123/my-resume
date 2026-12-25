@@ -346,3 +346,22 @@ Waiting for Hassan's approval in the Design Review site (Now vs Proposed). Appro
   on its code.
 - Left out: Steady (private health tracker, personal health data).
 
+
+## CVs show the current work (25 Dec 2026)
+
+- Both English CVs (`cv-industry-en.pdf`, `cv-university-en.pdf`) start with a "Current
+  work" entry: AI-assisted engineering platform (personal, since Nov 2026), worded as
+  Hassan gave it in the chat (he designs, specifies, reviews and operates; AI coding agents
+  write the code; 20+ apps live). The only AI-built app listed is MHC Tools (200+ format
+  pairs, end-to-end encrypted transfer tested with a 21 GB file: facts from Hassan).
+  The "Live projects" section with six apps is gone from these two CVs.
+- Industry CV: one page. Trimmed: bullets per job (Zertificon 3 of 4, Careem 2 of 4,
+  i2c 2 of 6, InfoTech none), the "my-resume" project (the site is AI-built), project
+  titles and language lists (the summary and the link stay), skill groups merged,
+  certifications in one short line, the stack chips.
+- University CV: two pages (it keeps all five hand-built projects and the course list);
+  "This resume website" left out for the same reason.
+- Both: text 10 pt or larger, no letter-spaced headings (pdftotext read them as
+  "E D U C A T I O N"), city on the title line.
+- The CV profile line (all 8 languages) now ends with the platform in half a sentence.
+- Check: the eight one-page language CVs still list the six featured apps; not changed.

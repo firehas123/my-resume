@@ -82,7 +82,11 @@ Edit `src/data/profile.json`. Open items that still need my input are listed in
   and "CV for industry jobs" (`cv-industry-en.pdf`: experience, skills, projects; it is
   also the English CV in the download menu). Which projects, skill groups and sections go
   in, and in what order, is in `src/data/cv-focused.json`; all texts come from
-  `profile.json` and `overrides.json`.
+  `profile.json` and `overrides.json`. Both start with the "Current work" entry
+  (`cvCurrentWork` in profile.json: the AI-assisted platform and its one listed app,
+  MHC Tools); the other AI-built sites are on the website only. ATS-friendly: one
+  column, real text, standard headings, nothing under 10 pt, no letter spacing. The
+  industry CV must stay on one page (bullets per job are picked in `jobBullets`).
 - **An entry without exact months** (the teaching assistant job): `"period"` instead of
   `"start"`/`"end"`, and `"cvLine"`, the one short line the CVs show for it. An end date
   of just a year (`"end": "2026"`) is shown as is, without a job length.

@@ -26,6 +26,7 @@ export const DIAGRAM_KEYS = ["lead", "edges", "nodes", "howTitle", "steps"];
 /**
  * Text that may contain a term for a good reason, removed before the check:
  * - the job bullets and stack lists (Grafana was a tool at work, not his own);
+ * - the CV "Current work" bullets (profile.cvCurrentWork, approved wording);
  * - Grafana as a plain item in a skills list, or next to Kibana (the job's tools);
  * - "my inbox" in the privacy notice (his email inbox).
  */
@@ -38,6 +39,9 @@ export function allowedTexts(profile) {
     const stack = job.stack ?? [];
     texts.push(stack.join(" "), [...stack].reverse().join(" "));
   }
+  // The CVs' "Current work" entry names his own monitoring stack on purpose
+  // (Hassan, 25 Dec 2026: "Prometheus, Grafana and Loki"); it is English only.
+  for (const bullet of profile.cvCurrentWork?.bullets ?? []) texts.push(bullet);
   // Bold markers (**word**) are not in the rendered text.
   return texts.filter((t) => /grafana/i.test(t)).map((t) => squash(t.replace(/\*\*/g, "")));
 }
