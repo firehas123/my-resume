@@ -1,5 +1,45 @@
 [
   {
+    "name": "my-resume",
+    "description": "",
+    "group": "JavaScript / TypeScript",
+    "languages": [
+      {
+        "name": "TypeScript",
+        "share": 47.2
+      },
+      {
+        "name": "JavaScript",
+        "share": 30.9
+      },
+      {
+        "name": "CSS",
+        "share": 16.3
+      },
+      {
+        "name": "HTML",
+        "share": 5.1
+      },
+      {
+        "name": "Python",
+        "share": 0.3
+      },
+      {
+        "name": "Dockerfile",
+        "share": 0.1
+      }
+    ],
+    "readmeSummary": "My personal site, built with Next.js (App Router, TypeScript), plain CSS Modules with CSS variables, Motion for scroll and hover animation, and a canvas dot field in the hero.",
+    "readmeOverview": "My personal site, built with Next.js (App Router, TypeScript), plain CSS Modules\nwith CSS variables, Motion for scroll and hover animation, and a canvas dot field\nin the hero.\n\nWhat it does: eight languages (English and German as working languages), projects\npulled from GitHub every day, a contact form with a captcha, its own cookie-free visit\nstatistics with a weekly backup, a downloadable CV in every language, and dark and\nlight themes.\n\n### Preview on another device (for example a Mac on the same Wi-Fi)\n\n`npm run dev` listens on all network interfaces. Open `http://:3000`\non the other device, for example `http://192.168.0.67:3000`. If the IP changes,\nalso update `allowedDevOrigins` in `next.config.ts`.\n\n### Refresh projects from GitHub\n\n```bash\nnpm run sync      # rewrites src/data/projects.json and SYNC-REPORT.md\nnpm test          # optional: checks the grouping rules still behave\ngit add src/data/projects.json SYNC-REPORT.md && git commit -m \"chore: sync projects\" && git push\n```\n\nThe sync prints a table of every repo with its top languages, the group it was put in\nand why, plus a list of skipped forks. The same is saved to `SYNC-REPORT.md`, so you can\ncheck the result before committing.\n\n### Add a longer write-up to a project page\n\nCreate `content/projects/.md` with normal Markdown.\n\n### Change the accent colours\n\nBoth accents are defined once, at the top of `src/app/globals.css`:\n\n```css\n--accent-bright: #5be3a8; /* dark theme and the black bands */\n--accent-deep: #0b7a54;   /* light theme and the light Experience band */\n```\n\nChange either line and everything that uses the accent follows, including the hover\nshade, which is mixed from it automatically. Keep the deep accent dark enough for\n4.5:1 contrast on `#F7F7F8`.",
+    "readmeImage": null,
+    "isFork": false,
+    "forkOf": null,
+    "url": "https://github.com/firehas123/my-resume",
+    "homepageUrl": "https://my-resume-seven-coral.vercel.app",
+    "topics": [],
+    "pushedAt": "2026-12-24T19:16:44Z"
+  },
+  {
     "name": "air-traffic-control",
     "description": "",
     "group": "C#",
@@ -30,38 +70,6 @@
     "homepageUrl": null,
     "topics": [],
     "pushedAt": "2026-11-26T16:58:31Z"
-  },
-  {
-    "name": "my-resume",
-    "description": "",
-    "group": "JavaScript / TypeScript",
-    "languages": [
-      {
-        "name": "TypeScript",
-        "share": 51.8
-      },
-      {
-        "name": "JavaScript",
-        "share": 25.1
-      },
-      {
-        "name": "CSS",
-        "share": 16.4
-      },
-      {
-        "name": "HTML",
-        "share": 6.7
-      }
-    ],
-    "readmeSummary": "My personal site, built with Next.js (App Router, TypeScript), plain CSS Modules with CSS variables, Motion for scroll and hover animation, and a canvas dot field in the hero.",
-    "readmeOverview": "My personal site, built with Next.js (App Router, TypeScript), plain CSS Modules\nwith CSS variables, Motion for scroll and hover animation, and a canvas dot field\nin the hero.\n\nWhat it does: eight languages (English and German as working languages), projects\npulled from GitHub every day, a contact form with a captcha, its own cookie-free visit\nstatistics with a weekly backup, a downloadable CV in every language, and dark and\nlight themes.\n\n### Preview on another device (for example a Mac on the same Wi-Fi)\n\n`npm run dev` listens on all network interfaces. Open `http://:3000`\non the other device, for example `http://192.168.0.67:3000`. If the IP changes,\nalso update `allowedDevOrigins` in `next.config.ts`.\n\n### Update my details\n\nEdit `src/data/profile.json`. Open items that still need my input are listed in\n`TODO.md`.\n\n- **The CVs** are built from the same data as the site, one per language, before every\n  build (`npm run cv` to do it by hand). No phone number; an email address only if\n  `\"cvShowEmail\": true` and `\"cvEmail\"` is set, the photo only if `\"cvShowPhoto\": true`.\n  A file `public/files/europass-cv-.pdf`, if you add one, is offered in the\n  download menu as \"Europass format\".\n- **Two English CVs for a kind of job** (the two hero buttons): \"CV for university jobs\"\n  (`cv-university-en.pdf`: education, teaching, research interests and projects first)\n  and \"CV for industry jobs\" (`cv-industry-en.pdf`: experience, skills, projects; it is\n  also the English CV in the download menu). Which projects, skill groups and sections go\n  in, and in what order, is in `src/data/cv-focused.json`; all texts come from\n  `profile.json` and `overrides.json`.\n- **An entry without exact months** (the teaching assistant job): `\"period\"` instead of\n  `\"start\"`/`\"end\"`, and `\"cvLine\"`, the one short line the CVs show for it. An end date\n  of just a year (`\"end\": \"2026\"`) is shown as is, without a job length.\n- **Show or hide a profile link:** set `\"show\": true` or `false` on the link (Fiverr is\n  currently `false`).\n\n### Add a longer write-up to a project page\n\nCreate `content/projects/.md` with normal Markdown.",
-    "readmeImage": null,
-    "isFork": false,
-    "forkOf": null,
-    "url": "https://github.com/firehas123/my-resume",
-    "homepageUrl": "https://my-resume-seven-coral.vercel.app",
-    "topics": [],
-    "pushedAt": "2026-11-19T15:11:41Z"
   },
   {
     "name": "INFO-VIZ",
