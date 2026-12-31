@@ -6,7 +6,7 @@
     "languages": [
       {
         "name": "TypeScript",
-        "share": 47.2
+        "share": 47.1
       },
       {
         "name": "JavaScript",
@@ -26,6 +26,10 @@
       },
       {
         "name": "Dockerfile",
+        "share": 0.1
+      },
+      {
+        "name": "Shell",
         "share": 0.1
       }
     ],
