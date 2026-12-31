@@ -1,6 +1,6 @@
 "use client";
 
-import HCaptcha from "@hcaptcha/react-hcaptcha";
+import dynamic from "next/dynamic";
 import { useLocale, useTranslations } from "next-intl";
 import { useRef, useState } from "react";
 import { languageInfo } from "@/i18n/config";
@@ -9,6 +9,11 @@ import { LIMITS, SUBJECT, validateContact } from "../../../scripts/lib/contact.m
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { useTheme } from "@/hooks/useTheme";
 import styles from "./ContactForm.module.css";
+
+// hCaptcha (about 1 MB) is loaded only when the visitor first touches the form
+// (see `wantCaptcha` below), not with the page: that was most of the contact
+// page's weight and kept phones on slow connections busy for seconds.
+const CaptchaWidget = dynamic(() => import("./CaptchaWidget"), { ssr: false });
 
 // The contact form. How it sends depends on the setup the page passes in
 // (see src/lib/contact.ts):
@@ -66,8 +71,11 @@ export function ContactForm({ setup, linkedinUrl }: ContactFormProps) {
   const [sentName, setSentName] = useState("");
   const honeypot = useRef<HTMLInputElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
-  const captchaRef = useRef<HCaptcha>(null);
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  // false until the visitor focuses, taps or clicks inside the form.
+  const [wantCaptcha, setWantCaptcha] = useState(false);
+  // Changing this number recreates the widget, which clears its answer.
+  const [captchaRound, setCaptchaRound] = useState(0);
   const { theme } = useTheme();
   // The normal widget is 303px wide; narrow phones get the compact one.
   const compact = useMediaQuery("(max-width: 400px)");
@@ -80,6 +88,7 @@ export function ContactForm({ setup, linkedinUrl }: ContactFormProps) {
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault(); // never reload the page
+    setWantCaptcha(true);
     if (status === "sending") return;
 
     const found: Errors = validate(fields, tErrors);
@@ -132,7 +141,7 @@ export function ContactForm({ setup, linkedinUrl }: ContactFormProps) {
     } finally {
       // An answer is valid for one submission only: ask again next time.
       setCaptchaToken(null);
-      captchaRef.current?.resetCaptcha();
+      setCaptchaRound((round) => round + 1);
     }
   }
 
@@ -156,7 +165,16 @@ export function ContactForm({ setup, linkedinUrl }: ContactFormProps) {
   const sending = status === "sending";
 
   return (
-    <form ref={formRef} className={styles.form} onSubmit={handleSubmit} noValidate aria-busy={sending}>
+    <form
+      ref={formRef}
+      className={styles.form}
+      onSubmit={handleSubmit}
+      // First touch of the form (keyboard focus, tap or click): load hCaptcha.
+      onFocus={() => setWantCaptcha(true)}
+      onPointerDown={() => setWantCaptcha(true)}
+      noValidate
+      aria-busy={sending}
+    >
       <Field id="name" label={t("name")} error={errors.name}>
         <input
           id="name"
@@ -219,22 +237,20 @@ export function ContactForm({ setup, linkedinUrl }: ContactFormProps) {
 
       <div className={styles.captcha}>
         {/* key: the widget only picks up a new theme or size when recreated. */}
-        <HCaptcha
-          key={`${theme}-${compact}`}
-          size={compact ? "compact" : "normal"}
-          ref={captchaRef}
-          sitekey={setup.sitekey}
-          reCaptchaCompat={false}
-          theme={theme}
-          // The check speaks the page's language.
-          languageOverride={locale}
-          onVerify={(token) => {
-            setCaptchaToken(token);
-            setErrors((current) => ({ ...current, captcha: undefined }));
-          }}
-          onExpire={() => setCaptchaToken(null)}
-          onError={() => setCaptchaToken(null)}
-        />
+        {wantCaptcha && (
+          <CaptchaWidget
+            key={`${theme}-${compact}-${captchaRound}`}
+            sitekey={setup.sitekey}
+            theme={theme}
+            compact={compact}
+            locale={locale}
+            onVerify={(token) => {
+              setCaptchaToken(token);
+              setErrors((current) => ({ ...current, captcha: undefined }));
+            }}
+            onReset={() => setCaptchaToken(null)}
+          />
+        )}
         {errors.captcha && (
           <p className={styles.fieldError} role="alert">
             {errors.captcha}

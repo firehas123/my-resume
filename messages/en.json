@@ -158,7 +158,7 @@
     "metaTitle": "Contact",
     "metaDescription": "Ask me a question. I reply by email.",
     "title": "Ask me a <accent>question.</accent>",
-    "lead": "About a role, a project or anything on this site. I reply by email.",
+    "lead": "About a role, a project or anything on this site.",
     "findMe": "Or find me on <links></links>."
   },
   "form": {
